@@ -1,0 +1,16 @@
+{
+  "additionalProperties": false,
+  "properties": {
+    "value": {
+      "maxLength": 45,
+      "minLength": 1,
+      "title": "Value",
+      "type": "string"
+    }
+  },
+  "required": [
+    "value"
+  ],
+  "title": "IPInput",
+  "type": "object"
+}

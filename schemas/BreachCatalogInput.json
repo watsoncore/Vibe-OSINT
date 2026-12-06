@@ -1,0 +1,13 @@
+{
+  "additionalProperties": false,
+  "properties": {
+    "value": {
+      "const": "latest",
+      "default": "latest",
+      "title": "Value",
+      "type": "string"
+    }
+  },
+  "title": "BreachCatalogInput",
+  "type": "object"
+}

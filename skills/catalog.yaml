@@ -1,0 +1,156 @@
+- id: github-repository-record
+  name: "Карточка публичного репозитория"
+  category: github-intelligence
+  description: "Получить публичные метаданные GitHub и проверить, какой репозиторий обозначает owner/repo."
+  input_schema: schemas/RepositoryInput.json
+  output_schema: schemas/run-result.json
+  providers: [github]
+  tools: [vibe-osint]
+  required_env: []
+  workflow_file: skills/github-intelligence/github-repository-record/SKILL.md
+  risk_level: public
+  last_verified: '2026-12-06'
+- id: github-release-history
+  name: "Хронология релизов GitHub"
+  category: github-intelligence
+  description: "Восстановить порядок опубликованных GitHub Releases с датами публикации и отметками prerelease."
+  input_schema: schemas/ReleasesInput.json
+  output_schema: schemas/run-result.json
+  providers: [github]
+  tools: [vibe-osint]
+  required_env: []
+  workflow_file: skills/github-intelligence/github-release-history/SKILL.md
+  risk_level: public
+  last_verified: '2026-12-06'
+- id: project-web-mentions
+  name: "Упоминания публичного проекта"
+  category: web-mentions
+  description: "Сопоставить результаты точного веб-поиска по названию проекта с отдельным поиском публичных репозиториев."
+  input_schema: schemas/ProjectInput.json
+  output_schema: schemas/run-result.json
+  providers: [brave-search, github]
+  tools: [vibe-osint]
+  required_env: [BRAVE_API_KEY]
+  workflow_file: skills/web-mentions/project-web-mentions/SKILL.md
+  risk_level: public
+  last_verified: null
+- id: project-context-excerpts
+  name: "Контекст веб-упоминания"
+  category: web-mentions
+  description: "Получить извлечённые контекстные фрагменты веб-страниц и привязать их к источникам для ручной проверки."
+  input_schema: schemas/ProjectInput.json
+  output_schema: schemas/run-result.json
+  providers: [brave-context]
+  tools: [vibe-osint]
+  required_env: [BRAVE_API_KEY]
+  workflow_file: skills/web-mentions/project-context-excerpts/SKILL.md
+  risk_level: public
+  last_verified: null
+- id: telegram-mention-research
+  name: "Упоминания в публичных каналах Telegram"
+  category: telegram-intelligence
+  description: "Найти доступные по публичным ссылкам публикации Telegram о проекте и сохранить дату, выдержку и канал."
+  input_schema: schemas/TelegramInput.json
+  output_schema: schemas/run-result.json
+  providers: [tgstat]
+  tools: [vibe-osint]
+  required_env: [TGSTAT_API_TOKEN]
+  workflow_file: skills/telegram-intelligence/telegram-mention-research/SKILL.md
+  risk_level: public
+  last_verified: null
+- id: username-mention-research
+  name: Упоминания публичного аккаунта организации
+  category: username-intelligence
+  description: Проверить публичный GitHub-аккаунт организации и собрать кандидаты по её имени в веб-поиске и публичных публикациях Telegram.
+  input_schema: schemas/OrganizationHandleInput.json
+  output_schema: schemas/run-result.json
+  providers: [github, brave-search, tgstat]
+  tools: [vibe-osint]
+  required_env: [BRAVE_API_KEY, TGSTAT_API_TOKEN]
+  workflow_file: skills/username-intelligence/username-mention-research/SKILL.md
+  risk_level: public
+  last_verified: null
+- id: domain-intelligence
+  name: "Регистрационная запись DNS-домена"
+  category: domain-intelligence
+  description: "Проверить даты и статусы регистрации домена через RDAP-сервер, делегированный IANA."
+  input_schema: schemas/DomainInput.json
+  output_schema: schemas/run-result.json
+  providers: [iana-rdap]
+  tools: [vibe-osint]
+  required_env: []
+  workflow_file: skills/domain-intelligence/domain-intelligence/SKILL.md
+  risk_level: public
+  last_verified: '2026-12-06'
+- id: ip-intelligence
+  name: "Маршрутизация публичного IP"
+  category: ip-intelligence
+  description: "Определить наблюдаемый BGP-префикс и его origin ASNs по RIPE RIS для единственного публичного IP."
+  input_schema: schemas/IPInput.json
+  output_schema: schemas/run-result.json
+  providers: [ripestat]
+  tools: [vibe-osint]
+  required_env: []
+  workflow_file: skills/ip-intelligence/ip-intelligence/SKILL.md
+  risk_level: public
+  last_verified: '2026-12-06'
+- id: legal-entity-identifier
+  name: "Проверка корпоративного LEI"
+  category: corporate-intelligence
+  description: "Сверить юридическое имя, юрисдикцию и актуальный статус регистрации по точному Global Legal Entity Identifier."
+  input_schema: schemas/LEIInput.json
+  output_schema: schemas/run-result.json
+  providers: [gleif]
+  tools: [vibe-osint]
+  required_env: []
+  workflow_file: skills/corporate-intelligence/legal-entity-identifier/SKILL.md
+  risk_level: public
+  last_verified: '2026-12-06'
+- id: latest-public-breach
+  name: "Последний инцидент в каталоге HIBP"
+  category: leak-intelligence
+  description: "Прочитать последнюю публичную запись HIBP и разделить дату инцидента и дату добавления в каталог."
+  input_schema: schemas/BreachCatalogInput.json
+  output_schema: schemas/run-result.json
+  providers: [hibp-public]
+  tools: [vibe-osint]
+  required_env: []
+  workflow_file: skills/leak-intelligence/latest-public-breach/SKILL.md
+  risk_level: public
+  last_verified: '2026-12-06'
+- id: leak-exposure-audit
+  name: "Аудит подписки HIBP для своего домена"
+  category: leak-intelligence
+  description: "Проверить агрегированный снимок экспозиции только по домену, который подтверждён в подписке HIBP."
+  input_schema: schemas/DomainInput.json
+  output_schema: schemas/run-result.json
+  providers: [hibp-subscription]
+  tools: [vibe-osint]
+  required_env: [VIBE_HIBP_API_KEY]
+  workflow_file: skills/leak-intelligence/leak-exposure-audit/SKILL.md
+  risk_level: verified-domain
+  last_verified: null
+- id: blockchain-wallet-research
+  name: "Сводка публичного адреса Bitcoin"
+  category: blockchain-intelligence
+  description: "Получить публичную сводку адреса Bitcoin mainnet через штатный адаптер Gansar."
+  input_schema: schemas/BitcoinInput.json
+  output_schema: schemas/run-result.json
+  providers: [gansar]
+  tools: [vibe-osint]
+  required_env: []
+  workflow_file: skills/blockchain-intelligence/blockchain-wallet-research/SKILL.md
+  risk_level: public
+  last_verified: '2026-12-06'
+- id: bitcoin-transaction-history
+  name: "Постраничная история BTC-адреса"
+  category: blockchain-intelligence
+  description: "Разобрать направленность недавних Bitcoin-транзакций и связать адрес с подтверждёнными или неподтверждёнными записями."
+  input_schema: schemas/BitcoinTransactionsInput.json
+  output_schema: schemas/run-result.json
+  providers: [gansar]
+  tools: [vibe-osint]
+  required_env: []
+  workflow_file: skills/blockchain-intelligence/bitcoin-transaction-history/SKILL.md
+  risk_level: public
+  last_verified: '2026-12-06'

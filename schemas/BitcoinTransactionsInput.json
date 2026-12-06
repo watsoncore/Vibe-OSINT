@@ -1,0 +1,30 @@
+{
+  "additionalProperties": false,
+  "properties": {
+    "value": {
+      "maxLength": 74,
+      "pattern": "^(?:[13][1-9A-HJ-NP-Za-km-z]{25,34}|(?i:bc1[ac-hj-np-z02-9]{11,71}))$",
+      "title": "Value",
+      "type": "string"
+    },
+    "limit": {
+      "default": 5,
+      "maximum": 25,
+      "minimum": 1,
+      "title": "Limit",
+      "type": "integer"
+    },
+    "offset": {
+      "default": 0,
+      "maximum": 99,
+      "minimum": 0,
+      "title": "Offset",
+      "type": "integer"
+    }
+  },
+  "required": [
+    "value"
+  ],
+  "title": "BitcoinTransactionsInput",
+  "type": "object"
+}

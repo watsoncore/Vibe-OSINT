@@ -1,0 +1,23 @@
+{
+  "additionalProperties": false,
+  "properties": {
+    "value": {
+      "maxLength": 80,
+      "minLength": 2,
+      "title": "Value",
+      "type": "string"
+    },
+    "limit": {
+      "default": 5,
+      "maximum": 20,
+      "minimum": 1,
+      "title": "Limit",
+      "type": "integer"
+    }
+  },
+  "required": [
+    "value"
+  ],
+  "title": "ProjectInput",
+  "type": "object"
+}

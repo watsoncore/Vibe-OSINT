@@ -1,0 +1,29 @@
+{
+  "additionalProperties": false,
+  "properties": {
+    "value": {
+      "pattern": "^[a-zA-Z0-9][a-zA-Z0-9-]{0,38}$",
+      "title": "Value",
+      "type": "string"
+    },
+    "limit": {
+      "default": 5,
+      "maximum": 20,
+      "minimum": 1,
+      "title": "Limit",
+      "type": "integer"
+    },
+    "offset": {
+      "default": 0,
+      "maximum": 500,
+      "minimum": 0,
+      "title": "Offset",
+      "type": "integer"
+    }
+  },
+  "required": [
+    "value"
+  ],
+  "title": "OrganizationHandleInput",
+  "type": "object"
+}

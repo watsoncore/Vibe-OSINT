@@ -1,0 +1,16 @@
+{
+  "additionalProperties": false,
+  "properties": {
+    "value": {
+      "maxLength": 253,
+      "minLength": 1,
+      "title": "Value",
+      "type": "string"
+    }
+  },
+  "required": [
+    "value"
+  ],
+  "title": "DomainInput",
+  "type": "object"
+}

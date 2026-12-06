@@ -1,0 +1,9 @@
+mcp_servers:
+  vibe_osint:
+    command: "C:/Users/Admin/Desktop/Vibe-OSINT/.venv/Scripts/vibe-osint-mcp.exe"
+    args: []
+    timeout: 45
+  vibe_gansar:
+    command: "C:/Users/Admin/Desktop/Vibe-OSINT/.venv/Scripts/vibe-gansar-mcp.exe"
+    args: []
+    timeout: 45
