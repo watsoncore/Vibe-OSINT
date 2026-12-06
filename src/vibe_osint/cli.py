@@ -10,7 +10,7 @@ from pathlib import Path
 from pydantic import TypeAdapter, ValidationError
 
 from .catalog import lint, providers, schema_documents, skills
-from .ecosystem import CATALOG_KINDS, discover, export_skills
+from .ecosystem import CATALOG_KINDS, discover, export_skills, skill_destination
 from .evidence import CaseName, EvidenceId
 from .http import ProviderError, quiet_transport_logs
 from .ledger import Ledger
@@ -39,7 +39,7 @@ def _emit(text: str, output: Path | None = None) -> None:
 def _parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(prog="vibe-osint")
     commands = parser.add_subparsers(dest="command", required=True)
-    commands.add_parser("skills", help="List runnable skills and their requirements")
+    commands.add_parser("skills", help="List catalog skills and their requirements")
     commands.add_parser("providers", help="Show provider status and official documentation")
     catalog = commands.add_parser(
         "catalog", help="Discover skills, providers, tools and agent integrations"
@@ -47,7 +47,19 @@ def _parser() -> argparse.ArgumentParser:
     catalog.add_argument("kind", choices=CATALOG_KINDS)
     export = commands.add_parser("export-skills", help="Export portable Agent Skills directories")
     export.add_argument("destination", type=Path)
-    export.add_argument("--skill", choices=sorted(WORKFLOWS))
+    export.add_argument("--skill")
+    export.add_argument(
+        "--implementation", choices=("executable", "instrumental", "methodological")
+    )
+    install = commands.add_parser(
+        "install-skills", help="Install portable skills in an agent workspace"
+    )
+    install.add_argument("host", choices=("codex", "claude-code", "hermes"))
+    install.add_argument("--workspace", type=Path)
+    install.add_argument("--skill")
+    install.add_argument(
+        "--implementation", choices=("executable", "instrumental", "methodological")
+    )
     commands.add_parser("skill-lint", help="Check the catalog, methods, examples and schemas")
     commands.add_parser("llm-check", help="Check function-calling support on a local model")
 
@@ -174,7 +186,13 @@ def main(argv: list[str] | None = None) -> int:
         elif args.command == "catalog":
             _emit(_json(discover(args.kind).model_dump(mode="json")))
         elif args.command == "export-skills":
-            _emit(_json({"written": export_skills(args.destination, args.skill)}))
+            _emit(
+                _json({"written": export_skills(args.destination, args.skill, args.implementation)})
+            )
+        elif args.command == "install-skills":
+            destination = skill_destination(args.host, args.workspace)
+            count = export_skills(destination, args.skill, args.implementation)
+            _emit(_json({"written": count, "destination": str(destination.resolve())}))
         elif args.command == "schema":
             _emit(_json(schema_documents()[f"schemas/{args.name}.json"]))
         elif args.command == "report":

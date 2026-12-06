@@ -1,7 +1,12 @@
 from __future__ import annotations
 
+import asyncio
+import os
 from enum import StrEnum
 from functools import partial
+from hashlib import sha256
+from pathlib import Path
+from tempfile import TemporaryDirectory
 from typing import Annotated, Literal
 
 import httpx
@@ -111,6 +116,34 @@ class Investigation(Model):
     collected_at: AwareDatetime
     sections: dict[Section, int]
     sources: list[ProviderState] = Field(max_length=100)
+    parent_id: SnapshotID | None = None
+
+
+class BatchAddress(Model):
+    address: AddressText
+    chains: list[Chain] = Field(default_factory=list, max_length=11)
+    max_transactions: int = Field(default=100, ge=1, le=250)
+
+
+class BatchEntry(Model):
+    index: int
+    status: Literal["queued", "running", "completed", "error"]
+    snapshot_id: SnapshotID | None = None
+    code: str | None = None
+
+
+class BatchState(Model):
+    id: SnapshotID
+    status: Literal["queued", "running", "completed", "cancelled"]
+    entries: list[BatchEntry] = Field(max_length=8)
+
+
+class ExportResult(Model):
+    snapshot_id: SnapshotID
+    format: Literal["html", "pdf"]
+    path: str
+    size: int
+    sha256: str
 
 
 class SectionPage(Model):
@@ -147,6 +180,91 @@ class NFTResult(Model):
 
 async def capabilities(client: httpx.AsyncClient) -> Capabilities:
     return Capabilities.model_validate(await request_json(client, f"{api_base()}/v2/capabilities"))
+
+
+async def start_batch(client: httpx.AsyncClient, inputs: list[BatchAddress]) -> BatchState:
+    value = await request_json(
+        client,
+        f"{api_base()}/v2/batches",
+        body={
+            "investigations": [item.model_dump(mode="json") for item in inputs],
+        },
+    )
+    return BatchState.model_validate(value)
+
+
+async def batch_status(client: httpx.AsyncClient, batch_id: SnapshotID) -> BatchState:
+    value = await request_json(client, f"{api_base()}/v2/batches/{batch_id}")
+    batch = BatchState.model_validate(value)
+    if batch.id != batch_id:
+        raise ProviderError("invalid-response")
+    return batch
+
+
+async def resume(client: httpx.AsyncClient, snapshot_id: SnapshotID, limit: int) -> Investigation:
+    value = await request_json(
+        client,
+        f"{api_base()}/v2/investigations/{snapshot_id}/resume",
+        body={"max_transactions": limit},
+        timeout=45,
+    )
+    result = Investigation.model_validate(value)
+    if result.parent_id != snapshot_id:
+        raise ProviderError("invalid-response")
+    return result
+
+
+async def download_report(
+    client: httpx.AsyncClient,
+    snapshot_id: SnapshotID,
+    format: Literal["html", "pdf"],
+    language: Literal["ru", "en"],
+) -> ExportResult:
+    cap = 24_000_000
+    data = bytearray()
+    media_type = "text/html" if format == "html" else "application/pdf"
+    try:
+        async with (
+            asyncio.timeout(90),
+            client.stream(
+                "GET",
+                f"{api_base()}/v2/investigations/{snapshot_id}/export",
+                params={"format": format, "language": language},
+                follow_redirects=False,
+                timeout=httpx.Timeout(85, connect=5),
+            ) as response,
+        ):
+            if not response.is_success:
+                raise ProviderError("export-unavailable", status=response.status_code)
+            if response.headers.get("content-type", "").split(";", 1)[0] != media_type:
+                raise ProviderError("invalid-response")
+            async for chunk in response.aiter_bytes(chunk_size=65_536):
+                if len(data) + len(chunk) > cap:
+                    raise ProviderError("response-too-large")
+                data.extend(chunk)
+    except (TimeoutError, httpx.TimeoutException):
+        raise ProviderError("timeout") from None
+    except httpx.HTTPError:
+        raise ProviderError("transport-error") from None
+    if not data or (format == "pdf" and not data.startswith(b"%PDF-")):
+        raise ProviderError("invalid-response")
+    digest = sha256(data).hexdigest()
+    exports = Path(os.getenv("VIBE_DATA_DIR") or ".vibe-osint") / "gansar-exports"
+    exports.mkdir(parents=True, exist_ok=True)
+    path = exports / f"gansar-{snapshot_id}-{language}-{digest[:12]}.{format}"
+    with TemporaryDirectory(prefix=".pending-", dir=exports) as directory:
+        candidate = Path(directory) / path.name
+        candidate.write_bytes(data)
+        if path.exists() and sha256(path.read_bytes()).hexdigest() != digest:
+            raise ProviderError("export-file-conflict")
+        candidate.replace(path)
+    return ExportResult(
+        snapshot_id=snapshot_id,
+        format=format,
+        path=str(path.resolve()),
+        size=len(data),
+        sha256=digest,
+    )
 
 
 async def launch(

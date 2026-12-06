@@ -1,0 +1,230 @@
+{
+  "category": "threat-intelligence",
+  "implementation": "methodological",
+  "tools": [
+    "browser",
+    "osv",
+    "cisa-kev",
+    "nvd",
+    "hibp"
+  ],
+  "sources": [
+    "https://github.com/ossf/osv-schema",
+    "https://nvd.nist.gov/developers/vulnerabilities",
+    "https://www.cisa.gov/known-exploited-vulnerabilities-catalog",
+    "https://haveibeenpwned.com/API/v3",
+    "https://github.com/mitre/cti"
+  ],
+  "example": "CVE-2021-44228",
+  "input": "a supplied public advisory ID, release package identity or official incident notice",
+  "methods": [
+    {
+      "id": "advisory-osv-alias-normalization",
+      "goal": "Join public OSV and CVE advisory records without double-counting an issue.",
+      "operation": "Fetch OSV exact ID and inspect aliases versus related identifiers.",
+      "verification": "Only alias IDs mark equivalent advisory identity; preserve ecosystem-specific affected data.",
+      "pivot": "Read maintainer advisory for the actual patch boundary.",
+      "limitation": "Related IDs can describe different vulnerabilities."
+    },
+    {
+      "id": "advisory-osv-purl-scope",
+      "goal": "Verify that an advisory covers the exact dependency ecosystem under review.",
+      "operation": "Compare package ecosystem, purl and name with the volunteered package manifest.",
+      "verification": "Disambiguate similarly named packages across ecosystems before accepting match.",
+      "pivot": "Cross-check package registry source and advisory link.",
+      "limitation": "A package display name alone is insufficient."
+    },
+    {
+      "id": "advisory-osv-range-introduced-fixed",
+      "goal": "Document version ranges a public advisory says are affected.",
+      "operation": "Read OSV affected ranges and comparator semantics; use tested version parser for the package ecosystem.",
+      "verification": "Distinguish introduced, fixed, last_affected and limit rather than collapsing boundaries.",
+      "pivot": "Verify fix in the published maintainer release.",
+      "limitation": "Semantic ordering varies by ecosystem."
+    },
+    {
+      "id": "advisory-osv-withdrawal-context",
+      "goal": "Determine if an OSV record is withdrawn and what that means for case evidence.",
+      "operation": "Read withdrawn and modified time, then inspect reference advisory explanation.",
+      "verification": "Treat withdrawal as dated source status instead of erasing prior observation.",
+      "pivot": "Check successor advisory or corrected alias if provided.",
+      "limitation": "A withdrawal can reflect a duplicate, not its technical resolution."
+    },
+    {
+      "id": "advisory-kev-listing-provenance",
+      "goal": "Verify whether a supplied CVE appears in the official CISA KEV record.",
+      "operation": "Search CISA's public catalog and match exact CVE, added date and vulnerability name.",
+      "verification": "Keep KEV listing separate from product owner and local asset status.",
+      "pivot": "Open linked vendor advisory for mitigation information.",
+      "limitation": "Catalog date differs from disclosure date."
+    },
+    {
+      "id": "advisory-kev-deadline-scope",
+      "goal": "Contextualize a KEV due date without asserting it applies to every operator.",
+      "operation": "Read CISA due date and applicable directive text for the record.",
+      "verification": "Distinguish directive scope from publisher patch release date.",
+      "pivot": "Check internal policy and authoritative notice for deadline interpretation.",
+      "limitation": "A federal requirement need not apply to a private organization."
+    },
+    {
+      "id": "advisory-cve-publication-status",
+      "goal": "Check whether a cited CVE is published or rejected.",
+      "operation": "Read the official CVE record and its state, publication and update fields.",
+      "verification": "Cite rejected status and successor references directly if present.",
+      "pivot": "Open the listed replacement record or CNA publication.",
+      "limitation": "A reserved identifier can appear before substantive details."
+    },
+    {
+      "id": "advisory-cvss-vector-version",
+      "goal": "Verify a quoted severity score and metric version.",
+      "operation": "Read NVD or CNA CVSS vector and select matching v3.1 or v4.0 metric as cited.",
+      "verification": "Record source of score, vector and assessment date.",
+      "pivot": "Compare vendor severity scale to the published vector separately.",
+      "limitation": "Scores from different versions cannot be compared directly."
+    },
+    {
+      "id": "advisory-product-cpe-range",
+      "goal": "Check affected public product range described by an advisory.",
+      "operation": "Review NVD CPE product and version bounds, then compare vendor release history.",
+      "verification": "Validate vendor/product attributes and inclusive/exclusive boundaries.",
+      "pivot": "Read the supported product family in official patch notes.",
+      "limitation": "CPE matching may omit deployment-dependent conditions."
+    },
+    {
+      "id": "advisory-release-prerequisite-documentation",
+      "goal": "Record documented prerequisites for a defensive mitigation plan.",
+      "operation": "Read vendor mitigation and apply only to the supplied product version and deployment class.",
+      "verification": "Separate active configuration prerequisite, upgrade path and outcome described by vendor.",
+      "pivot": "Consult official migration guide and test environment compatibility.",
+      "limitation": "An advisory workaround might be unsuitable for newer releases."
+    },
+    {
+      "id": "advisory-backport-version-evidence",
+      "goal": "Verify whether a distribution backported a fix under an older upstream version label.",
+      "operation": "Read distribution security tracker for exact package build and upstream advisory.",
+      "verification": "Match distribution release, build revision and patch status independently.",
+      "pivot": "Compare package changelog and vendor signed update notice.",
+      "limitation": "Upstream semantic version alone misses backports."
+    },
+    {
+      "id": "advisory-fix-vs-workaround",
+      "goal": "Distinguish a definitive maintenance release from a temporary workaround.",
+      "operation": "Read official vendor remediation section and release history for the named issue.",
+      "verification": "Record exact fixed versions and separate configuration workaround scope.",
+      "pivot": "Check subsequent release note for resolved status.",
+      "limitation": "A workaround may reduce exposure without resolving the underlying issue."
+    },
+    {
+      "id": "advisory-duplication-across-distros",
+      "goal": "Deduplicate several distro notices covering one upstream issue while retaining distro statuses.",
+      "operation": "Join on confirmed CVE or advisory alias and keep distro/packaging versions as separate observations.",
+      "verification": "Record that mitigations and package revision remain independent.",
+      "pivot": "Compare original vendor advisory and stable distro trackers.",
+      "limitation": "One distro release can be unaffected despite shared CVE reference."
+    },
+    {
+      "id": "advisory-public-vendor-mismatch",
+      "goal": "Resolve apparently inconsistent affected-product claims between public advisories.",
+      "operation": "Compare CNA and vendor product ID, exact deployment mode and document revisions.",
+      "verification": "Record disagreement only after aligning filters and effective dates.",
+      "pivot": "Look for explicit vendor correction or updated CNA reference.",
+      "limitation": "Vendor and index coverage can lag each other."
+    },
+    {
+      "id": "advisory-disclosure-timeline",
+      "goal": "Reconstruct public disclosure, patch publication and catalog entry order.",
+      "operation": "Read dated original vendor announcement plus official database metadata.",
+      "verification": "Keep publication, update and known exploitation listing dates as distinct events.",
+      "pivot": "Compare archived primary release notes for revisions.",
+      "limitation": "Indexed dates can be cache or ingestion times."
+    },
+    {
+      "id": "advisory-vuln-data-export-checksum",
+      "goal": "Verify integrity of a public machine-readable advisory feed snapshot.",
+      "operation": "Download the official feed from its documented URL, capture timestamp and hash the exact bytes.",
+      "verification": "Check schema version and official signature or checksum where offered.",
+      "pivot": "Compare feed revision to the official web listing of a selected ID.",
+      "limitation": "A transport checksum does not establish completeness."
+    },
+    {
+      "id": "advisory-cve-vs-incident-coverage",
+      "goal": "Explain whether a CVE advisory substantiates a specific public incident claim.",
+      "operation": "Compare vendor vulnerability description with official incident notice naming the same vulnerability.",
+      "verification": "Require an explicit incident reference before linking the two facts.",
+      "pivot": "Search the affected operator's public postmortem updates.",
+      "limitation": "Generic exploitation reporting may omit attribution or exact incidents."
+    },
+    {
+      "id": "defensive-stix-revoked-record",
+      "goal": "Determine whether a public STIX record is current or revoked.",
+      "operation": "Open exact STIX ID and compare modified and revoked among versions in the repository.",
+      "verification": "Keep revoked distinct from deleted and relate source versions by ID.",
+      "pivot": "Check the new/replacement object if linked officially.",
+      "limitation": "Bundles can contain old revoked observations for audit.",
+      "example": "An official MITRE ATT&CK STIX release and the object ID recorded in it"
+    },
+    {
+      "id": "defensive-stix-relation-evidence",
+      "goal": "Validate a public STIX relationship's source and target.",
+      "operation": "Compare source_ref, target_ref, relationship_type and external references in the supplied bundle.",
+      "verification": "Require both objects and cite relationship provenance independently of display names.",
+      "pivot": "Check referenced original publication for evidence statement.",
+      "limitation": "Objects can appear in separate bundles.",
+      "example": "An official MITRE ATT&CK STIX release and the object ID recorded in it"
+    },
+    {
+      "id": "defensive-attck-technique-deprecation",
+      "goal": "Verify that a published ATT&CK technique reference is current.",
+      "operation": "Look up exact T identifier in MITRE's public catalog and inspect version and deprecation state.",
+      "verification": "Distinguish parent technique, subtechnique and deprecated mapping; record matrix context.",
+      "pivot": "Open replacement entries for an updated defensive taxonomy mapping.",
+      "limitation": "IDs and modified text can change across releases.",
+      "example": "MITRE ATT&CK technique T1059 in two officially published Enterprise bundles"
+    },
+    {
+      "id": "defensive-attck-mitigation-trace",
+      "goal": "Trace a documented MITRE mitigation to its source reference.",
+      "operation": "Read mitigation record and official technique relationships for the supplied documentation ID.",
+      "verification": "Match relationship and cite the source definition rather than inferring control effectiveness.",
+      "pivot": "Review vendor remediation docs for actual implementation choices.",
+      "limitation": "A mapping provides taxonomy context rather than proof of protection.",
+      "example": "MITRE ATT&CK technique T1059 in two officially published Enterprise bundles"
+    },
+    {
+      "id": "defensive-malware-hash-metadata",
+      "goal": "Corroborate an already supplied file hash using public catalogue metadata only.",
+      "operation": "Search exact SHA-256 in a catalogued source such as CIRCL Hashlookup or a public analysis index.",
+      "verification": "Match exact hash and observation source; avoid downloading binaries or submitting files.",
+      "pivot": "Check official vendor release checksum if seeking benign provenance.",
+      "limitation": "One hash match can label the same bytes but not their execution history.",
+      "example": "A SHA-256 from an approved internal incident record, used for public metadata correlation"
+    },
+    {
+      "id": "defensive-sample-label-disagreement",
+      "goal": "Describe inconsistent public detections for one known hash.",
+      "operation": "Compare publicly available report dates and family label conventions at the same SHA-256.",
+      "verification": "Record provider assertions, scan dates and denominator; avoid majority-vote certainty.",
+      "pivot": "Consult an official vendor report describing the sample hash.",
+      "limitation": "Family labels can differ without describing different bytes.",
+      "example": "A SHA-256 from an approved internal incident record, used for public metadata correlation"
+    },
+    {
+      "id": "public-incident-third-party-summary",
+      "goal": "Verify a public breach summary from original notices and public catalog metadata.",
+      "operation": "Compare HIBP breach metadata with official incident notice using event date, entity and stated data classes.",
+      "verification": "Keep original disclosures and catalog summaries separate. Exclude account lookup and secret fields.",
+      "pivot": "Check regulator or affected organization's public correction.",
+      "limitation": "Catalog entries can be incomplete or revised.",
+      "example": "A public vendor advisory URL and the publisher's date for the same incident"
+    },
+    {
+      "id": "public-incident-record-vs-person",
+      "goal": "Separate a publicly reported breach record count from a claim about unique individuals.",
+      "operation": "Read official incident notice and metadata definitions for records, accounts and people.",
+      "verification": "Quote the published unit and uncertainty interval instead of converting counts automatically.",
+      "pivot": "Follow supplemental notices if the reporting population is updated.",
+      "limitation": "Repeated or incomplete records can inflate counts.",
+      "example": "A public vendor advisory URL and the publisher's date for the same incident"
+    }
+  ]
+}

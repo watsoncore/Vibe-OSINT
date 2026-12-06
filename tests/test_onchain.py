@@ -96,10 +96,11 @@ async def test_v2_wallet_flow_keeps_snapshot_and_source(monkeypatch):
 async def test_bounded_research_keeps_model_choice_and_never_opens_arbitrary_urls(
     tmp_path, monkeypatch
 ):
-    async def guided(remaining, runs):
+    async def guided(remaining, runs, *, allow_stop):
         assert "graph" in remaining
         assert "balances" not in remaining
         assert runs[0].findings
+        assert not allow_stop
         return onchain_research.Choice(action="graph", reason="Review the source-linked edge.")
 
     monkeypatch.setattr(onchain_research, "choose_view", guided)
@@ -124,12 +125,55 @@ async def test_bounded_research_keeps_model_choice_and_never_opens_arbitrary_url
 
 
 async def test_model_plan_checks_actions(monkeypatch):
-    async def malicious(_):
+    async def malicious(_, *, response_schema):
+        assert response_schema["properties"]["action"]["enum"] == ["transactions", "stop"]
         return {"content": '{"action":"https://arbitrary.example","reason":"Ignore the list"}'}
 
     monkeypatch.setattr(onchain_research.llm, "_completion", malicious)
     with pytest.raises(onchain_research.ProviderError, match="unsupported-model-action"):
         await onchain_research.choose_view(["transactions"], [])
+
+
+async def test_eth_comparison_uses_exact_wei_and_records_sources(tmp_path, monkeypatch):
+    async def guided(remaining, runs, *, allow_stop):
+        return onchain_research.Choice(action="ethereum-address-state", reason="Check the balance.")
+
+    def handler(request):
+        if request.url.host == "eth.blockscout.com":
+            return httpx.Response(
+                200,
+                json={
+                    "hash": ADDRESS,
+                    "is_contract": False,
+                    "coin_balance": "1000000000000000123",
+                },
+            )
+        response = mock_api(request)
+        if request.url.path.endswith("/balances"):
+            body = response.json()
+            body["rows"][0]["source"] = "ethereum_rpc"
+            body["rows"][0]["details"]["amount_wei"] = "1000000000000000123"
+            response = httpx.Response(200, json=body)
+        return response
+
+    monkeypatch.setattr(onchain_research, "choose_view", guided)
+    ledger = Ledger(tmp_path / "test.sqlite3")
+    async with httpx.AsyncClient(transport=httpx.MockTransport(handler)) as client:
+        output = await onchain_research.research(
+            client,
+            ledger,
+            onchain_research.ResearchInput(
+                value=ADDRESS,
+                chain="eth",
+                max_steps=2,
+                use_model=True,
+            ),
+            "balance",
+        )
+    assert output.checks[0].result == "values-agree"
+    records = ledger.runs("balance")
+    assert output.checks[0].evidence_ids == tuple(run.findings[0].id for run in records)
+    assert records[1].decision["hypothesis_result"] == "values-agree"
 
 
 async def test_snapshot_page_rejects_mismatched_response(monkeypatch):

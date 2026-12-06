@@ -1,0 +1,228 @@
+{
+  "category": "document-intelligence",
+  "implementation": "methodological",
+  "tools": [
+    "browser",
+    "exiftool",
+    "poppler",
+    "llm"
+  ],
+  "sources": [
+    "https://www.loc.gov/preservation/digital/formats/",
+    "https://www.w3.org/TR/annotation-model/",
+    "https://www.archives.gov/research/catalog/lcdrg",
+    "https://www.xpdfreader.com/pdftotext-man.html"
+  ],
+  "example": "An official public PDF with its source URL",
+  "input": "an authorized local copy of a public document plus its original URL and the claim being inspected",
+  "methods": [
+    {
+      "id": "pdf-embedded-vs-printed-date",
+      "goal": "Separate PDF creation metadata from printed publication date.",
+      "operation": "Use pdfinfo on the public PDF and compare CreationDate/ModDate with cover, imprint and official landing record.",
+      "verification": "Record each date's role. Verify the publisher document ID before building a chronology.",
+      "pivot": "Compare archived copies for revised files.",
+      "limitation": "Metadata can be overwritten by export or scanning."
+    },
+    {
+      "id": "pdf-visible-text-ocr-mismatch",
+      "goal": "Find evidence where a PDF's selected text differs from visible glyphs.",
+      "operation": "Extract a precise page range with pdftotext then visually inspect the same page coordinates.",
+      "verification": "Cite the visible passage where legible and flag reversed characters, OCR misses or hidden layer artifacts.",
+      "pivot": "Search the official accessible HTML version.",
+      "limitation": "OCR can confuse numerals, hyphens and columns."
+    },
+    {
+      "id": "pdf-redaction-boundary-check",
+      "goal": "Verify whether public content is visibly redacted before quoting it.",
+      "operation": "Inspect the released copy and its official redaction explanation. Quote only visible text and normal authorized public metadata.",
+      "verification": "Describe visible redaction marks without trying to recover hidden material.",
+      "pivot": "Compare a later explicitly released public version if needed.",
+      "limitation": "A dark mark can indicate formatting rather than a formal redaction."
+    },
+    {
+      "id": "pdf-page-label-crosswalk",
+      "goal": "Link printed pagination to the actual viewer page index.",
+      "operation": "Open table of contents and PDF page labels, then resolve the exact passage on screen.",
+      "verification": "Record both indices and a limited quote. Match the document's edition.",
+      "pivot": "Use a stable page fragment link or published chapter anchor.",
+      "limitation": "Roman numerals and inserts change viewer indexing."
+    },
+    {
+      "id": "pdf-public-signature-verification",
+      "goal": "Check whether a PDF shows a valid public institutional digital signature.",
+      "operation": "Open the signature panel of a local PDF viewer and record signature scope, signing time and trust outcome.",
+      "verification": "Distinguish a cryptographic signature from a scanned autograph. Check signature trust independently.",
+      "pivot": "Find authoritative publisher hash or signing certificate documentation.",
+      "limitation": "A valid signature does not establish that later annotations were signed."
+    },
+    {
+      "id": "pdf-conformance-metadata-audit",
+      "goal": "Verify a claimed PDF/A or PDF/UA profile without trusting a metadata flag alone.",
+      "operation": "Read XMP conformance identifiers and run an available offline validator such as veraPDF with the declared profile.",
+      "verification": "Record validation result and profile ID separately from a label printed on the cover.",
+      "pivot": "Check embedded font or tagged structure requirements if violations matter.",
+      "limitation": "A self-declared profile can fail validation."
+    },
+    {
+      "id": "pdf-attachment-manifest-audit",
+      "goal": "Determine which attached files the publisher supplies with a public PDF.",
+      "operation": "List attachments with pdfdetach -list. Record names and sizes, and open only explicitly authorized nonexecutable evidence.",
+      "verification": "Cross-check an attachment against the published annex list and exact accession.",
+      "pivot": "Compare the source portal's separate annex downloads.",
+      "limitation": "Embedded attachments can be absent, mislabeled or versioned independently."
+    },
+    {
+      "id": "pdf-exact-byte-provenance",
+      "goal": "Check whether two authorized public PDF copies are byte-identical.",
+      "operation": "Compute SHA-256 for both local copies and read their official publication URL and version labels.",
+      "verification": "Same digest confirms bytes. Different digests require comparing content and export metadata separately.",
+      "pivot": "Use page count, visual diff and XMP to locate possible benign re-export.",
+      "limitation": "Checksums cannot identify first publication or authorship."
+    },
+    {
+      "id": "pdf-footnote-marker-trace",
+      "goal": "Verify the source footnote for a quoted table cell.",
+      "operation": "Open the exact row and column in the released PDF. Follow the cell's superscript to the footnote with scope and units.",
+      "verification": "Match marker and table number before interpreting the qualifier.",
+      "pivot": "Open the referenced dataset or earlier annex for the exact measure.",
+      "limitation": "Repeated markers may be local to each table."
+    },
+    {
+      "id": "pdf-multi-column-reading-order",
+      "goal": "Check whether extracted text mixed simultaneous columns.",
+      "operation": "Compare pdftotext default with -layout, and inspect page coordinates against visible paragraphs.",
+      "verification": "Review column headings and paragraph continuation before treating adjacent output lines as related.",
+      "pivot": "Open official accessible version when available.",
+      "limitation": "Tagged reading order can differ from text layer drawing order."
+    },
+    {
+      "id": "pdf-revision-seal-trace",
+      "goal": "Verify that a visible revision marker applies to the whole public document or selected pages.",
+      "operation": "Read the revision table and compare page headers, cover number and official version history.",
+      "verification": "Record affected pages separately where the revision releases a partial update.",
+      "pivot": "Compare to the corresponding earlier archived version.",
+      "limitation": "Mixed page revisions can coexist in one compiled packet."
+    },
+    {
+      "id": "pdf-executive-summary-quote-scope",
+      "goal": "Validate a summary quote against its detailed chapter and scope caveats.",
+      "operation": "Find the excerpt then read the linked detail section, methodology and any exceptions.",
+      "verification": "Mark population, timeframe and explicit qualifier. Cite both sections.",
+      "pivot": "Compare normative language in the original regulation or source where referenced.",
+      "limitation": "A summary may omit subgroup boundaries or uncertainty."
+    },
+    {
+      "id": "pdf-form-field-vs-rendered-text",
+      "goal": "Determine whether a displayed field is part of a static record or a fillable form.",
+      "operation": "Inspect form fields and visible labels in a locally authorized copy. Do not edit or submit the form.",
+      "verification": "Label displayed and extracted field values separately and preserve exact document version.",
+      "pivot": "Check official filing version for its rendered static copy.",
+      "limitation": "A blank form is not an executed record."
+    },
+    {
+      "id": "pdf-annex-number-conflict",
+      "goal": "Disambiguate recurring annex or exhibit numbering across separate documents.",
+      "operation": "Record parent identifier, annex filename and heading. Compare document index and cross-reference anchors.",
+      "verification": "Require same parent revision date and annex label before quoting.",
+      "pivot": "Open the primary filing index if an aggregator rearranged pages.",
+      "limitation": "Several filings can each have an Annex A."
+    },
+    {
+      "id": "document-spreadsheet-value-vs-formula",
+      "goal": "Check whether a public spreadsheet number is a value or a formula result.",
+      "operation": "Open an authorized local copy in a viewer, inspect displayed value, formula and referenced sheet names.",
+      "verification": "Compare cached value and formula dependencies and record calculation mode if available.",
+      "pivot": "Compare the official flat CSV release for a value-only view.",
+      "limitation": "Recalculation may change a snapshot if inputs or formula versions differ.",
+      "example": "An official regulator workbook with a published totals sheet and the cell address to compare"
+    },
+    {
+      "id": "document-csv-delimiter-identity",
+      "goal": "Verify that an official CSV row was parsed using the stated format.",
+      "operation": "Read source metadata, character encoding, delimiter and quoted headers with a standard CSV parser.",
+      "verification": "Match record counts and exact column names before extracting one cell.",
+      "pivot": "Compare the source's JSON download for the same record if offered.",
+      "limitation": "Embedded delimiters and newlines break line-based record counting.",
+      "example": "An official public CSV and its field dictionary, with one column containing zero-padded codes"
+    },
+    {
+      "id": "document-csv-leading-zero-protection",
+      "goal": "Preserve identifiers that look numeric in a published table.",
+      "operation": "Load relevant columns as strings and compare source raw cells with displayed spreadsheet values.",
+      "verification": "Require exact identifier length and leading zero pattern, separately from numeric data columns.",
+      "pivot": "Crosswalk the record to the matching official namespace.",
+      "limitation": "Automatic type conversion can silently alter identifiers.",
+      "example": "An official public CSV and its field dictionary, with one column containing zero-padded codes"
+    },
+    {
+      "id": "document-dataset-version-checksum",
+      "goal": "Tie a cited public dataset to the exact released package.",
+      "operation": "Read official version metadata, checksum or manifest. Hash the authorized local download.",
+      "verification": "Verify name, version and published hash algorithm before comparing checksums.",
+      "pivot": "Open the dataset DOI or release changelog for the version.",
+      "limitation": "An unversioned download URL can silently change.",
+      "example": "A public release ZIP and the SHA-256 manifest published on the same release page"
+    },
+    {
+      "id": "document-docx-core-properties",
+      "goal": "Interpret the dates in an authorized public Office document.",
+      "operation": "Read document core properties with a read-only ZIP/XML parser and compare against visible title page and source history.",
+      "verification": "Label core creation, modified and release dates separately. Avoid publishing personal local author fields.",
+      "pivot": "Compare the agency's published PDF copy and revision list.",
+      "limitation": "Core properties can be inherited from a template.",
+      "example": "An author-provided public DOCX with permission to inspect the published document package"
+    },
+    {
+      "id": "document-docx-tracked-changes-view",
+      "goal": "Decide which text is part of the released public final view.",
+      "operation": "Open authorized public Office document in final display mode and compare the official published version.",
+      "verification": "Quote final visible text; identify revision markings only when explicitly public and needed.",
+      "pivot": "Look up the publisher's previous public version for authorized redlines.",
+      "limitation": "A file viewer can display rehearsal markup differently.",
+      "example": "An author-provided public DOCX with permission to inspect the published document package"
+    },
+    {
+      "id": "document-table-denominator-proof",
+      "goal": "Verify percentage denominator from an official table.",
+      "operation": "Read table title, footnotes and whole row to identify numerator and base population.",
+      "verification": "Recompute with published counts if possible and record rounding rules.",
+      "pivot": "Compare annex definitions for cases where totals differ.",
+      "limitation": "Percent of population, households and responses are different metrics."
+    },
+    {
+      "id": "document-short-tonne-units",
+      "goal": "Prevent a unit error when comparing public data on mass, energy or area.",
+      "operation": "Capture exact printed unit and source unit definitions; convert only after linking the conversion basis.",
+      "verification": "Distinguish metric tonne, short ton and long ton where relevant.",
+      "pivot": "Check authorized raw values for hidden scale factors.",
+      "limitation": "Rounding and reported unit conventions can alter comparable totals.",
+      "example": "A public statistical table with US short tons and the source publisher's conversion note"
+    },
+    {
+      "id": "document-translation-vs-source",
+      "goal": "Check a translated claim against the official source-language paragraph.",
+      "operation": "Open both verified editions, align paragraph or section IDs and compare wording after noting translator/source.",
+      "verification": "Distinguish official, certified and machine interpretations. Quote the original for normative or disputed claims.",
+      "pivot": "Check if both editions are declared authoritative by the publisher.",
+      "limitation": "Translations can omit qualifiers or follow different revisions.",
+      "example": "A public agency's English translation and original-language notice for the same release ID"
+    },
+    {
+      "id": "document-public-manifest-citation",
+      "goal": "Verify a bundle manifest against files available from the agency site.",
+      "operation": "Locate manifest metadata and compare named item checksum or publisher file length where exposed.",
+      "verification": "Check algorithm, manifest date and scope of each record before diagnosing differences.",
+      "pivot": "Read individual asset revision notes or prior manifests.",
+      "limitation": "A manifest can cover only a subset of files in a distribution."
+    },
+    {
+      "id": "document-definition-crossreference",
+      "goal": "Follow a term used in a primary public document to its controlling definition.",
+      "operation": "Open the section referenced by the term and check document type, applicability and effective date.",
+      "verification": "Distinguish a statutory definition, agency guidance and ordinary language usage.",
+      "pivot": "Review amendments to the exact definition section.",
+      "limitation": "Terminology may differ across jurisdictions or versions."
+    }
+  ]
+}

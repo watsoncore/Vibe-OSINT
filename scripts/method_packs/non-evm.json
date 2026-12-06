@@ -1,0 +1,245 @@
+{
+  "category": "blockchain-intelligence",
+  "implementation": "instrumental",
+  "tools": [
+    "browser",
+    "gansar",
+    "solana-rpc",
+    "tonapi",
+    "tronscan"
+  ],
+  "sources": [
+    "https://github.com/watsoncore/Gansar/blob/main/docs/AGENT_API.md",
+    "https://solana.com/docs/rpc",
+    "https://docs.ton.org/",
+    "https://developers.tron.network/",
+    "https://github.com/Blockstream/esplora/blob/master/API.md"
+  ],
+  "example": "11111111111111111111111111111111",
+  "input": "a public address, event ID or asset identifier on the specific documented chain",
+  "methods": [
+    {
+      "id": "solana-account-owner-program",
+      "goal": "Verify which Solana program owns a specified public account.",
+      "operation": "Use getAccountInfo on documented public RPC and record owner, executable and reported slot.",
+      "verification": "Distinguish account owner program from human ownership or token authority.",
+      "pivot": "Check public program metadata for documented role.",
+      "limitation": "The owner field gives execution ownership semantics."
+    },
+    {
+      "id": "solana-lamports-account-balance",
+      "goal": "Check Solana account balance from its exact slot and units.",
+      "operation": "Use getBalance; capture context.slot and integer lamports before conversion.",
+      "verification": "Check commitment level and source slot for comparability.",
+      "pivot": "Cross-check explorer when it reports the same slot.",
+      "limitation": "Balances can change between slots."
+    },
+    {
+      "id": "solana-signature-finalization",
+      "goal": "Verify the observed status of a supplied Solana signature.",
+      "operation": "Use getSignatureStatuses for the precise signature and record slot, err and confirmationStatus.",
+      "verification": "Distinguish null response, failed execution and finalized success.",
+      "pivot": "Read getTransaction with compatible maxSupportedTransactionVersion if needed.",
+      "limitation": "Historical transaction support varies by provider.",
+      "example": "Solana mainnet-beta slot with its canonical block and one signature copied from its transactions"
+    },
+    {
+      "id": "solana-transaction-version-decode",
+      "goal": "Check whether a published transaction relies on account lookup tables.",
+      "operation": "Use getTransaction with a supported version, read version, addressTableLookups and documented loaded addresses.",
+      "verification": "Resolve indexes under the correct RPC response option.",
+      "pivot": "Compare explorer public decoded instructions for exact signature.",
+      "limitation": "An older client can return a version compatibility error.",
+      "example": "Solana mainnet-beta slot with its canonical block and one signature copied from its transactions"
+    },
+    {
+      "id": "solana-inner-instruction-order",
+      "goal": "Find a public event's inner instruction and controlling program.",
+      "operation": "Read transaction meta.innerInstructions and outer instruction indexes.",
+      "verification": "Associate the nested instruction with the correct program and parent order.",
+      "pivot": "Verify program attribution from official program docs or IDL where public.",
+      "limitation": "CPI can trigger multiple internal actions.",
+      "example": "Solana mainnet-beta slot with its canonical block and one signature copied from its transactions"
+    },
+    {
+      "id": "solana-token-pre-post-delta",
+      "goal": "Recompute token changes between indexed pre/post balances.",
+      "operation": "Compare meta.preTokenBalances and postTokenBalances using mint and accountIndex, preserving raw amounts and decimal scale.",
+      "verification": "Require same exact mint and compatible owner/program scope.",
+      "pivot": "Read token account record if authority context matters.",
+      "limitation": "Closed accounts may appear on only one side.",
+      "example": "Solana mainnet-beta slot with its canonical block and one signature copied from its transactions"
+    },
+    {
+      "id": "solana-ata-vs-wallet-account",
+      "goal": "Distinguish a token account from its authority address.",
+      "operation": "Read getAccountInfo with parsed encoding and validate account owner program and token authority field.",
+      "verification": "Record mint, token account and owner/authority separately.",
+      "pivot": "Check official associated-token-account derivation docs for a claimed ATA.",
+      "limitation": "An arbitrary token account need not be the canonical ATA.",
+      "example": "Solana mainnet-beta public wallet and mint So11111111111111111111111111111111111111112"
+    },
+    {
+      "id": "solana-fee-payer-vs-signers",
+      "goal": "Identify the public fee payer separately from other signers.",
+      "operation": "Inspect account keys, signer flags and message ordering in public transaction.",
+      "verification": "Verify fee payer role against transaction format and fee charge metadata.",
+      "pivot": "Compare program authority and signed accounts as separate facts.",
+      "limitation": "A co-signer need not pay the fee.",
+      "example": "Solana mainnet-beta slot with its canonical block and one signature copied from its transactions"
+    },
+    {
+      "id": "solana-rent-exemption-comparison",
+      "goal": "Check whether a publicly documented account balance estimate uses the correct rent parameters.",
+      "operation": "Read account data size and use getMinimumBalanceForRentExemption for that byte count.",
+      "verification": "Record slot/context and distinguish rent threshold from available funds.",
+      "pivot": "Check account owner program rules for allocation.",
+      "limitation": "Network parameters can change.",
+      "example": "Solana mainnet-beta account 11111111111111111111111111111111 and account data length"
+    },
+    {
+      "id": "solana-blocktime-vs-slot",
+      "goal": "Explain mismatched date precision between public Solana sources.",
+      "operation": "Use getBlockTime for exact slot, compare transaction.blockTime and block-height practice.",
+      "verification": "Use slot ordering when time is null or ties occur.",
+      "pivot": "Verify finalized parent block and transaction signature.",
+      "limitation": "Skipped slots are not blocks.",
+      "example": "Solana mainnet-beta slot with its canonical block and one signature copied from its transactions"
+    },
+    {
+      "id": "ton-raw-friendly-address-equivalence",
+      "goal": "Verify whether raw and friendly TON spellings identify the same account.",
+      "operation": "Use Gansar address normalization or official TON format decoder and compare workchain and account hash.",
+      "verification": "Record bounceable and test-only flags separately.",
+      "pivot": "Check canonical address on the same mainnet explorer.",
+      "limitation": "Friendly flags can describe message handling without changing identity.",
+      "example": "One public TON mainnet contract from Tonviewer, its friendly address and a transaction from its timeline"
+    },
+    {
+      "id": "ton-nft-owner-proof-details",
+      "goal": "Check whether a reported TON NFT owner is supported by on-chain evidence.",
+      "operation": "Call gansar_investigate_ton_nft for the exact public NFT item and inspect verified record and transactions.",
+      "verification": "Require documented item status plus owner proof; distinguish escrow.",
+      "pivot": "Cross-check exact contract get_nft_data using official explorer UI.",
+      "limitation": "Public listings alone describe a sale offer.",
+      "example": "foundation.ton and the TON mainnet NFT item that the resolver returns"
+    },
+    {
+      "id": "ton-jetton-wallet-vs-master",
+      "goal": "Compare a public TON jetton wallet and its master contract.",
+      "operation": "Open the published jetton wallet state, extract owner and jetton master in the explorer.",
+      "verification": "Use chain-address and token-master roles explicitly, keep each field's proof.",
+      "pivot": "Follow the master contract to check decimals and token identity.",
+      "limitation": "Wallet contract addresses vary per owner and master.",
+      "example": "TON mainnet jetton wallet and the master address returned by get_wallet_data"
+    },
+    {
+      "id": "ton-logical-time-chronology",
+      "goal": "Resolve equal wall-clock timestamps across TON account events.",
+      "operation": "Read logical time and hash of events for the same account in Gansar or TONAPI.",
+      "verification": "Order within that account by lt under the documented scope.",
+      "pivot": "Compare linked message IDs for cross-account chronology.",
+      "limitation": "lt is not an absolute public timestamp.",
+      "example": "One public TON mainnet contract from Tonviewer, its friendly address and a transaction from its timeline"
+    },
+    {
+      "id": "ton-bounce-vs-executed-transfer",
+      "goal": "Distinguish a bounced TON message from a completed received transfer.",
+      "operation": "Compare transaction message chain, bounce flags, execution phases and public event status.",
+      "verification": "Require actual credited state or confirmed event rather than intended message body.",
+      "pivot": "Check outgoing bounce or fee burn effects if relevant.",
+      "limitation": "Indexer labels can conflate attempted and executed operations.",
+      "example": "One public TON mainnet contract from Tonviewer, its friendly address and a transaction from its timeline"
+    },
+    {
+      "id": "ton-dns-record-vs-nft-ownership",
+      "goal": "Distinguish a TON domain resolver record from ownership of the NFT item.",
+      "operation": "Read documented TON DNS resolver and exact NFT item ownership separately.",
+      "verification": "Use owner and target wallet as separate graph relations and cite both timestamps.",
+      "pivot": "Check whether the domain is expired or auctioned.",
+      "limitation": "Resolution can point to an address other than the owner.",
+      "example": "foundation.ton and the TON mainnet NFT item that the resolver returns"
+    },
+    {
+      "id": "ton-nft-metadata-vs-state",
+      "goal": "Verify whether a TON NFT assertion comes from on-chain state or off-chain metadata.",
+      "operation": "Compare verified address/item record with exact metadata URI and the original source's fields.",
+      "verification": "Do not infer ownership or authenticity from display title and image.",
+      "pivot": "Check linked collection contract and vendor provenance.",
+      "limitation": "Metadata URI content may change.",
+      "example": "foundation.ton and the TON mainnet NFT item that the resolver returns"
+    },
+    {
+      "id": "tron-transaction-return-status",
+      "goal": "Verify success of a supplied public Tron transaction.",
+      "operation": "Use documented TronGrid or TronScan transaction info and match txID and receipt result.",
+      "verification": "Separate included block from successful execution.",
+      "pivot": "Check TRC event array and exact log index if interpreting transfers.",
+      "limitation": "Inclusion can coexist with a failed contract action.",
+      "example": "A public Tron mainnet transaction hash and its receipt copied from Tronscan"
+    },
+    {
+      "id": "tron-trc20-amount-scaling",
+      "goal": "Verify a TRC-20 display amount using contract metadata and event integer.",
+      "operation": "Read exact contract, topics/data and token decimals from official public sources.",
+      "verification": "Preserve TRON chain, contract and integer amount before scaling.",
+      "pivot": "Check transfer projection in a second explorer.",
+      "limitation": "Some duplicated symbols identify unrelated contracts.",
+      "example": "Tron mainnet USDT at TR7NHqjeKQxGTCi8q8ZY4pL8otSzgjLj6t and a successful transfer receipt"
+    },
+    {
+      "id": "tron-energy-vs-bandwidth-fees",
+      "goal": "Distinguish publicly reported energy, bandwidth and fee values.",
+      "operation": "Read transaction receipt and resource breakdown, preserve fee fields in SUN units.",
+      "verification": "Match native fee units and compare total to resource-specific components.",
+      "pivot": "Read documented energy or bandwidth reimbursement context.",
+      "limitation": "Sponsored transactions can change attribution of fees.",
+      "example": "A public Tron mainnet transaction hash and its receipt copied from Tronscan"
+    },
+    {
+      "id": "tron-base58check-vs-hex",
+      "goal": "Verify whether two Tron address encodings refer to the same account.",
+      "operation": "Decode official Base58Check and compare 0x41 prefix and body bytes to the supplied hex representation.",
+      "verification": "Require correct checksum and network prefix before merging.",
+      "pivot": "Open authoritative public chain record with the accepted canonical format.",
+      "limitation": "Ethereum-style hex can represent a different chain after prefix removal.",
+      "example": "Tron mainnet account TR7NHqjeKQxGTCi8q8ZY4pL8otSzgjLj6t"
+    },
+    {
+      "id": "tron-account-permission-context",
+      "goal": "Document published public multisignature permission thresholds without action.",
+      "operation": "Read public account permission metadata and capture type, threshold and number of keys.",
+      "verification": "Check permission ID and relevant operation scope; skip key details unnecessary to the report.",
+      "pivot": "Compare public account update transactions for change chronology.",
+      "limitation": "Active permissions can vary by transaction operation.",
+      "example": "Tron mainnet account TR7NHqjeKQxGTCi8q8ZY4pL8otSzgjLj6t"
+    },
+    {
+      "id": "dogecoin-output-index-verification",
+      "goal": "Verify a Dogecoin output referenced in a public dataset.",
+      "operation": "Open exact txid and output index in a documented Dogecoin explorer and compare value and locking script.",
+      "verification": "Require chain ID and direct output index; keep satoshi-like units confirmed by source.",
+      "pivot": "Check outspend or original receipt in a second explorer.",
+      "limitation": "Bitcoin and Dogecoin share some structural fields.",
+      "example": "Dogecoin mainnet transaction copied from a mined block and a specific output index"
+    },
+    {
+      "id": "dogecoin-chain-generation-context",
+      "goal": "Distinguish Dogecoin coinbase rewards from ordinary public transfers.",
+      "operation": "Inspect first transaction of the exact block and validate coinbase structure using public block data.",
+      "verification": "Record block height, hash and native reward units separately from transaction fees.",
+      "pivot": "Check current canonical best chain for that block.",
+      "limitation": "Explorer coverage can differ on early historical blocks.",
+      "example": "Dogecoin mainnet genesis block and the corresponding public source release"
+    },
+    {
+      "id": "multichain-stablecoin-address-grid",
+      "goal": "Compare an issuer's documented token contracts on several chains without joining by symbol.",
+      "operation": "Read official issuer address registry and match each public explorer entry by chain ID and contract.",
+      "verification": "Build separate node per chain/contract pair, verify wrapped protocol origin independently.",
+      "pivot": "Compare issuer announcements for migrations or deprecations.",
+      "limitation": "Symbols and logos can be copied by unrelated contracts.",
+      "example": "USDC entries for Ethereum and Solana from the issuer's published contract registry"
+    }
+  ]
+}

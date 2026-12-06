@@ -1,0 +1,275 @@
+{
+  "category": "corporate-intelligence",
+  "implementation": "methodological",
+  "tools": [
+    "browser",
+    "gleif",
+    "edgar",
+    "companies-house"
+  ],
+  "sources": [
+    "https://www.gleif.org/en/lei-data/gleif-api",
+    "https://developer.company-information.service.gov.uk/",
+    "https://www.sec.gov/search-filings/edgar-application-programming-interfaces",
+    "https://www.sec.gov/edgar/search/"
+  ],
+  "example": "H7FNTJ4851HG0EXQ1Z70",
+  "input": "a legal name plus jurisdiction, company number, CIK, accession or LEI appropriate for the selected registry",
+  "methods": [
+    {
+      "id": "lei-parent-record-check",
+      "goal": "Verify the direct or ultimate accounting parent published for an LEI.",
+      "operation": "From its GLEIF record follow the direct-parent and ultimate-parent relationship links and record their exact type.",
+      "verification": "Check relationship status, accounting basis and any exception reason; keep direct and ultimate entities distinct.",
+      "pivot": "Open each parent LEI and compare the parent legal name and registration status.",
+      "limitation": "A missing parent relationship can be a declared reporting exception."
+    },
+    {
+      "id": "lei-branch-head-office",
+      "goal": "Connect an international branch registration to its reported head office.",
+      "operation": "Open the branch LEI and follow the GLEIF branch relationship to the head office identifier.",
+      "verification": "Verify the branch category and current active status of the relationship.",
+      "pivot": "Check the same branch in its local legal registration.",
+      "limitation": "Local branches and incorporated subsidiaries occupy different legal roles."
+    },
+    {
+      "id": "lei-merger-successor-trace",
+      "goal": "Identify the successor record behind a merged LEI.",
+      "operation": "Read registration.status, entity successor data and legal entity events in the original GLEIF record.",
+      "verification": "Verify successor LEI using its own current record. Treat event and update dates independently.",
+      "pivot": "Compare official merger filings for the effective legal event.",
+      "limitation": "Successor links may appear with delay or lack independently verified event documentation."
+    },
+    {
+      "id": "lei-name-history-reconciliation",
+      "goal": "Compare reported previous legal names with dated registry filings.",
+      "operation": "Review GLEIF otherNames, legal name and legal entity events, then match the local registration identifier.",
+      "verification": "Require the same LEI or registration ID. Keep transliterations apart from prior legal names.",
+      "pivot": "Open a jurisdictional change-of-name filing when available.",
+      "limitation": "Former and alternative names can coexist at the same time."
+    },
+    {
+      "id": "lei-registration-authority-crosswalk",
+      "goal": "Map a GLEIF entity to the correct jurisdiction-specific registry.",
+      "operation": "Read registeredAs and registrationAuthorityID, resolve the authority in GLEIF's Registration Authorities List.",
+      "verification": "Verify scope and local company ID before comparing a registry row with an LEI.",
+      "pivot": "Follow the public registry's official identity number lookup.",
+      "limitation": "Several registries may use overlapping IDs for different legal forms."
+    },
+    {
+      "id": "lei-inactive-status-review",
+      "goal": "Explain whether LEI status or entity activity changed in a case.",
+      "operation": "Compare entity.status with registration.status and renewal metadata in the exact LEI record.",
+      "verification": "State which is LAPSED or INACTIVE and dates, without inferring dissolution solely from a lapsed LEI.",
+      "pivot": "Verify actual dissolution in the official corporate registry.",
+      "limitation": "A late renewal can occur while the entity continues trading."
+    },
+    {
+      "id": "lei-commercial-name-collision",
+      "goal": "Disambiguate organizations with the same commercial name using LEI.",
+      "operation": "Search GLEIF by name and filter candidates with jurisdiction and registration crosswalk fields.",
+      "verification": "Require exact jurisdiction and identifier for confirmed match; list competing candidates when unresolved.",
+      "pivot": "Look up the legal identifier in a filing from the target organization's own investor site.",
+      "limitation": "Brands can cover multiple separate legal entities."
+    },
+    {
+      "id": "ch-filing-name-change",
+      "goal": "Verify the statutory document that changed a UK company's registered name.",
+      "operation": "Open Companies House filing history for the company number and look for the change-of-name certificate filing.",
+      "verification": "Match both old and new names and event date to the exact company number.",
+      "pivot": "Compare the previous_company_names returned by the company profile.",
+      "limitation": "The filing and effective dates may differ.",
+      "example": "00000006"
+    },
+    {
+      "id": "ch-accounting-period-change",
+      "goal": "Confirm a company's accounting reference date change from UK records.",
+      "operation": "Open the company's filing history and locate an AA01 or applicable accounting reference date filing.",
+      "verification": "Compare old and new periods to the next published accounts period end.",
+      "pivot": "Check profile accounts.next_accounts or last_accounts for subsequent effect.",
+      "limitation": "An administrative filing may precede the update in the summary profile.",
+      "example": "00000006"
+    },
+    {
+      "id": "ch-company-status-history",
+      "goal": "Determine whether a company is active, dissolved or under formal procedure.",
+      "operation": "Use Companies House profile and filing history for the authenticated public record, record company_status and relevant dated notices.",
+      "verification": "Keep status current at observation date and distinguish proposed strike-off from completed dissolution.",
+      "pivot": "Use The Gazette notices for effective information.",
+      "limitation": "Status alone may not supply the exact reason for dissolution.",
+      "example": "00000006"
+    },
+    {
+      "id": "ch-charges-discharge-check",
+      "goal": "Verify whether a specific UK corporate charge was marked satisfied.",
+      "operation": "Open Companies House charges for a company number and match unique charge code or created-on date.",
+      "verification": "Distinguish outstanding, satisfied and released status. Record filing identifiers where available.",
+      "pivot": "Look up the satisfaction filing or register document for a date-bearing source.",
+      "limitation": "A charge on a related entity can have similar lender text but a different identifier.",
+      "example": "00000006"
+    },
+    {
+      "id": "ch-company-number-padding",
+      "goal": "Avoid joining a UK company record against a wrong differently padded identifier.",
+      "operation": "Retain registered company number as a string including leading zeros and jurisdictional prefixes, then open the official search.",
+      "verification": "Compare company type and registration prefix with the supplied claim.",
+      "pivot": "Use the same identifier outside Companies House only after checking namespace.",
+      "limitation": "Spreadsheet numeric conversions can drop leading zeros or corrupt identifiers.",
+      "example": "00000006"
+    },
+    {
+      "id": "ch-confirmation-statement-timeline",
+      "goal": "Check when a UK company's confirmation statements were made and filed.",
+      "operation": "Read the published filing history for CS01 entries and project made-up date and filed date separately.",
+      "verification": "Verify the company's accounting and confirmation periods are not conflated.",
+      "pivot": "Open the latest CS01 PDF if a precise claim requires the actual filing.",
+      "limitation": "Filing is a company assertion, and historical statements can be amended.",
+      "example": "00000006"
+    },
+    {
+      "id": "ch-overseas-establishment-link",
+      "goal": "Identify the foreign company associated with a UK establishment record.",
+      "operation": "Read exact company number prefix and the profile's linked overseas company or branch references.",
+      "verification": "Confirm both IDs and jurisdiction because the branch is not automatically an independent UK entity.",
+      "pivot": "Check the foreign registry using the reported company ID.",
+      "limitation": "Shared trading names between branch and parent can conceal separate records."
+    },
+    {
+      "id": "sec-cik-identity",
+      "goal": "Resolve a public issuer to the SEC CIK actually attached to a filing.",
+      "operation": "Use company_tickers.json from SEC and fetch https://data.sec.gov/submissions/CIK0000320193.json with an identifying User-Agent.",
+      "verification": "Check ticker, exchange, issuer name and CIK at the filing date; ticker can be reused.",
+      "pivot": "Compare the filer CIK in the archived accession submission.",
+      "limitation": "CIK is a filer identifier and not automatically an exchange listing ID.",
+      "example": "0000320193"
+    },
+    {
+      "id": "sec-report-amendment-order",
+      "goal": "Pair a filing amendment with the precise filing period it revises.",
+      "operation": "Read submissions filings.recent and identify the same period for form 10-K and 10-K/A.",
+      "verification": "Compare reportDate, filingDate and accession. Read the amendment cover about which sections were changed.",
+      "pivot": "Check the original filing and the latest substantive amendment separately.",
+      "limitation": "Amendments can replace only selected content rather than the whole report.",
+      "example": "0000320193"
+    },
+    {
+      "id": "sec-annual-vs-transition-period",
+      "goal": "Detect that a filed annual-looking report covers a shortened transition period.",
+      "operation": "Read the filing header and the fiscal year information on the SEC accession landing page.",
+      "verification": "Compare reportDate and XBRL contexts with fiscal period length to avoid a twelve-month assumption.",
+      "pivot": "Read footnote descriptions explaining a fiscal year end change.",
+      "limitation": "Form label alone does not establish a uniform annual window.",
+      "example": "0000320193"
+    },
+    {
+      "id": "sec-xbrl-unit-normalization",
+      "goal": "Verify units before comparing the same company fact between periods.",
+      "operation": "Read SEC companyfacts for the CIK and chosen US-GAAP concept, then inspect units and date intervals.",
+      "verification": "Preserve decimals and scope of USD, shares or USD-per-share. Match reporting end and accession separately.",
+      "pivot": "Open the original Inline XBRL context to understand dimensions or restatement.",
+      "limitation": "Concept tags and units can be duplicated across periods.",
+      "example": "0000320193"
+    },
+    {
+      "id": "sec-current-report-item-check",
+      "goal": "Verify which item number in a public 8-K supports a reported event.",
+      "operation": "Find the 8-K accession in submissions and open the primary document or specific exhibit.",
+      "verification": "Quote the exact item label and event date. Distinguish item 2.02 results from other material information.",
+      "pivot": "Review subsequent 8-K amendments or attached press releases.",
+      "limitation": "An accession can contain exhibits with dates earlier than filing date.",
+      "example": "0000320193"
+    },
+    {
+      "id": "sec-exhibit-source-chain",
+      "goal": "Link a quoted contract exhibit to the SEC accession that published it.",
+      "operation": "Open the filing index and match the exhibit number, document sequence and exact HTML file.",
+      "verification": "Check whether the accession incorporates by reference an earlier filing instead of attaching the exact contract.",
+      "pivot": "Follow the earlier accession if the referenced text cannot be found in the current filing.",
+      "limitation": "Exhibits may omit confidential schedules or signatures.",
+      "example": "0000320193"
+    },
+    {
+      "id": "sec-foreign-issuer-reporting",
+      "goal": "Identify whether an issuer publishes domestic or foreign reporting forms.",
+      "operation": "Read recent submissions forms and issuer jurisdiction, and identify 20-F/40-F and 6-K versus domestic annual/current forms.",
+      "verification": "Compare the actual form and publication calendar for the issuer rather than expecting a 10-K everywhere.",
+      "pivot": "Open the annual report filing cover page for filer status.",
+      "limitation": "Status can change over time after a reorganization."
+    },
+    {
+      "id": "sec-filing-accession-canonicalization",
+      "goal": "Construct the durable SEC filing URL from a CIK and accession.",
+      "operation": "Remove dashes from the accession directory component, preserve the displayed accession and use unpadded CIK in the archive path.",
+      "verification": "Compare the primary document name and accession on the public landing index.",
+      "pivot": "Use the exact accession in an evidence report rather than the search results URL.",
+      "limitation": "The leading zeros in data API CIK paths differ from archive directory syntax.",
+      "example": "0000320193"
+    },
+    {
+      "id": "sec-cik-name-transition",
+      "goal": "Connect issuer former names to dated SEC records.",
+      "operation": "Read formerNames in submissions and open a filing before and after the effective interval.",
+      "verification": "Require same CIK across name changes and preserve separate recorded effective dates.",
+      "pivot": "Compare the legal name at the relevant signing date in official registry filings.",
+      "limitation": "Corporate reorganizations sometimes create a different filer CIK.",
+      "example": "0000320193"
+    },
+    {
+      "id": "sec-company-concept-restatement",
+      "goal": "Check whether a fact was restated through a later accession.",
+      "operation": "Compare matching XBRL concept rows with the same units, start/end and different accn or filed dates.",
+      "verification": "Keep fiscal context, earliest value, amended value and source accessions. Exclude different scopes or dimensions.",
+      "pivot": "Read any restatement disclosure and amended form for explanation.",
+      "limitation": "Later entries can represent a separate report scope instead of a restatement.",
+      "example": "0000320193"
+    },
+    {
+      "id": "public-company-brand-legal-crosswalk",
+      "goal": "Tie a product brand to an exact legal entity from a public document.",
+      "operation": "Compare the official website operator notice, primary corporate registry ID and public regulatory filing for the same brand.",
+      "verification": "Match jurisdiction and date, and distinguish copyright, issuer and selling entity roles.",
+      "pivot": "Review historical terms or merger filings for times when the brand changed hands.",
+      "limitation": "A domain copyright footer can refer to a parent instead of the contracting entity."
+    },
+    {
+      "id": "public-company-registered-office-date",
+      "goal": "Date a public registered office observation to its registry publication.",
+      "operation": "Find an address-changing company filing and line up its event date with current registered-office data.",
+      "verification": "Match jurisdiction and company number. Separate registered office from business premises or individual residences.",
+      "pivot": "Compare annual filing cover addresses at the relevant time.",
+      "limitation": "Official registry address may be an agent's office or mail service."
+    },
+    {
+      "id": "public-parent-ownership-qualification",
+      "goal": "Distinguish control in a public financial report from percent ownership of a brand.",
+      "operation": "Read the annual consolidation notes and primary corporate registry relationship for the legal entity.",
+      "verification": "Record the relationship definition, reporting basis and date before labeling a graph edge.",
+      "pivot": "Check the next annual report for changes or disposal.",
+      "limitation": "A consolidation rule can include control without majority ownership."
+    },
+    {
+      "id": "public-company-subsidiary-annex",
+      "goal": "Verify whether a legal entity appears in a dated subsidiaries appendix.",
+      "operation": "Open a filed Exhibit 21 or local filings appendix and match exact name, jurisdiction and parent reporting date.",
+      "verification": "Require a matching jurisdiction or legal ID if names are similar.",
+      "pivot": "Check the subsidiary's jurisdictional register for its status.",
+      "limitation": "SEC lists can omit individually insignificant subsidiaries."
+    },
+    {
+      "id": "public-company-merger-vs-brand-sale",
+      "goal": "Distinguish ownership transition of a corporation from an asset or brand sale.",
+      "operation": "Read official transaction announcement and definitive filing, then compare the named buyer, seller and assets or equity.",
+      "verification": "Verify transaction structure and closing date instead of relying on announcement language.",
+      "pivot": "Open post-close filing or registry successor record.",
+      "limitation": "An announced agreement can close later or fail to complete."
+    },
+    {
+      "id": "company-record-public-provenance",
+      "goal": "Trace a corporate dataset row to the underlying primary registry filing.",
+      "operation": "Capture dataset's source pointer, then open the official jurisdiction-specific entity record.",
+      "verification": "Verify company number and extract the source date, with aggregator assertion kept separately.",
+      "pivot": "If conflicting data exist, decide which evidence relates to the relevant date and field.",
+      "limitation": "An aggregator can mirror the same primary source as a second aggregator."
+    }
+  ]
+}

@@ -1,0 +1,230 @@
+{
+  "category": "image-intelligence",
+  "implementation": "instrumental",
+  "tools": [
+    "browser",
+    "ffprobe",
+    "exiftool"
+  ],
+  "sources": [
+    "https://ffmpeg.org/ffprobe.html",
+    "https://exiftool.org/",
+    "https://www.w3.org/TR/media-frags/",
+    "https://spec.c2pa.org/specifications/"
+  ],
+  "example": "An authorized local copy of a public event image",
+  "input": "a public media URL or consented local media copy with original file provenance",
+  "methods": [
+    {
+      "id": "image-exif-orientation-normalization",
+      "goal": "Check whether apparent mirroring or rotation comes from orientation metadata.",
+      "operation": "Run exiftool -Orientation -ImageWidth -ImageHeight file.jpg and compare unmodified pixels with viewer rendering.",
+      "verification": "Record EXIF orientation and viewer transform separately before comparing geometry.",
+      "pivot": "Repeat landmarks or text reading in normalized orientation.",
+      "limitation": "A social platform's derivative may have baked in rotation and removed tags."
+    },
+    {
+      "id": "image-exif-datetime-zone",
+      "goal": "Evaluate how much time precision an original image metadata timestamp supports.",
+      "operation": "Read DateTimeOriginal, SubSecTimeOriginal and OffsetTimeOriginal using exiftool on the authorized local copy.",
+      "verification": "Only convert to UTC with a documented offset or independently supported time zone.",
+      "pivot": "Cross-check public event timing or the original upload record.",
+      "limitation": "EXIF can reflect camera clock drift and manual edits."
+    },
+    {
+      "id": "image-exif-gps-decimal-precision",
+      "goal": "Check whether volunteered media coordinates match the stated precision for a public scene.",
+      "operation": "Read GPS tags from the supplied image offline, compare decimal location with a public landmark and document precision.",
+      "verification": "Use sign and hemisphere together and omit unnecessary residential or personal locations.",
+      "pivot": "Compare authorized published map coordinates or camera direction.",
+      "limitation": "Metadata may be stripped, edited or represent the camera position rather than the subject."
+    },
+    {
+      "id": "image-recompression-version-clues",
+      "goal": "Identify which visible artifacts can arise from social-media re-encoding.",
+      "operation": "Compare JPEG dimensions, pixel-level differences and metadata of two authorized derivatives.",
+      "verification": "Separate resizing, quantization and watermark overlays from substantive image changes.",
+      "pivot": "Read the oldest sourced copy or publisher's original format when permitted.",
+      "limitation": "Double compression alone cannot prove manipulation or intent."
+    },
+    {
+      "id": "image-exif-software-tag-scope",
+      "goal": "Interpret the meaning of an image editing software tag.",
+      "operation": "Use exiftool on the authorized file and compare Software, MakerNotes and photo editor export time if present.",
+      "verification": "Record software marker as provenance metadata only. Evaluate visible edits with separate evidence.",
+      "pivot": "Compare with a version or manufacturer metadata from the owner.",
+      "limitation": "A tag can be written by a normal export pipeline."
+    },
+    {
+      "id": "image-colour-profile-check",
+      "goal": "Determine whether a color difference traces to ICC profile or displayed pixel content.",
+      "operation": "Inspect ICC profile and color space with exiftool or image tool, then compare in the same display profile.",
+      "verification": "Record profiles and conversion steps before citing color differences.",
+      "pivot": "Cross-check the archived publisher original in a color-aware viewer.",
+      "limitation": "Browsers and screenshots can apply different color management."
+    },
+    {
+      "id": "image-perceptual-hash-near-match",
+      "goal": "Use a visual hash to cluster near-identical authorized public images for review.",
+      "operation": "Calculate pHash on local copies and independently record SHA-256 and dimensions.",
+      "verification": "Use visual inspection and shared fixed features to evaluate candidates. Record threshold before grouping.",
+      "pivot": "Check timestamped primary sources for candidate provenance.",
+      "limitation": "Distance thresholds vary with crop, rotation and collage."
+    },
+    {
+      "id": "image-visible-crop-provenance",
+      "goal": "Verify whether a circulated image crops nearby evidence from its source.",
+      "operation": "Compare the complete public source image and derivative by aligning fixed features and inspecting excluded margins.",
+      "verification": "Record crop boundaries and any change in apparent context before quoting the image.",
+      "pivot": "Open the photographer or publisher's full caption.",
+      "limitation": "A crop may be purely editorial and does not establish intent."
+    },
+    {
+      "id": "image-watermark-chain",
+      "goal": "Verify whether a visible logo marks authorship, licensed distribution or reposting.",
+      "operation": "Compare the watermark location and sequence across dated public copies and identify official producers.",
+      "verification": "Require independent provenance for authorship rather than a logo alone.",
+      "pivot": "Read photographer credit or licensing record on primary source.",
+      "limitation": "Reposters may overlay marks on third-party material."
+    },
+    {
+      "id": "image-reverse-search-earliest-copy",
+      "goal": "Find the earliest available context for an already public image.",
+      "operation": "Use an authorized reverse-image service or textual search for unique visible features and check dates on original pages.",
+      "verification": "Compare actual image content and dated records; record oldest verified instance, independent of likely first creation.",
+      "pivot": "Open archived copies when timestamps look changed.",
+      "limitation": "Reverse-image engines index incompletely."
+    },
+    {
+      "id": "image-public-caption-attribution",
+      "goal": "Verify whether a caption describes the exact image or its collection.",
+      "operation": "Open official image record and inspect item accession, captions and collection notes.",
+      "verification": "Match filename or image ID and precise setting, people roles or date only when explicitly public and relevant.",
+      "pivot": "Compare related items for captions recycled across the series.",
+      "limitation": "A general collection caption can refer to multiple events."
+    },
+    {
+      "id": "image-c2pa-signed-claim-review",
+      "goal": "Interpret C2PA assertions in public media without treating every signed claim as factual.",
+      "operation": "Use a C2PA verifier such as c2patool on the authorized artifact and inspect validation state and signer.",
+      "verification": "Record verified integrity of signed assertions, identity trust and action claims separately.",
+      "pivot": "Follow ingredient manifests and independent original source if they are available publicly.",
+      "limitation": "Absence of credentials does not imply tampering.",
+      "example": "A publicly distributed C2PA demonstration image and the original signed file"
+    },
+    {
+      "id": "image-cutout-background-check",
+      "goal": "Assess whether visually different backgrounds indicate compositing or cropping.",
+      "operation": "Compare authorized fixed edges, full source frames, lighting and publication versions; document objective observations.",
+      "verification": "Require repeated spatial inconsistency and original-source comparison before inferring compositing.",
+      "pivot": "Check alternate official frames or burst images.",
+      "limitation": "Sharpening and segmentation by a platform can produce edge halos."
+    },
+    {
+      "id": "image-public-sign-glyph-reading",
+      "goal": "Verify a legible public sign without over-trusting OCR.",
+      "operation": "Run OCR on an authorized crop, then compare visible letter shapes and orientation with the full image.",
+      "verification": "Retain uncertain characters and rank plausible readings; link independent official spelling.",
+      "pivot": "Check an official street, station or landmark name if context supports it.",
+      "limitation": "OCR fails with reflections, non-Latin scripts and perspective."
+    },
+    {
+      "id": "image-photo-creation-vs-upload",
+      "goal": "Distinguish when an image was taken from when a site published it.",
+      "operation": "Compare supplied metadata with the original public asset landing page and independent event chronology.",
+      "verification": "Record acquisition, upload and published dates as separate fields.",
+      "pivot": "Read earlier archival captures or an official event gallery.",
+      "limitation": "The upload date can follow creation by years."
+    },
+    {
+      "id": "media-still-frame-vs-poster",
+      "goal": "Check whether a thumbnail is an actual frame from the public video.",
+      "operation": "Extract frames around the supplied timestamp using ffmpeg and compare fixed details to the poster image.",
+      "verification": "Require scene and frame alignment. Record poster URI separately if the thumbnail is external.",
+      "pivot": "Check platform's poster asset metadata or official gallery.",
+      "limitation": "Posters may be separately designed or earlier frames.",
+      "example": "An authorized local MP4 copy of a public lecture, with its published page and the timecode under review"
+    },
+    {
+      "id": "media-frame-rate-timestamp-drift",
+      "goal": "Measure whether frame numbers and video times map correctly in a variable-frame-rate file.",
+      "operation": "Run ffprobe with -show_frames for a bounded relevant interval and compare best-effort timestamps.",
+      "verification": "Avoid deriving time solely as frame number divided by advertised FPS.",
+      "pivot": "Use timecoded playback or subtitle sync to identify a clip boundary.",
+      "limitation": "A container may report average and nominal rates differently.",
+      "example": "An authorized local MP4 copy of a public lecture, with its published page and the timecode under review"
+    },
+    {
+      "id": "media-container-creation-date",
+      "goal": "Compare video container modification date with first published source.",
+      "operation": "Read ffprobe -show_format and approved source page timestamps.",
+      "verification": "Keep QuickTime, MP4 and publisher timestamp semantics distinct, including UTC assumptions.",
+      "pivot": "Compare an original file or archival replay when available.",
+      "limitation": "Transcoding often resets container creation dates.",
+      "example": "An authorized local MP4 copy of a public lecture, with its published page and the timecode under review"
+    },
+    {
+      "id": "media-timecode-offset",
+      "goal": "Verify where a source clip begins relative to its published timecode.",
+      "operation": "Read ffprobe format start_time, stream timestamps and any legitimate embedded timecode track.",
+      "verification": "Match chosen frame visually and note offset before creating a citation fragment.",
+      "pivot": "Open a player URL with a time fragment to verify reference precision.",
+      "limitation": "A player clock can start at zero even if stream PTS is offset.",
+      "example": "An authorized local MP4 copy of a public lecture, with its published page and the timecode under review"
+    },
+    {
+      "id": "media-audio-track-language",
+      "goal": "Confirm which spoken language corresponds to a public audio track label.",
+      "operation": "Read codec and language tags with ffprobe, then listen to a brief authorized segment and compare subtitle language.",
+      "verification": "Distinguish dubbing, translation and original language. Attribute claims to the chosen track.",
+      "pivot": "Check the official delivery specification or alternate track.",
+      "limitation": "Language tags can default to und or be mistranscribed.",
+      "example": "An authorized local MP4 copy of a public lecture, with its published page and the timecode under review"
+    },
+    {
+      "id": "media-subtitles-auto-vs-official",
+      "goal": "Identify whether a public caption text was human supplied or generated.",
+      "operation": "Read the platform track label and caption provenance, then listen to the exact phrase.",
+      "verification": "Quote verified audio when available and record any paraphrase or translation.",
+      "pivot": "Compare transcript on the publisher's official page.",
+      "limitation": "Automatic subtitles can insert or omit negation and names.",
+      "example": "An authorized local MP4 copy of a public lecture, with its published page and the timecode under review"
+    },
+    {
+      "id": "media-video-cut-boundary",
+      "goal": "Determine whether a quoted segment spans an edit or a continuous take.",
+      "operation": "Compare PTS, scene cuts and audio transitions in a limited authorized portion.",
+      "verification": "Time-stamp each cut, then check whether the alleged statement was still continuous across it.",
+      "pivot": "Compare the full original public event stream.",
+      "limitation": "Hard cuts can be normal editorial compression.",
+      "example": "An authorized local MP4 copy of a public lecture, with its published page and the timecode under review"
+    },
+    {
+      "id": "media-video-audio-offset",
+      "goal": "Verify synchronization across a documented public event clip.",
+      "operation": "Compare visible lips or event markers to sound in a few timestamps and inspect stream start offsets.",
+      "verification": "Report consistent offset or drift and keep measurement uncertainty.",
+      "pivot": "Check redundant official audio stream or earlier source encode.",
+      "limitation": "Speech editing or frame interpolation can change apparent alignment.",
+      "example": "An authorized local MP4 copy of a public lecture, with its published page and the timecode under review"
+    },
+    {
+      "id": "media-live-vs-reuploaded-clip",
+      "goal": "Confirm whether the cited video is an original stream or later upload.",
+      "operation": "Compare public upload and stream dates, publisher channel ID, description credits and consistent frame groups.",
+      "verification": "Use source channel and earlier unaltered recording for confirmed chronology.",
+      "pivot": "Search exact event title and organizer site for the original stream.",
+      "limitation": "A later upload can retain the original date in its title.",
+      "example": "An authorized local MP4 copy of a public lecture, with its published page and the timecode under review"
+    },
+    {
+      "id": "media-audio-edit-candidate-review",
+      "goal": "Document audible edit candidates without claiming forensic certainty.",
+      "operation": "Inspect waveform around a relevant short segment and listen for changes in background or abrupt discontinuity.",
+      "verification": "Confirm the change in multiple channels or independent versions before interpreting it.",
+      "pivot": "Compare full published recording against the clip.",
+      "limitation": "Compression, automatic noise suppression and pauses can resemble edits.",
+      "example": "An authorized local MP4 copy of a public lecture, with its published page and the timecode under review"
+    }
+  ]
+}

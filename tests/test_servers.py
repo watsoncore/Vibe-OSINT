@@ -126,6 +126,7 @@ async def test_core_mcp_stdio(tmp_path):
         assert set(tools) == {
             "list_public_skills",
             "discover_components",
+            "read_public_skill",
             "run_public_research",
             "get_case_report",
             "research_public_address",
@@ -133,6 +134,18 @@ async def test_core_mcp_stdio(tmp_path):
         assert "properties" in tools["run_public_research"].inputSchema
         listed = await session.call_tool("list_public_skills")
         assert not listed.isError and "leak-exposure-audit" not in listed.model_dump_json()
+        methods = await session.call_tool(
+            "discover_components",
+            arguments={
+                "kind": "skills",
+                "implementation": "instrumental",
+                "limit": 1,
+            },
+        )
+        assert not methods.isError and methods.structuredContent["next_offset"] == 1
+        method_id = methods.structuredContent["entries"][0]["id"]
+        details = await session.call_tool("read_public_skill", arguments={"skill": method_id})
+        assert not details.isError and "Pivoting" in details.model_dump_json()
         run = await session.call_tool(
             "run_public_research",
             arguments={
@@ -172,6 +185,10 @@ async def test_gansar_mcp_stdio_tool_schemas_and_failure():
             "gansar_investigation_section",
             "gansar_resolve_ens",
             "gansar_investigate_ton_nft",
+            "gansar_start_batch",
+            "gansar_batch_status",
+            "gansar_resume_investigation",
+            "gansar_export_snapshot",
         }
         assert "address" in tools["gansar_get_transactions"].inputSchema["properties"]
         result = await session.call_tool("gansar_get_supported_chains")

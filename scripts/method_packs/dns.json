@@ -1,0 +1,215 @@
+{
+  "category": "dns-intelligence",
+  "implementation": "instrumental",
+  "tools": [
+    "curl",
+    "dns-over-https",
+    "browser"
+  ],
+  "sources": [
+    "https://developers.google.com/speed/public-dns/docs/doh/json",
+    "https://www.iana.org/assignments/rdap-dns/",
+    "https://www.rfc-editor.org/rfc/rfc9083",
+    "https://sslmate.com/ct_search_api/",
+    "https://datatracker.ietf.org/doc/html/rfc4035"
+  ],
+  "example": "example.com",
+  "input": "a public DNS name or published selector with its exact scope",
+  "methods": [
+    {
+      "id": "dns-cname-terminal-proof",
+      "goal": "Verify an official alias from its public CNAME chain.",
+      "operation": "Query https://dns.google/resolve?name=www.example.com&type=CNAME and follow each terminal DNS name once with loop detection.",
+      "verification": "Keep alias owner, target and TTL and confirm all records belong to the same resolution chain.",
+      "pivot": "Resolve the terminal A and AAAA separately if a published endpoint matters.",
+      "limitation": "A recursive response can include both CNAME records and terminal data.",
+      "example": "www.example.com"
+    },
+    {
+      "id": "dns-null-mx-policy",
+      "goal": "Check whether a public domain explicitly signals that it accepts no mail.",
+      "operation": "Query DoH type=MX and parse preference and exchange. Distinguish an exchange consisting of a dot from an empty set.",
+      "verification": "Verify exactly one null MX with preference zero before recording the published mail policy.",
+      "pivot": "Read the domain's official contact page for an authorized communication path.",
+      "limitation": "Absence of MX follows separate SMTP fallback rules and lacks explicit negative policy."
+    },
+    {
+      "id": "dns-spf-policy-structure",
+      "goal": "Interpret the structure of one published SPF policy without testing deliverability.",
+      "operation": "Query root TXT and select only the record starting v=spf1. Join quoted chunks before examining mechanisms.",
+      "verification": "Verify a single SPF policy and record the ALL qualifier and include or redirect semantics.",
+      "pivot": "Read the RFC-linked include policy as a separate source if needed.",
+      "limitation": "SPF evaluates the envelope sender and can exceed DNS lookup limits."
+    },
+    {
+      "id": "dns-dmarc-policy-scope",
+      "goal": "Verify the published policy, subdomain policy and rollout percentage in a DMARC record.",
+      "operation": "Query TXT at _dmarc.{domain} and parse v, p, sp and pct without contacting report destinations.",
+      "verification": "Distinguish a missing sp tag that inherits p from an explicitly published subdomain policy.",
+      "pivot": "Check the organizational domain policy if the subdomain record is absent.",
+      "limitation": "Published policy alone has no evidence of delivery behavior."
+    },
+    {
+      "id": "dns-dkim-selector-record",
+      "goal": "Confirm the published DNS record of a documented DKIM signing selector.",
+      "operation": "Obtain selector from an authorized public message header or docs, then query {selector}._domainkey.{domain} TXT or CNAME.",
+      "verification": "Record the expected selector, d domain binding and whether p is empty for revocation.",
+      "pivot": "Check the public message's Authentication-Results header for the observation closest to delivery.",
+      "limitation": "Selectors vary by sender and should not be guessed from unrelated brands.",
+      "example": "example.com published selector"
+    },
+    {
+      "id": "dns-soa-negative-cache",
+      "goal": "Determine how long a resolver may keep a negative response for one zone.",
+      "operation": "Obtain the SOA in the negative response authority section and compare that record TTL with SOA.MINIMUM.",
+      "verification": "Retain the smaller cache value plus status and qtype. Distinguish NXDOMAIN and NODATA.",
+      "pivot": "Repeat using an independent resolver after the indicated cache window.",
+      "limitation": "Recursive resolvers can cap cache durations."
+    },
+    {
+      "id": "dns-dnskey-parent-ds",
+      "goal": "Check whether a public DNSSEC delegation has a parent DS aligned with the zone key.",
+      "operation": "Fetch DS and DNSKEY via a validating resolver with DNSSEC data enabled; compare key tag, algorithm and digest after recomputation.",
+      "verification": "Use a key tag and digest together. DS absence and validation failure are separate findings.",
+      "pivot": "Check the timing of a published DNSSEC key rollover.",
+      "limitation": "DoH AD reflects resolver validation and is not an independent root chain computation."
+    },
+    {
+      "id": "dns-rrsig-validity-window",
+      "goal": "Identify the validity window of a returned DNSSEC signature.",
+      "operation": "Fetch RRSIGs for a signed RRset and compare signature inception and expiry in UTC.",
+      "verification": "Match covered type, signer and key tag of the expected zone. Write the resolver observation as a separate fact.",
+      "pivot": "Compare signatures from another verifying resolver to check propagation during rollover.",
+      "limitation": "Presence of an RRSIG alone cannot establish that the signature validates."
+    },
+    {
+      "id": "dns-caa-issuance-policy",
+      "goal": "Verify the effective public CAA policy of a domain.",
+      "operation": "Query CAA at the exact name, then walk to the first ancestor with a policy when required. Interpret issue and issuewild distinctly.",
+      "verification": "Keep flags and tag values verbatim and determine the scope of any mandatory unknown property.",
+      "pivot": "Compare candidate CA with a certificate-transparency observation after checking issuance time.",
+      "limitation": "CAA is checked at issuance and an old certificate can reflect a prior policy."
+    },
+    {
+      "id": "dns-ns-delegation-comparison",
+      "goal": "Check that parent delegation and zone NS records agree.",
+      "operation": "Use dig +trace NS example.com or public DNS tools to compare the parent referral with zone NS answers.",
+      "verification": "Normalize trailing dots and compare exact fully qualified hostnames; record the source perspective.",
+      "pivot": "Check glue addresses for in-bailiwick servers only if the question concerns delegation health.",
+      "limitation": "Parent and child can disagree temporarily when nameserver changes propagate."
+    },
+    {
+      "id": "dns-ptr-forward-confirmation",
+      "goal": "Check forward-confirmed reverse DNS for one public endpoint.",
+      "operation": "Open its published PTR via reverse address notation, then resolve the exact PTR name to A or AAAA as appropriate.",
+      "verification": "Require the original IP in the forward set for a forward-confirmed result.",
+      "pivot": "Compare the name with the registry or public service documentation when attributing a service.",
+      "limitation": "Shared PTR or IP can bind infrastructure across different tenants.",
+      "example": "1.1.1.1"
+    },
+    {
+      "id": "dns-https-record-interpretation",
+      "goal": "Read HTTPS service-binding parameters published for one public DNS name.",
+      "operation": "Query DoH type=65 and record priority, target and parameters such as alpn or ipv4hint.",
+      "verification": "Identify AliasMode using priority zero. Treat address hints as hints rather than final answers.",
+      "pivot": "Compare the bound service target or A/AAAA and published protocol documentation.",
+      "limitation": "A resolver or client can omit support for newer parameters."
+    },
+    {
+      "id": "dns-tlsa-public-association",
+      "goal": "Interpret one published TLSA record and certificate association.",
+      "operation": "Query type=52 for the publicly documented _port._transport host and decode usage, selector and matching type.",
+      "verification": "Verify the owner name and compare the appropriate certificate or SPKI digest from supplied evidence.",
+      "pivot": "Check DNSSEC validation for the exact RRset if assessing DANE.",
+      "limitation": "The record has no useful authentication guarantee without the corresponding DNSSEC context."
+    },
+    {
+      "id": "dns-svcb-port-scope",
+      "goal": "Interpret a documented service's DNS SVCB target and port.",
+      "operation": "Query type=64 for the exact documented owner, and read priority and mandatory parameters.",
+      "verification": "Note the difference between default path and alternate port. Query the published endpoint metadata already available.",
+      "pivot": "Compare the result with official vendor protocol documentation.",
+      "limitation": "SVCB can describe alternatives rather than a single mandatory endpoint."
+    },
+    {
+      "id": "dns-resolver-split-observation",
+      "goal": "Record answer differences across two public recursive resolvers for one published name.",
+      "operation": "Query identical question type via Google DoH and an independent public resolver within the same minute.",
+      "verification": "Compare Status, owner, TTL range and data. Distinguish actual geographic routing from cache drift with a second capture.",
+      "pivot": "Check authoritative response data if the discrepancy persists.",
+      "limitation": "Resolver viewpoints and cache ages alter results without requiring different zone data."
+    },
+    {
+      "id": "dns-signed-negative-response",
+      "goal": "Verify a signed denial for a documented absent name using a DNSSEC-aware tool.",
+      "operation": "Capture the negative answer including status, signer and NSEC/NSEC3 evidence for the given lookup.",
+      "verification": "Use the validating resolver's result instead of walking NSEC chains or inferring names from hashes.",
+      "pivot": "Compare SOA and denial timing during a planned update.",
+      "limitation": "NXDOMAIN and an existing owner with no answer for the requested type are distinct."
+    },
+    {
+      "id": "rdap-registry-registrar-boundary",
+      "goal": "Identify which actors a domain RDAP response describes.",
+      "operation": "Find the IANA bootstrap service, query the exact A-label, and review entities limited to registrar and registry roles.",
+      "verification": "Record delegated server and role name separately from DNS NS or service operator.",
+      "pivot": "Follow a documented RDAP related link as a separate provenance record.",
+      "limitation": "An entity display name may be redacted or absent."
+    },
+    {
+      "id": "rdap-domain-event-meaning",
+      "goal": "Distinguish creation, update, renewal and expiry dates from RDAP domain events.",
+      "operation": "Read events of the exact domain object and index by eventAction; keep eventActor only when it is a public institutional role.",
+      "verification": "Match event action to date and exact domain handle before comparing across exports.",
+      "pivot": "Check registry event definitions and a past archival capture if the dates disagree.",
+      "limitation": "Different registries can omit event types, and registration can recur."
+    },
+    {
+      "id": "rdap-status-transfer-context",
+      "goal": "Read currently published domain lifecycle flags and explain which apply.",
+      "operation": "From authoritative RDAP, extract status strings and compare to their official EPP meanings.",
+      "verification": "Separate transfer prohibition from hold and deletion states, and preserve the time observed.",
+      "pivot": "Compare NS answers only if investigating whether a hold changed DNS visibility.",
+      "limitation": "A prohibition flag may be routine registrar protection."
+    },
+    {
+      "id": "rdap-idn-normalization",
+      "goal": "Check that a claimed Unicode domain matches its registered ASCII form.",
+      "operation": "Apply IDNA to the supplied name and compare the A-label to ldhName and unicodeName returned by authoritative RDAP.",
+      "verification": "Treat mixed scripts and confusable labels as candidates for manual inspection, not as identical domains.",
+      "pivot": "Check exact URLs and public business references before linking to a project.",
+      "limitation": "A visually similar display name may resolve to unrelated ASCII labels."
+    },
+    {
+      "id": "ct-leaf-validity-window",
+      "goal": "Check certificate history for one exact public hostname without enumerating sibling hosts.",
+      "operation": "Read Cert Spotter issuances for the exact hostname, project not_before/not_after and dns_names, and retain the issuance ID.",
+      "verification": "Accept only exact SAN or a matching single-label wildcard; validate the wildcard scope explicitly.",
+      "pivot": "Look up certificate fingerprint or CT log proof if the observation matters.",
+      "limitation": "CT records issuance, not active deployment."
+    },
+    {
+      "id": "ct-duplicate-precertificate-control",
+      "goal": "Deduplicate certificates and precertificates in a public log review.",
+      "operation": "List public CT issuances for the exact host and group by certificate fingerprint or stable issuance ID across logs.",
+      "verification": "Distinguish distinct fingerprints from repeated log observations and pre-cert entries.",
+      "pivot": "Use the certificate's issuer and serial as a secondary comparison when hashes differ.",
+      "limitation": "A repeated CT log sighting is evidence of visibility, not an additional certificate deployment."
+    },
+    {
+      "id": "ct-time-vs-domain-history",
+      "goal": "Compare certificate issuance with an independently documented domain timeline.",
+      "operation": "Capture early exact-name CT issuance and registrar creation event, then normalize both to UTC.",
+      "verification": "Check whether earliest observed issuance predates current registration due to re-registration or history coverage.",
+      "pivot": "Inspect archived primary site material around the first certificate time.",
+      "limitation": "CT first sighting bounds observation and may omit earlier deployments."
+    },
+    {
+      "id": "dns-mx-transport-security-records",
+      "goal": "Document MTA-STS and TLS reporting records for a public mail domain.",
+      "operation": "Read _mta-sts and _smtp._tls TXT, then open the documented MTA-STS policy URL if it is published.",
+      "verification": "Validate version tags and compare the policy's MX patterns with the actual public MX set.",
+      "pivot": "Check policy mode and max_age separately from the TLS report URI.",
+      "limitation": "Published transport policy and delivery outcomes describe different evidence."
+    }
+  ]
+}

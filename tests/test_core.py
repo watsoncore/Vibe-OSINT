@@ -51,7 +51,7 @@ async def sample_run(*, case="local", skill="github-release-history", provider="
 
 def test_catalog_paths_and_schemas():
     assert not lint()
-    assert len(skills()) == 28
+    assert len(skills()) >= 500
 
 
 def test_agent_config_syntax():
@@ -168,7 +168,8 @@ async def test_llm_requires_known_citations(monkeypatch):
     finding = run.findings[0]
     cited = finding.id
 
-    async def completion(messages):
+    async def completion(messages, *, response_schema):
+        assert "proposals" in response_schema["properties"]
         supplied = json.loads(messages[-1]["content"])
         assert supplied[0]["id"] == finding.id
         return {

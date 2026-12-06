@@ -1,0 +1,224 @@
+{
+  "category": "geoint",
+  "implementation": "methodological",
+  "tools": [
+    "browser",
+    "openstreetmap",
+    "nasa-worldview"
+  ],
+  "sources": [
+    "https://www.openstreetmap.org/help",
+    "https://wiki.openstreetmap.org/wiki/Overpass_API",
+    "https://worldview.earthdata.nasa.gov/",
+    "https://www.usgs.gov/tools/earthexplorer",
+    "https://browser.dataspace.copernicus.eu/"
+  ],
+  "example": "Tower Bridge, London",
+  "input": "a public landmark, public region, or authorized area with dates and source material",
+  "methods": [
+    {
+      "id": "geo-landmark-bearing-pair",
+      "goal": "Locate a public scene by intersecting bearings from distinctive fixed landmarks.",
+      "operation": "Mark each public landmark on an official map. Estimate compass bearing from horizon cues and compare a second landmark's relative position.",
+      "verification": "Require at least two independent fixed features and document alternate viewpoints with measurement uncertainty.",
+      "pivot": "Check historic imagery for changed structures around the predicted view.",
+      "limitation": "Wide-angle lenses and mirrored images can distort visual bearings."
+    },
+    {
+      "id": "geo-road-layout-validation",
+      "goal": "Verify a public intersection identified from road topology rather than one matching sign.",
+      "operation": "Draw lane junction order, crossings and median geometry, then compare OpenStreetMap ways and an official road map.",
+      "verification": "Confirm turning geometry and adjacent permanent landmarks twice before attributing a location.",
+      "pivot": "Compare dated imagery if construction changed the junction.",
+      "limitation": "Map geometry and imagery dates can differ."
+    },
+    {
+      "id": "geo-buildings-shadow-baseline",
+      "goal": "Compare shadow geometry at a documented public landmark to a claimed time window.",
+      "operation": "Verify local date/time zone and solar azimuth/elevation using a public solar position tool, then compare known vertical references.",
+      "verification": "Give a time interval that accounts for camera tilt and terrain slope. Confirm direction rather than relying on shadow length alone.",
+      "pivot": "Cross-check weather or a second image from the same public event.",
+      "limitation": "Reflections and artificial lighting can look like shadows."
+    },
+    {
+      "id": "geo-public-sign-language-context",
+      "goal": "Use documented public signage languages to narrow a place claim.",
+      "operation": "Read whole visible signs and compare public municipal signage standards or naming policies with the identified landmark.",
+      "verification": "Distinguish official administrative language from advertisements or tourist translations.",
+      "pivot": "Check transit agency design standards if the sign is at a station.",
+      "limitation": "Language can be shared across many regions."
+    },
+    {
+      "id": "geo-street-number-parity",
+      "goal": "Verify an official public address from street numbering patterns.",
+      "operation": "Read municipal addressing guidance and compare nearby public addresses in the published gazetteer.",
+      "verification": "Check the correct numbering direction, parity and locality. Avoid collecting residential addresses.",
+      "pivot": "Confirm the public building's own contact record.",
+      "limitation": "Some blocks use nonstandard numbering or renumbering."
+    },
+    {
+      "id": "geo-historical-place-name",
+      "goal": "Crosswalk an old public place name to its modern official equivalent.",
+      "operation": "Use national gazetteers and primary historical map scans; compare dated administrative boundaries and place class.",
+      "verification": "Require geographic and administrative continuity rather than a name-only translation.",
+      "pivot": "Link a documented official renaming instrument when present.",
+      "limitation": "Names can repeat or be used for several historical sites."
+    },
+    {
+      "id": "geo-admin-boundary-change",
+      "goal": "Determine whether a place belonged to a different jurisdiction at a claimed date.",
+      "operation": "Compare two dated official boundary datasets using the same coordinate system and point-in-polygon test.",
+      "verification": "Record source dataset vintage, boundary level and exact event date if officially documented.",
+      "pivot": "Open the gazette or act changing the boundary.",
+      "limitation": "Modern boundaries cannot be applied retroactively by default."
+    },
+    {
+      "id": "geo-osm-way-history-proof",
+      "goal": "Check whether a public feature's map geometry changed or only its tags changed.",
+      "operation": "Open OpenStreetMap way history for the exact element ID and compare ordered nodes and tags across versions.",
+      "verification": "Compare timestamps and changeset, then corroborate with imagery or an official map.",
+      "pivot": "Follow constituent node histories when the way geometry moved without a new tag.",
+      "limitation": "A map edit date is not a construction date."
+    },
+    {
+      "id": "geo-osm-relational-stop-area",
+      "goal": "Reconcile a public station point with its stop-area and station complex map records.",
+      "operation": "Inspect OSM relation members, roles and route_ref, then compare the official transit stop identifier.",
+      "verification": "Keep entrance nodes, platforms and station grouping as separate entities.",
+      "pivot": "Follow the agency GTFS stop ID for route service verification.",
+      "limitation": "Volunteer map relations may be incomplete or out of date."
+    },
+    {
+      "id": "geo-overpass-landmark-bounded-query",
+      "goal": "Retrieve a known public landmark type in a small documented bounding box.",
+      "operation": "Use Overpass Turbo with a narrow bbox, a public feature tag and output limited to candidate metadata.",
+      "verification": "Cross-check OSM element type and ID, exact tag and known bounds before opening candidate maps.",
+      "pivot": "Verify the top candidate via the official municipal landmark listing.",
+      "limitation": "Coverage depends on mapping and some landmarks exist as relations rather than points."
+    },
+    {
+      "id": "geo-coordinates-axis-order",
+      "goal": "Detect a latitude-longitude swap in a public dataset record.",
+      "operation": "Read dataset CRS metadata and input field order, plot both interpretations if needed and check authoritative known bounds.",
+      "verification": "Require public landmark coordinates falling within the stated administrative polygon.",
+      "pivot": "Compare GeoJSON order and the CRS authority's axis definition.",
+      "limitation": "Both swapped coordinates may be plausible in different countries."
+    },
+    {
+      "id": "geo-map-datum-reprojection",
+      "goal": "Reconcile differing coordinates from a published survey map and a modern dataset.",
+      "operation": "Identify the original CRS and zone from the map legend then reproject using a documented GIS transformation.",
+      "verification": "Check transformation units, datum and accuracy with two known control points.",
+      "pivot": "Compare a current national geodetic authority conversion tool.",
+      "limitation": "A CRS label without transformation details can leave meter-scale ambiguity."
+    },
+    {
+      "id": "geo-imagery-acquisition-vs-publication",
+      "goal": "Distinguish when satellite imagery was taken from when it appeared online.",
+      "operation": "Open Copernicus Browser product description and record sensing start/end plus processing date.",
+      "verification": "Match individual product ID and orbital tile; distinguish mosaic imagery dates.",
+      "pivot": "Inspect the source product's footprint and adjacent acquisitions.",
+      "limitation": "Processing and publication can lag acquisition substantially."
+    },
+    {
+      "id": "geo-sentinel-cloud-coverage",
+      "goal": "Explain whether apparent ground absence can be verified in a selected Sentinel scene.",
+      "operation": "Inspect acquisition and QA/cloud masks for the exact place, not only scene-level cloud percentage.",
+      "verification": "Capture whether cloud, shadow or no-data intersects the actual area before drawing a conclusion.",
+      "pivot": "Select a nearby cloud-free acquisition and compare same band combination.",
+      "limitation": "Cloud percentage for the full tile can misrepresent local conditions.",
+      "example": "A Sentinel-2 L2A collection item covering Tower Bridge and its acquisition date"
+    },
+    {
+      "id": "geo-false-colour-band-check",
+      "goal": "Verify whether a satellite colour claim reflects measured bands or a display composite.",
+      "operation": "Read spectral band setup and processing level, then compare true colour and labelled false-colour versions.",
+      "verification": "Identify which channels encode NIR, red or SWIR and preserve the display settings.",
+      "pivot": "Check a surface reflectance or water index product if relevant.",
+      "limitation": "False-colour appearance alone does not establish material identity."
+    },
+    {
+      "id": "geo-ndvi-phenology-control",
+      "goal": "Distinguish seasonal vegetation change from a documented land-cover transition.",
+      "operation": "Compare NDVI or near-infrared observations from equivalent seasons across years, including cloud and sensor metadata.",
+      "verification": "Match date range, quality mask and area; rule out obvious season/drought differences via independent evidence.",
+      "pivot": "Compare official land-cover or permit records for the same location.",
+      "limitation": "NDVI also responds to weather and sensor or processing differences."
+    },
+    {
+      "id": "geo-shoreline-tide-control",
+      "goal": "Assess a shoreline change using comparable tidal and imagery conditions.",
+      "operation": "Check local gauge tide windows, image acquisition time and shoreline reference, then compare images near similar tide.",
+      "verification": "Require consistent datum and distinguish beach width from actual long-term boundary movement.",
+      "pivot": "Cross-check agency shoreline surveys with mapped uncertainty.",
+      "limitation": "Storm surges and seasonal beach profiles can cause short-term shifts."
+    },
+    {
+      "id": "geo-wildfire-hotspot-uncertainty",
+      "goal": "Corroborate a public wildfire report with remote-sensing hotspot data.",
+      "operation": "Open NASA FIRMS or Worldview active-fire layer at the given date and inspect sensor, confidence and capture time.",
+      "verification": "Compare incident polygons and independent official notice rather than interpreting a detection as an exact perimeter.",
+      "pivot": "Review follow-up acquisitions for persistence and smoke movement.",
+      "limitation": "Hotspots can include industrial heat sources or be missed through clouds."
+    },
+    {
+      "id": "geo-flood-extent-crosscheck",
+      "goal": "Check a reported inundation boundary against independent imagery.",
+      "operation": "Compare pre-event and event-date imagery with an official inundation map and quality masks or radar context.",
+      "verification": "Separate open-water detection, shadow and mapped hazard boundary; require a matching date window.",
+      "pivot": "Cross-check river gauge observations and official incident timeline.",
+      "limitation": "Optical and radar data measure different proxies and coverage."
+    },
+    {
+      "id": "geo-public-transit-service-calendar",
+      "goal": "Validate whether a public transit service is scheduled to run on a specific date.",
+      "operation": "Read the agency's official timetable or GTFS calendar and exceptions for route and service ID.",
+      "verification": "Check local holiday exceptions, time zone and direction; avoid interpreting the schedule as actual vehicle tracking.",
+      "pivot": "Consult published historical service alerts for date-specific disruptions.",
+      "limitation": "GTFS service date can include trips after midnight.",
+      "example": "A public GTFS stop ID with a scheduled service date and agency timezone"
+    },
+    {
+      "id": "geo-flight-track-gap-context",
+      "goal": "Interpret missing ADS-B track portions for a permitted historical public flight question.",
+      "operation": "Review OpenSky historical coverage and capture timestamps, then compare the specific official public route notice.",
+      "verification": "Treat missing observations as coverage gaps; require a reliable transponder match and time window for attribution.",
+      "pivot": "Check airport public operations records where available.",
+      "limitation": "Receiver coverage and eligibility limit conclusions about absence.",
+      "example": "A historical OpenSky public track and its declared sampling window for a known flight"
+    },
+    {
+      "id": "geo-maritime-ais-sampling",
+      "goal": "Compare aggregate public vessel-activity observations against coverage constraints.",
+      "operation": "Open Global Fishing Watch activity methodology, filter by public regional dataset and relevant date scope, then inspect coverage.",
+      "verification": "Separate observed AIS activity, classification and data quality; avoid ongoing tracking of private targets.",
+      "pivot": "Cross-check a published fisheries enforcement or annual statistics report.",
+      "limitation": "Absence of transmitted AIS cannot establish absence from an area.",
+      "example": "A published Global Fishing Watch vessel track and its dataset coverage note"
+    },
+    {
+      "id": "geo-open-aerial-imagery-license",
+      "goal": "Verify acquisition date, geographic footprint and reuse terms of a public aerial mosaic.",
+      "operation": "Read OpenAerialMap item metadata through its source catalog before opening the imagery tile.",
+      "verification": "Require acquisition date and producer provenance; distinguish source license from tile service terms.",
+      "pivot": "Compare the imagery footprint and original dataset citation for reuse.",
+      "limitation": "Some mosaics combine observations from different dates."
+    },
+    {
+      "id": "geo-contour-slope-check",
+      "goal": "Compare terrain slope in a public image with an official elevation source.",
+      "operation": "Read a public DEM or topographic contour dataset for the specified landmark; compare relative slope and visible skyline.",
+      "verification": "Check vertical datum, pixel resolution and rough camera view rather than claiming exact height.",
+      "pivot": "Cross-check a second terrain profile or independent image viewpoint.",
+      "limitation": "DEM pixels can smooth steep terrain and built features."
+    },
+    {
+      "id": "geo-public-place-reverse-match",
+      "goal": "Validate a position-to-place candidate against authoritative addresses and coordinates.",
+      "operation": "Use a permitted reverse-geocoder for the exact point, then read the official public venue's own address and map record.",
+      "verification": "Match locality and venue role. Record point uncertainty and alternative plausible address matches.",
+      "pivot": "Compare street naming against a national address register if the area has several names.",
+      "limitation": "Geocoders can return the nearest feature even when the point lies outside it."
+    }
+  ]
+}

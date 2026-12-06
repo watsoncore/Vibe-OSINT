@@ -1,0 +1,239 @@
+{
+  "category": "token-intelligence",
+  "implementation": "instrumental",
+  "tools": [
+    "curl",
+    "blockscout",
+    "ethereum-json-rpc"
+  ],
+  "sources": [
+    "https://ethereum.org/en/developers/docs/apis/json-rpc/",
+    "https://docs.blockscout.com/api-reference/get-transaction-info",
+    "https://docs.blockscout.com/api-reference/get-token-info",
+    "https://eips.ethereum.org/"
+  ],
+  "example": "0xC02aaA39b223FE8D0A0e5C4F27eAD9083C756Cc2",
+  "input": "a public EVM chain-qualified address, block or transaction hash",
+  "methods": [
+    {
+      "id": "evm-chain-id-proof",
+      "goal": "Verify an RPC response belongs to the expected network.",
+      "operation": "Call eth_chainId and compare the hex result to the official chain registry.",
+      "verification": "Require numeric equality before accepting balances.",
+      "pivot": "Cross-check an official known block hash.",
+      "limitation": "Address bytes can recur across chains.",
+      "example": "Ethereum mainnet official JSON-RPC endpoint and its finalised block"
+    },
+    {
+      "id": "evm-bytecode-existence",
+      "goal": "Confirm runtime code exists at the requested block.",
+      "operation": "Call eth_getCode with exact address and historic block.",
+      "verification": "Distinguish empty code and unavailable historical RPC state.",
+      "pivot": "Compare current code on the same chain.",
+      "limitation": "Pruned nodes may lack past state."
+    },
+    {
+      "id": "evm-native-balance-height",
+      "goal": "Read native account balance at a reproducible block.",
+      "operation": "Call eth_getBalance with an explicit block number.",
+      "verification": "Preserve integer base units and bind to exact block hash.",
+      "pivot": "Cross-check an explorer at the same indexed block.",
+      "limitation": "Balances from different heights may differ.",
+      "example": "Ethereum mainnet 0x0000000000000000000000000000000000000000 at block 20000000"
+    },
+    {
+      "id": "evm-receipt-status-proof",
+      "goal": "Verify execution status of one mined transaction.",
+      "operation": "Fetch eth_getTransactionReceipt and inspect matching transactionHash and blockHash.",
+      "verification": "Record status separately from claimed transaction effect.",
+      "pivot": "Read the successful receipt's event logs.",
+      "limitation": "Historic receipts can use different status representation.",
+      "example": "Ethereum mainnet block 20000000 and one transaction hash from its RPC transaction list"
+    },
+    {
+      "id": "evm-fee-components-reconcile",
+      "goal": "Recompute paid transaction fees from a public receipt.",
+      "operation": "Multiply gasUsed and effectiveGasPrice as exact integers.",
+      "verification": "Keep the published ceiling separate and account for documented L1 fees.",
+      "pivot": "Check the particular chain's fee documentation.",
+      "limitation": "Rollups can add fee components.",
+      "example": "Ethereum mainnet block 20000000 and one transaction hash from its RPC transaction list"
+    },
+    {
+      "id": "evm-block-basefee-proof",
+      "goal": "Verify an EIP-1559-style block's recorded base fee.",
+      "operation": "Use eth_getBlockByNumber and record baseFeePerGas and hash.",
+      "verification": "Keep integer wei and distinguish base fee from tip.",
+      "pivot": "Compare nearby blocks on the same network.",
+      "limitation": "Some networks omit the field.",
+      "example": "Ethereum mainnet block 20000000 and its receipts or saved indexed block hashes"
+    },
+    {
+      "id": "evm-log-topic-type-check",
+      "goal": "Validate the type of an emitted receipt event.",
+      "operation": "Compare the exact log topics with the signature hash from verified ABI.",
+      "verification": "Require emitting address and log index to match.",
+      "pivot": "Compare official protocol event semantics.",
+      "limitation": "Matching topics do not establish publisher identity.",
+      "example": "Ethereum mainnet block 20000000 and its receipts or saved indexed block hashes"
+    },
+    {
+      "id": "evm-log-removed-observation",
+      "goal": "Handle a removed public log after a chain update.",
+      "operation": "Keep logIndex, blockHash and transactionHash; compare latest receipt and canonical block.",
+      "verification": "Distinguish duplicate observations from removed entries.",
+      "pivot": "Check at a later finalized block.",
+      "limitation": "Some explorer indexes retain orphan records briefly.",
+      "example": "Ethereum mainnet block 20000000 and its receipts or saved indexed block hashes"
+    },
+    {
+      "id": "evm-erc20-decimals-provenance",
+      "goal": "Verify ERC-20 unit conversion before quoting a token amount.",
+      "operation": "Compare decimals from the exact published contract and explorer reference.",
+      "verification": "Retain raw integer and distinguish missing from zero decimals.",
+      "pivot": "Match same contract and chain in another explorer.",
+      "limitation": "Nonstandard contracts can report unusual metadata."
+    },
+    {
+      "id": "evm-erc20-transfer-event-vs-call",
+      "goal": "Distinguish an attempted transfer call from an observed event.",
+      "operation": "Check transaction status and inspect Transfer logs by contract and log index.",
+      "verification": "Record emitted events only under the verified receipt context.",
+      "pivot": "Compare the explorer token-transfer projection.",
+      "limitation": "Routers can emit several token transfers.",
+      "example": "Ethereum mainnet block 20000000 and one transaction hash from its RPC transaction list"
+    },
+    {
+      "id": "evm-erc721-token-id-identity",
+      "goal": "Verify one NFT identity by complete chain-qualified key.",
+      "operation": "Check exact contract, network and token ID in the public NFT record.",
+      "verification": "Keep mutable metadata URI separate from on-chain identity.",
+      "pivot": "Verify public owner at the relevant block if available.",
+      "limitation": "Different collections routinely reuse token IDs.",
+      "example": "Ethereum mainnet 0xBC4CA0EdA7647A8aB7C2061c2E118A18a936f13D and token ID 1"
+    },
+    {
+      "id": "evm-erc1155-batch-amounts",
+      "goal": "Separate per-token amounts in a TransferBatch event.",
+      "operation": "Decode ids and values arrays against the published ABI.",
+      "verification": "Require equal array lengths and preserve position pairing.",
+      "pivot": "Compare token-specific records in the official explorer.",
+      "limitation": "A transaction can emit repeated IDs.",
+      "example": "Ethereum mainnet ERC-1155 transaction receipt with a TransferBatch event and its emitting contract"
+    },
+    {
+      "id": "evm-contract-creation-proof",
+      "goal": "Bind a contract to its public deployment transaction.",
+      "operation": "Read explorer's creation transaction and inspect receipt or documented factory trace.",
+      "verification": "Match created contract address and distinguish direct from internal creation.",
+      "pivot": "Check documented factory event for a deployment through a factory.",
+      "limitation": "Direct to=null does not capture all creates."
+    },
+    {
+      "id": "evm-proxy-implementation-snapshot",
+      "goal": "Identify a public proxy's implementation at one block.",
+      "operation": "Compare explorer proxy metadata with documented EIP-1967 slot at the same block.",
+      "verification": "Keep proxy and implementation as separate addresses.",
+      "pivot": "Read project upgrade notices for alternate implementations.",
+      "limitation": "Custom proxy types can use different slots.",
+      "example": "Ethereum mainnet USDC 0xA0b86991c6218b36c1d19D4a2e9Eb0cE3606eB48 and a specific block"
+    },
+    {
+      "id": "evm-proxy-upgrade-event-check",
+      "goal": "Confirm a public upgrade announced by the protocol.",
+      "operation": "Read relevant proxy event receipt using its published ABI.",
+      "verification": "Match new implementation, proxy address and log index.",
+      "pivot": "Compare implementation slot before and after the documented event.",
+      "limitation": "An emitted event alone can be misleading on custom code.",
+      "example": "Ethereum mainnet USDC 0xA0b86991c6218b36c1d19D4a2e9Eb0cE3606eB48 and a specific block"
+    },
+    {
+      "id": "evm-verified-source-vs-runtime",
+      "goal": "Evaluate what explorer code verification actually establishes.",
+      "operation": "Capture the code verification record, network, compiler and address.",
+      "verification": "Keep verification separate from a security audit or safety assertion.",
+      "pivot": "Compare runtime and published artifact metadata.",
+      "limitation": "A proxy verification can refer only to proxy code."
+    },
+    {
+      "id": "evm-transaction-nonce-order",
+      "goal": "Reconcile two public transactions from the same sender.",
+      "operation": "Read sender and nonce on each exact transaction hash.",
+      "verification": "Distinguish same-nonce candidate replacements from sequential state.",
+      "pivot": "Check canonical receipt inclusion for competing hashes.",
+      "limitation": "A replacement can remove older index results.",
+      "example": "Ethereum mainnet block 20000000 and one transaction hash from its RPC transaction list"
+    },
+    {
+      "id": "evm-network-finality-label",
+      "goal": "Check whether observed inclusion is safe or finalized.",
+      "operation": "Read documented safe/finalized tags for the network and compare transaction block hash.",
+      "verification": "Verify the network's finality definition before drawing a conclusion.",
+      "pivot": "Check rollup settlement evidence if relevant.",
+      "limitation": "Some public providers omit safe/finalized tags.",
+      "example": "Ethereum mainnet official JSON-RPC endpoint and its finalised block"
+    },
+    {
+      "id": "evm-address-case-checksum",
+      "goal": "Confirm if presented EVM address spelling is equivalent.",
+      "operation": "Normalize exact bytes and test the published checksum convention separately.",
+      "verification": "Use chain-qualified bytes and preserve supplied spelling for comparison.",
+      "pivot": "Check authoritative record for both display forms.",
+      "limitation": "Some applications display lower-case addresses universally."
+    },
+    {
+      "id": "evm-block-reorg-reconciliation",
+      "goal": "Compare public block records with one height and different hashes.",
+      "operation": "Read current canonical hash and historical competing headers when offered.",
+      "verification": "Verify parentHash and source-specific canonical state.",
+      "pivot": "Check receipts initially tied to the old block for re-inclusion.",
+      "limitation": "Historical explorer instances may not retain orphan records.",
+      "example": "Ethereum mainnet block 20000000 and its receipts or saved indexed block hashes"
+    },
+    {
+      "id": "evm-bridge-message-binding",
+      "goal": "Verify a claimed bridge relationship using a protocol message.",
+      "operation": "Read protocol bridge endpoint and matching public transaction receipts.",
+      "verification": "Require protocol-defined message ID linkage and same chain pair.",
+      "pivot": "Check destination claim or proof status from official explorer.",
+      "limitation": "A routing service can split transfers.",
+      "example": "An official bridge deposit transaction on Ethereum and its settlement receipt on the destination chain"
+    },
+    {
+      "id": "evm-token-symbol-collision",
+      "goal": "Identify different contracts that share a token symbol.",
+      "operation": "Compare contract/network with the issuer's published contract registry.",
+      "verification": "Record each token separately; symbol is just a display field.",
+      "pivot": "Verify wrapped asset mappings with official bridge docs.",
+      "limitation": "Asset names can be self-asserted.",
+      "example": "Ethereum mainnet WETH at 0xC02aaA39b223FE8D0A0e5C4F27eAD9083C756Cc2 and a second result advertising WETH"
+    },
+    {
+      "id": "evm-public-validator-tip-context",
+      "goal": "Separate block fee-recipient field from owner attribution.",
+      "operation": "Read block miner or feeRecipient and check only explicit public service labels.",
+      "verification": "Preserve block height and field semantics with the attribution source.",
+      "pivot": "Review validator or builder documentation for allocation terms.",
+      "limitation": "Recipient can be a service address instead of a person.",
+      "example": "Ethereum mainnet official JSON-RPC endpoint and its finalised block"
+    },
+    {
+      "id": "evm-log-order-within-block",
+      "goal": "Reconstruct the order of public events in one block.",
+      "operation": "Read blockHash, transactionIndex and logIndex from both receipts.",
+      "verification": "Use index ordering only after verifying canonical membership.",
+      "pivot": "Cross-check another event index for omissions.",
+      "limitation": "Timestamp is shared by many records.",
+      "example": "Ethereum mainnet block 20000000 and its receipts or saved indexed block hashes"
+    },
+    {
+      "id": "evm-historical-balance-vs-token-transfer",
+      "goal": "Check why a balance snapshot differs from a transfer record.",
+      "operation": "Read exact token balance at a stated block and compare receipt value independently.",
+      "verification": "Verify chain, token contract, address and block separately.",
+      "pivot": "Review rebasing semantics or other events in the window.",
+      "limitation": "Some supply changes have no transfer event.",
+      "example": "Ethereum mainnet 0x0000000000000000000000000000000000000000 at block 20000000"
+    }
+  ]
+}

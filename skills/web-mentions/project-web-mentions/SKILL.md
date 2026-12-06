@@ -9,6 +9,7 @@ requires:
   env: [BRAVE_API_KEY]
 inputs: [value, limit]
 outputs: [findings, relationships, outcomes]
+implementation: executable
 ---
 
 ## Назначение

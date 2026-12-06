@@ -138,3 +138,53 @@
   output_schema: tools/list outputSchema
   docs: integrations/gansar/README.md
   tests: tests/test_servers.py
+- id: read-public-skill
+  name: read_public_skill
+  server: vibe-osint
+  description: Read a portable skill with its primary sources and verification steps.
+  category: research
+  status: integrated
+  input_schema: tools/list inputSchema
+  output_schema: tools/list outputSchema
+  docs: integrations/codex/README.md
+  tests: tests/test_servers.py
+- id: gansar-start-batch
+  name: gansar_start_batch
+  server: vibe-gansar
+  description: Queue public wallet investigations and return the batch ID.
+  category: blockchain-research
+  status: integrated
+  input_schema: tools/list inputSchema
+  output_schema: tools/list outputSchema
+  docs: integrations/gansar/README.md
+  tests: tests/test_servers.py
+- id: gansar-batch-status
+  name: gansar_batch_status
+  server: vibe-gansar
+  description: Read per-address results and failures from a batch.
+  category: blockchain-research
+  status: integrated
+  input_schema: tools/list inputSchema
+  output_schema: tools/list outputSchema
+  docs: integrations/gansar/README.md
+  tests: tests/test_servers.py
+- id: gansar-resume-investigation
+  name: gansar_resume_investigation
+  server: vibe-gansar
+  description: Resume an existing snapshot and return its child ID.
+  category: blockchain-research
+  status: integrated
+  input_schema: tools/list inputSchema
+  output_schema: tools/list outputSchema
+  docs: integrations/gansar/README.md
+  tests: tests/test_servers.py
+- id: gansar-export-snapshot
+  name: gansar_export_snapshot
+  server: vibe-gansar
+  description: Export the native report to HTML or PDF and return its local artifact metadata.
+  category: blockchain-research
+  status: integrated
+  input_schema: tools/list inputSchema
+  output_schema: tools/list outputSchema
+  docs: integrations/gansar/README.md
+  tests: tests/test_servers.py

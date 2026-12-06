@@ -1,0 +1,240 @@
+{
+  "category": "github-intelligence",
+  "implementation": "instrumental",
+  "tools": [
+    "github-rest",
+    "gh"
+  ],
+  "sources": [
+    "https://docs.github.com/en/rest",
+    "https://docs.github.com/en/rest/repos",
+    "https://docs.github.com/en/rest/actions",
+    "https://docs.github.com/en/rest/licenses"
+  ],
+  "example": "psf/requests",
+  "input": "a public repository slug owner/repo, or the exact tag or issue number named in the task",
+  "methods": [
+    {
+      "id": "repo-license-provenance",
+      "goal": "Verify the license attached to a public repository revision.",
+      "operation": "Use gh api repos/psf/requests/license and open the returned html_url at the investigated revision.",
+      "verification": "Record SPDX and the actual LICENSE blob SHA. Compare the scope of any separately licensed subdirectories.",
+      "pivot": "Compare the LICENSE blob on the release tag with the default branch.",
+      "limitation": "GitHub can return NOASSERTION for custom or mixed terms."
+    },
+    {
+      "id": "repo-default-branch-provenance",
+      "goal": "Anchor a default branch observation to an exact commit.",
+      "operation": "Read GET /repos/psf/requests and then GET /repos/psf/requests/branches/{default_branch}.",
+      "verification": "Store branch name and commit.sha together so the operator can reopen the same revision.",
+      "pivot": "Inspect GET /repos/{owner}/{repo}/commits/{sha} for the commit date.",
+      "limitation": "A moving default branch makes the name alone an unstable citation."
+    },
+    {
+      "id": "repo-fork-parent-chain",
+      "goal": "Trace a fork to the GitHub parent and source recorded by the platform.",
+      "operation": "Read GET /repos/{owner}/{repo} and project fork, parent.full_name and source.full_name.",
+      "verification": "Direct parent and ultimate source represent different hops. Match the repository IDs where available.",
+      "pivot": "Request the parent record separately to see its current visibility and archival state.",
+      "limitation": "A detached or transferred fork can have changed provenance since a past citation.",
+      "example": "octocat/Spoon-Knife"
+    },
+    {
+      "id": "repo-contribution-entrypoint",
+      "goal": "Find the exact repository version of its contribution rules.",
+      "operation": "Read GET /repos/psf/requests/community/profile and follow files.contributing.html_url.",
+      "verification": "Check whether the link applies at project scope or is inherited from an organization defaults repository.",
+      "pivot": "Use the contributors guide history to place a change in procedure on a date.",
+      "limitation": "The community profile can omit custom documentation stored in other paths."
+    },
+    {
+      "id": "repo-code-of-conduct-origin",
+      "goal": "Identify where a public project keeps its contributor conduct policy.",
+      "operation": "Read community/profile for files.code_of_conduct and open the linked policy.",
+      "verification": "Compare the repository, ref and blob identity with the original code-of-conduct project before attributing authorship.",
+      "pivot": "Record project-specific modifications from the actual file history.",
+      "limitation": "A template title alone cannot identify local variations."
+    },
+    {
+      "id": "repo-issue-template-audit",
+      "goal": "Determine which public issue types the project asks reporters to use.",
+      "operation": "Read GET /repos/psf/requests/contents/.github/ISSUE_TEMPLATE and open the templates at an exact ref.",
+      "verification": "Distinguish config.yml contact routes from issue form or Markdown template files.",
+      "pivot": "Compare the directory tree on a release tag to the current branch.",
+      "limitation": "The API can return 404 where templates are in an organization defaults repository."
+    },
+    {
+      "id": "repo-release-asset-digest",
+      "goal": "Tie a downloadable release artifact to the digest published by GitHub.",
+      "operation": "Read GET /repos/{owner}/{repo}/releases/tags/{tag}; inspect assets without executing them.",
+      "verification": "Match asset name, size and digest to the documented artifact for the intended platform.",
+      "pivot": "Compare the digest with a separately published checksum or signature.",
+      "limitation": "Older releases may lack an asset digest field.",
+      "example": "cli/cli v2.80.0"
+    },
+    {
+      "id": "repo-tag-target-peeling",
+      "goal": "Resolve an annotated tag through its tagged object to the associated commit.",
+      "operation": "Read GET /repos/psf/requests/git/ref/tags/v2.34.2 and follow GET /git/tags/{sha} when object.type is tag.",
+      "verification": "Preserve the ref SHA and peeled commit SHA. A tag object and a commit object have distinct meanings.",
+      "pivot": "Compare the peeled SHA with the release's documented source revision.",
+      "limitation": "A moved tag can change today’s target and leave old releases unchanged.",
+      "example": "psf/requests v2.34.2"
+    },
+    {
+      "id": "repo-release-prerelease-audit",
+      "goal": "Determine whether a version was intentionally published as a prerelease.",
+      "operation": "Read GET /repos/{owner}/{repo}/releases/tags/{tag} and record prerelease, draft and published_at.",
+      "verification": "Check that prerelease is an explicit API boolean instead of inferring it from a tag suffix.",
+      "pivot": "Check the tagged CHANGELOG entry and the next stable release.",
+      "limitation": "A tag can exist without any Release record.",
+      "example": "psf/requests v2.34.2"
+    },
+    {
+      "id": "repo-commit-signer-status",
+      "goal": "Distinguish GitHub signature verification from a claimed repository author.",
+      "operation": "Read GET /repos/{owner}/{repo}/commits/{sha} and isolate commit.verification.",
+      "verification": "Record verified and reason at observation time. Keep the public commit SHA as the identifier.",
+      "pivot": "Inspect signed tag verification independently when establishing release provenance.",
+      "limitation": "A valid signature does not establish a person's real-world identity."
+    },
+    {
+      "id": "repo-commit-path-history",
+      "goal": "Date the arrival of a specific public file from the commit listing.",
+      "operation": "Use GET /repos/psf/requests/commits with path=LICENSE and sha={ref}.",
+      "verification": "Record the oldest returned SHA only after checking further pages and rename evidence.",
+      "pivot": "Inspect the parent diff to identify a prior path after a rename.",
+      "limitation": "GitHub path filtering may stop at a rename or imported history."
+    },
+    {
+      "id": "repo-compare-tag-ancestry",
+      "goal": "Check whether two release tags lie on the same line of commits.",
+      "operation": "Use GET /repos/psf/requests/compare/{base}...{head}; read status, ahead_by, behind_by and merge_base_commit.",
+      "verification": "Distinguish identical, ahead, behind and diverged before interpreting differences.",
+      "pivot": "Open the merge-base commit and compare changes with the published changelog.",
+      "limitation": "The changed-files list is capped even when the comparison is correct."
+    },
+    {
+      "id": "repo-pull-merge-link",
+      "goal": "Trace a public pull request to a merged source change.",
+      "operation": "Read GET /repos/{owner}/{repo}/pulls/{number}; inspect merged_at, base.ref and merge_commit_sha.",
+      "verification": "Use merged_at together with the commit lookup because merge_commit_sha can be provisional before merge.",
+      "pivot": "Look up the merge commit and its PR association on the target branch.",
+      "limitation": "Squash and rebase strategies can rewrite individual commit hashes."
+    },
+    {
+      "id": "repo-issue-cross-reference",
+      "goal": "Connect a public issue to a cited PR or follow-up issue.",
+      "operation": "Read GET /repos/{owner}/{repo}/issues/{number}/timeline and inspect link or cross-reference events.",
+      "verification": "Require the originating repository and issue number. Treat verbal references without a link as candidates.",
+      "pivot": "Open the referenced issue or PR and compare its date and scope.",
+      "limitation": "Issue timeline events may be missing for inaccessible records."
+    },
+    {
+      "id": "repo-issue-label-glossary",
+      "goal": "Establish what an issue label means in the repository that uses it.",
+      "operation": "Read GET /repos/psf/requests/labels and capture each relevant label's description, name and ID.",
+      "verification": "Same-named labels from forks can mean different things. Match repository and label ID.",
+      "pivot": "Inspect a few issues where the label appears to identify local practice.",
+      "limitation": "Renamed labels can preserve an ID while changing their displayed name."
+    },
+    {
+      "id": "repo-milestone-status-audit",
+      "goal": "Separate a project's planned work from actual milestone completion.",
+      "operation": "Read GET /repos/psf/requests/milestones?state=all and inspect due_on, closed_at, open_issues and closed_issues.",
+      "verification": "Record whether the milestone was closed, whether it had a due date and how many issues remained.",
+      "pivot": "Open the actual release and compare the milestone's scope with shipped items.",
+      "limitation": "Due dates can be null or changed without a release."
+    },
+    {
+      "id": "repo-archive-date-context",
+      "goal": "Establish the current archive status and time bounds for available activity.",
+      "operation": "Read archived, pushed_at and updated_at from GET /repos/{owner}/{repo}, then check the upstream announcement if available.",
+      "verification": "Only archived is direct evidence of read-only status. Do not equate push or metadata time with archive time.",
+      "pivot": "Find a dated original announcement or a reliable archived copy.",
+      "limitation": "The public REST record has no exact archive event date.",
+      "example": "WebBreacher/WhatsMyName"
+    },
+    {
+      "id": "repo-topic-ownership-review",
+      "goal": "Determine whether a discoverability topic is maintained by a repository's owner.",
+      "operation": "Read GET /repos/psf/requests/topics and note the collection time and canonical slug.",
+      "verification": "Treat topic name as project metadata. Check repository description and docs for matching domain claims.",
+      "pivot": "Compare primary project terminology in README or package registry.",
+      "limitation": "A topic can be broad or marketing-oriented."
+    },
+    {
+      "id": "repo-language-byte-share",
+      "goal": "Check the language proportions GitHub computed for a public repository.",
+      "operation": "Read GET /repos/psf/requests/languages and divide each byte count by the sum of returned counts.",
+      "verification": "Report byte fractions and keep language names exactly as returned. Check vendored assets separately.",
+      "pivot": "Inspect .gitattributes linguist overrides at the same commit.",
+      "limitation": "Byte share does not measure effort or runtime relevance."
+    },
+    {
+      "id": "repo-tree-truncation-audit",
+      "goal": "Verify whether an API tree listing is complete enough for a path inventory.",
+      "operation": "Read GET /repos/psf/requests/git/trees/{sha}?recursive=1 and check truncated before drawing a conclusion.",
+      "verification": "When truncated is true, walk only the relevant subtrees with separate tree IDs.",
+      "pivot": "Capture the target file's Git object SHA as stronger provenance.",
+      "limitation": "A partial tree cannot substantiate the absence of a file."
+    },
+    {
+      "id": "repo-source-file-immutability",
+      "goal": "Capture a source file using an immutable reference for citation.",
+      "operation": "Read GET /repos/psf/requests/contents/README.md?ref={commit_sha}; verify type=file and blob sha.",
+      "verification": "Link to blob/{commit_sha}/README.md and keep the blob ID distinct from commit ID.",
+      "pivot": "Compare the same path on another ref for content-change analysis.",
+      "limitation": "The contents endpoint may omit large file content."
+    },
+    {
+      "id": "repo-git-submodule-provenance",
+      "goal": "Determine whether a project path is a submodule and exactly what it references.",
+      "operation": "Inspect GET /repos/{owner}/{repo}/git/trees/{sha} for mode 160000 and read .gitmodules at the same ref.",
+      "verification": "Join the gitlink commit with the configured repository URL and path.",
+      "pivot": "Verify the referenced commit in the actual submodule repository if public.",
+      "limitation": "A submodule URL can be relative or inaccessible."
+    },
+    {
+      "id": "repo-workflow-run-publishing-proof",
+      "goal": "Check whether a public release workflow actually completed at a cited revision.",
+      "operation": "Read GET /repos/{owner}/{repo}/actions/runs and filter by head_sha or workflow ID.",
+      "verification": "Require matching head_sha, status and conclusion. Record the original run permalink.",
+      "pivot": "Compare the artifact name in the run with the actual Release asset list.",
+      "limitation": "Deleted or expired workflow artifacts can prevent independent artifact recovery.",
+      "example": "cli/cli"
+    },
+    {
+      "id": "repo-pages-deployment-status",
+      "goal": "Check whether a public repository advertises GitHub Pages and identify the visible deployment.",
+      "operation": "Read GET /repos/{owner}/{repo}/pages if permitted and cross-check the public landing URL.",
+      "verification": "Match source branch or workflow build to a public URL and record the time the URL was observed.",
+      "pivot": "Check the GitHub Pages workflow run and later deployments.",
+      "limitation": "The endpoint may require repository access even when the site is public."
+    },
+    {
+      "id": "repo-contributor-count-context",
+      "goal": "Compare a repository's published contributor listing with its aggregation rules.",
+      "operation": "Read GET /repos/psf/requests/contributors?anon=0 and page only the required range.",
+      "verification": "Use count and displayed public login only. Keep bots and anonymous contributions outside a person-count conclusion.",
+      "pivot": "Check CONTRIBUTORS or maintainers documentation for roles rather than inferring them.",
+      "limitation": "GitHub caches contributor data and can aggregate email aliases."
+    },
+    {
+      "id": "repo-organization-relationship-proof",
+      "goal": "Distinguish a public organization-owned project from an unrelated copy.",
+      "operation": "Read GET /repos/{owner}/{repo} and GET /orgs/{owner}; match owner.type and public organization slug.",
+      "verification": "Confirm the official organization website references the same repository or namespace.",
+      "pivot": "Follow the official organization project directory for names of related repos.",
+      "limitation": "Organization membership data may be private and is unnecessary for this check."
+    },
+    {
+      "id": "repo-advisory-fix-reference",
+      "goal": "Document the official patched versions in a public project advisory.",
+      "operation": "Open the project's GitHub Security Advisories or use GET /repos/{owner}/{repo}/security-advisories when available.",
+      "verification": "Extract GHSA or CVE identifiers, patched versions and publish date. Corroborate by release tag.",
+      "pivot": "Check the upstream changelog for the remediation announcement.",
+      "limitation": "A package ecosystem and repository can use different version names."
+    }
+  ]
+}

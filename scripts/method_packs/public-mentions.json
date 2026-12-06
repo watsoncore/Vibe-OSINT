@@ -1,0 +1,221 @@
+{
+  "category": "web-mentions",
+  "implementation": "methodological",
+  "tools": [
+    "browser",
+    "web-search",
+    "brave-search",
+    "tgstat",
+    "llm"
+  ],
+  "sources": [
+    "https://api-dashboard.search.brave.com/documentation/services/web-search",
+    "https://api-dashboard.search.brave.com/documentation/services/llm-context",
+    "https://api.tgstat.ru/docs/ru/posts/search.html",
+    "https://schema.org/Article"
+  ],
+  "example": "OpenStreetMap",
+  "input": "a public organization, project, product or publicly documented event",
+  "methods": [
+    {
+      "id": "mentions-brand-disambiguator-query",
+      "goal": "Find public mentions when a brand name is a common word.",
+      "operation": "Search the exact brand name plus its official domain or distinct product terminology.",
+      "verification": "Require matching official context before grouping mentions.",
+      "pivot": "Search the organization legal name if ambiguity persists.",
+      "limitation": "A keyword alone retrieves frequent unrelated references."
+    },
+    {
+      "id": "mentions-original-quote-discovery",
+      "goal": "Find the primary publication behind a circulating quotation.",
+      "operation": "Search a distinctive short phrase in quotes with a stable entity or date.",
+      "verification": "Check exact quotation including attribution and negation.",
+      "pivot": "Compare first confirmed archive capture of the primary source.",
+      "limitation": "Search result ordering does not establish chronology."
+    },
+    {
+      "id": "mentions-syndication-canonicality",
+      "goal": "Group syndicated news copies under their documented origin.",
+      "operation": "Open public copies and compare canonical links, author credit and text overlap.",
+      "verification": "Require source attribution before treating copies as independent evidence.",
+      "pivot": "Locate the original wire or first-party press release.",
+      "limitation": "Manual rewrites can omit syndication links."
+    },
+    {
+      "id": "mentions-article-date-corroboration",
+      "goal": "Verify a search result date against publication and update metadata.",
+      "operation": "Open the article and compare displayed dates with JSON-LD and archived first copy.",
+      "verification": "Keep timezone, dateModified and datePublished separate.",
+      "pivot": "Check another official record if date matters to event order.",
+      "limitation": "Snippet dates can reflect crawling or revision."
+    },
+    {
+      "id": "mentions-search-language-recall",
+      "goal": "Compare retrieval of a public event in two languages.",
+      "operation": "Query equivalent official terminology in two locales and save precise terms.",
+      "verification": "Group translated copies and separate distinct primary evidence.",
+      "pivot": "Check original-language press archive.",
+      "limitation": "Machine translation can introduce terms absent from source."
+    },
+    {
+      "id": "mentions-verified-platform-project-link",
+      "goal": "Confirm an official project profile through public links.",
+      "operation": "Compare official website outbound URL and public profile homepage.",
+      "verification": "Require a first-party cross-reference rather than matching handle.",
+      "pivot": "Check historical website captures for username changes.",
+      "limitation": "Platform badges and vanity handles change."
+    },
+    {
+      "id": "mentions-public-release-announcement",
+      "goal": "Find the first-party announcement for an exact release.",
+      "operation": "Search exact public product and version, then compare official announcement and changelog.",
+      "verification": "Distinguish preview and general availability and record formal dates.",
+      "pivot": "Inspect stable changelog permalink.",
+      "limitation": "Tag, package and announcement dates may differ."
+    },
+    {
+      "id": "mentions-broken-source-recovery",
+      "goal": "Recover a public source behind a dead citation.",
+      "operation": "Search exact public title or accession and open the publisher's matching replacement.",
+      "verification": "Require matching authorship, date and source text.",
+      "pivot": "Look up the original archive capture when necessary.",
+      "limitation": "A dead URL may be migrated or withdrawn."
+    },
+    {
+      "id": "mentions-event-name-year-binding",
+      "goal": "Disambiguate recurring events with reused titles.",
+      "operation": "Search title, edition year, city and organizer.",
+      "verification": "Require an official event page for the relevant date and venue.",
+      "pivot": "Open organizer archive for historical editions.",
+      "limitation": "Annual events can reuse filenames and hashtags."
+    },
+    {
+      "id": "mentions-search-snippet-upgrade",
+      "goal": "Promote a search snippet to a primary-source observation.",
+      "operation": "Open permitted public result and verify whole paragraph and author context.",
+      "verification": "Retain indexed-excerpt status if text cannot be found.",
+      "pivot": "Try a dated public archive of the exact URL.",
+      "limitation": "Search engines can stitch fragments from multiple paragraphs."
+    },
+    {
+      "id": "mentions-topic-phrase-negation-control",
+      "goal": "Avoid confusing discussion of an allegation with confirmation.",
+      "operation": "Read adjacent words, qualifiers and attribution in the full public source.",
+      "verification": "Require text actually asserting the precise claim.",
+      "pivot": "Find the official document cited by the article.",
+      "limitation": "Mentions can be ironic, tentative or negated."
+    },
+    {
+      "id": "mentions-project-abbreviation-crosscheck",
+      "goal": "Identify which public project an acronym means in an article.",
+      "operation": "Find first expansion in source or linked official glossary.",
+      "verification": "Compare geography, subject and full name before merging.",
+      "pivot": "Search expanded name with a dated primary source.",
+      "limitation": "Many acronyms span unrelated domains."
+    },
+    {
+      "id": "mentions-multilingual-brand-alias",
+      "goal": "Verify variants of an organization name in relevant languages.",
+      "operation": "Compare official localized site, registry alternate names and local press.",
+      "verification": "Confirm aliases only when source backs spelling and scope.",
+      "pivot": "Use verified alias in a bounded new search.",
+      "limitation": "Transliteration conventions can differ."
+    },
+    {
+      "id": "mentions-exact-version-regression-claim",
+      "goal": "Trace a public product change to an exact released version.",
+      "operation": "Compare announced change in public changelog, published issue and docs.",
+      "verification": "Match version and platform using official evidence.",
+      "pivot": "Read maintainer statement for resolution status.",
+      "limitation": "Unreleased branch behavior can differ."
+    },
+    {
+      "id": "mentions-official-url-change",
+      "goal": "Verify that a public project moved its official site.",
+      "operation": "Compare web redirects, announcement and reciprocal links on official domains.",
+      "verification": "Require documented first-party scope and dated evidence.",
+      "pivot": "Retain old URL provenance when deciding the canonical homepage.",
+      "limitation": "Expired domains can be reused by unrelated operators."
+    },
+    {
+      "id": "mentions-telegram-public-post-binding",
+      "goal": "Find an exact public channel post behind a TGStat result.",
+      "operation": "Run Posts Search for public project keywords and open t.me/channel/id.",
+      "verification": "Confirm channel, post ID, date and actual text.",
+      "pivot": "Follow the first-party announcement if the post links it.",
+      "limitation": "Indexes can retain stale excerpts."
+    },
+    {
+      "id": "mentions-telegram-forward-origin",
+      "goal": "Trace a public Telegram repost to its publicly linked original.",
+      "operation": "Open forward attribution and compare source post ID, date and wording.",
+      "verification": "Keep originating and forwarding channels distinct.",
+      "pivot": "Find the earliest first-party publication if attribution is unavailable.",
+      "limitation": "Original message may no longer be reachable."
+    },
+    {
+      "id": "mentions-telegram-edit-timestamp",
+      "goal": "Check whether contradictory text copies reflect a public post edit.",
+      "operation": "Compare live post and dated archived excerpt at the same message ID.",
+      "verification": "Record observed differences and times without inferring motivation.",
+      "pivot": "Check follow-up correction post when present.",
+      "limitation": "Public viewers lack complete edit history."
+    },
+    {
+      "id": "mentions-telegram-channel-rename",
+      "goal": "Disambiguate channel names that changed over time.",
+      "operation": "Use TGStat channel metadata and official linked profile history, matching channel ID.",
+      "verification": "Treat display and username spelling as dated observations.",
+      "pivot": "Check freshest public link on the organization's website.",
+      "limitation": "Handle recycling can produce unrelated replacement channels."
+    },
+    {
+      "id": "mentions-telegram-link-authority",
+      "goal": "Determine if a public channel link is a documented official outlet.",
+      "operation": "Read organization's official Telegram link and compare TGStat metadata and platform URL.",
+      "verification": "Require exact current namespace and official source.",
+      "pivot": "Check past organization statements for outlet changes.",
+      "limitation": "Similar handles and copied bios can be unofficial."
+    },
+    {
+      "id": "mentions-cross-channel-amplification",
+      "goal": "Compare spread of one public announcement across selected public channels.",
+      "operation": "Collect a fixed date window and compare exact text, URLs and explicit forward labels.",
+      "verification": "Group confirmed copies without counting them as independent sources.",
+      "pivot": "Locate earliest verified publication and any original commentary.",
+      "limitation": "Index time is not first publication time."
+    },
+    {
+      "id": "mentions-public-channel-topic-drift",
+      "goal": "Check whether a public project channel changed topic over time.",
+      "operation": "Take two fixed-date post samples and record evidence for defined topic categories.",
+      "verification": "Track sample size and visibility gaps.",
+      "pivot": "Check pinned statements for declared scope changes.",
+      "limitation": "A small sample can reflect temporary events."
+    },
+    {
+      "id": "mentions-telegram-announcement-local-time",
+      "goal": "Align a public channel notice with official event timing.",
+      "operation": "Compare TGStat post epoch, visible post time and event timezone.",
+      "verification": "Normalize to UTC and record timezone source and date precision.",
+      "pivot": "Verify whether reposts or edited times are cited in secondary articles.",
+      "limitation": "Daylight savings can alter local day boundaries."
+    },
+    {
+      "id": "mentions-search-negative-retrieval",
+      "goal": "Report an inconclusive search with reproducible query traces.",
+      "operation": "Write query terms, engines and date windows; run alternative official terminology.",
+      "verification": "State no qualifying match in that checked scope.",
+      "pivot": "Check official archives or start from a better identifier.",
+      "limitation": "Ranking and source reach vary across sources."
+    },
+    {
+      "id": "mentions-claim-counterevidence-screen",
+      "goal": "Find primary public counterevidence for a project claim.",
+      "operation": "Search precise claim and opposing terms, then read the primary passages.",
+      "verification": "Compare scope, dates and definitions before declaring a contradiction.",
+      "pivot": "Find any later correction or exact cited policy.",
+      "limitation": "Snippets can selectively surface apparent contradictions."
+    }
+  ]
+}

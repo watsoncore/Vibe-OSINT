@@ -1,8 +1,16 @@
 # Vibe-OSINT
 
-Vibe-OSINT собирает проверяемые сведения о публичных проектах, организациях, доменах и блокчейн-адресах. CLI сохраняет каждый запуск в SQLite, включая статус каждого источника. Из одного дела можно выгрузить JSON, граф или читаемый Markdown-отчёт.
+Vibe-OSINT помогает разобраться в публичных данных и потом вспомнить, откуда взялся каждый вывод. GitHub, реестры, DNS, блокчейны, документы и снимки спутников живут в разных местах. Собрать всё по вкладкам легко. Объяснить через неделю, какая из них доказывала вывод, уже веселее.
 
-Каталог содержит 28 навыков, в том числе 14 на базе Gansar. Он покрывает веб-упоминания, публичные публикации Telegram, GitHub, регистрационные и маршрутизационные сведения, корпоративные реестры, аудит подписки HIBP и исследования в 11 блокчейн-сетях. У каждого навыка есть методика, входная схема и условия проверки.
+В [каталоге](catalogs/skills.yaml) 506 навыков. У каждого свой вопрос, источники, порядок проверки и пример.
+
+| Вид навыка | Сколько | Как работает |
+|---|---:|---|
+| Исполняемый | 34 | Запускается через `vibe-osint run`. CLI сохраняет наблюдения и исходы провайдеров в SQLite. |
+| Инструментальный | 269 | Агент или исследователь выполняет шаги в конкретном MCP, CLI, обозревателе или внешнем API. |
+| Методологический | 203 | Исследователь или агент сверяет источники, проверяет гипотезу или собирает отчёт. |
+
+У CLI 19 зарегистрированных провайдеров. Среди новых источников Crossref, DataCite, USGS, Federal Register, World Bank и Google Public DNS. Для этих шести ключи не нужны.
 
 ## Установка
 
@@ -38,24 +46,33 @@ uv run vibe-osint run domain-intelligence example.com --case registry
 uv run vibe-osint run ip-intelligence 1.1.1.1 --case registry
 ```
 
-Если источник вернул ошибку, она попадёт в `outcomes` отдельно от наблюдений. При сбое всех источников CLI запишет запуск и вернёт код 2. SQLite хранится в `.vibe-osint/`, путь задаёт `VIBE_DATA_DIR`. Для раздельных рабочих контекстов задавайте разные каталоги данных.
+Если источник упал, ищите причину в `outcomes`. Когда упали все, CLI запишет запуск и вернёт код 2. В отчёте будет видно, где запрос не сработал и где источник ответил пустым результатом. SQLite живёт в `.vibe-osint/`. Задайте `VIBE_DATA_DIR`, если хотите хранить дела отдельно.
 
 Когда публикация даёт новое направление поиска, передайте её ID через `run --from-evidence ev-… --case requests`. CLI проверяет принадлежность находки к делу и сохраняет ссылку на неё. `vibe-osint compare requests ev-… ev-…` показывает, относятся ли две находки к одному источнику или одному нормализованному идентификатору.
 
-## Gansar и агенты
+## Gansar
 
-Gansar API вызывает штатный мультичейн-анализатор и сохраняет ограниченный снимок адреса. Vibe-OSINT преобразует транзакции, балансы, токены, хронологию, метки, контрагентов, контракты, пути и граф из этого снимка в наблюдения со ссылками. Также доступны проверка прямой записи ENS, наблюдения по TON NFT и прямые запросы к Blockscout и Esplora.
+Gansar собирает снимки публичных адресов в 11 сетях. Снимок можно прочитать по секциям, продолжить после перезапуска API и выгрузить в HTML или PDF. Пакет принимает до восьми адресов и возвращает статус каждого по отдельности. MCP сохраняет экспорт локально и возвращает путь и SHA-256. [Запуск API и список операций](integrations/gansar/README.md).
 
 ```powershell
 uv run vibe-osint run multi-chain-address-research 0x0000000000000000000000000000000000000000 --chains eth polygon --case chain
-uv run vibe-osint investigate-chain 0x0000000000000000000000000000000000000000 --chain eth --case chain --max-steps 3
+uv run vibe-osint investigate-chain 0x0000000000000000000000000000000000000000 --chain eth --case chain --max-steps 3 --llm
 uv run vibe-osint report chain --format graph
-uv run vibe-osint catalog tools
+```
+
+С `--llm` модель выбирает следующую доступную секцию или проверку в Blockscout, а CLI выполняет запрос и сохраняет выбор вместе с наблюдениями. Сверка Ethereum-баланса использует целые wei. Если источники смотрели на разные высоты блоков, это остаётся ограничением проверки. `vibe-osint llm-check` проверяет tool calling, а `vibe-osint suggest chain` предлагает вопросы с ID уже собранных наблюдений. [Настройка локальных моделей](integrations/local-models/README.md).
+
+## Установка навыков в агент
+
+Запускайте из каталога проекта или передайте `--workspace` явно. Без фильтра устанавливается весь каталог. `--skill` выбирает один навык, `--implementation` выбирает вид.
+
+```powershell
+uv run vibe-osint install-skills codex --workspace C:/projects/research --skill gansar-snapshot-resume-diff
+uv run vibe-osint install-skills claude-code --workspace C:/projects/research --implementation instrumental
+uv run vibe-osint install-skills hermes --implementation methodological
 uv run vibe-osint export-skills ./portable-skills
 ```
 
-Инструкции для [Gansar](integrations/gansar/README.md), [Hermes](integrations/hermes/README.md), [Open WebUI](integrations/open-webui/README.md), [Codex](integrations/codex/README.md), [Claude Code](integrations/claude-code/README.md), [Python-фреймворков](integrations/agent-frameworks/README.md) и [Ollama и LM Studio](integrations/local-models/README.md).
+Для агента с MCP есть `discover_components` с фильтрами и пагинацией и `read_public_skill` с полной инструкцией. Установщик кладёт файлы в каталоги навыков. Подключение MCP-серверов и ключи внешних сервисов настраиваются в самом агенте. [Codex](integrations/codex/README.md), [Claude Code](integrations/claude-code/README.md), [Hermes](integrations/hermes/README.md), [Open WebUI](integrations/open-webui/README.md), [Python-фреймворки](integrations/agent-frameworks/README.md).
 
-Команда `investigate-chain --llm` позволяет настроенной локальной модели выбрать следующую доступную секцию снимка или проверку Ethereum через Blockscout. Исследование ограничено пятью шагами и 90 секундами. Журнал сохраняет выбор, результаты и связь с предыдущим наблюдением. `llm-check` проверяет вызов инструмента, а `suggest` выводит вопросы для ручной проверки.
-
-Каталоги включают [навыки](catalogs/skills.yaml), [провайдеров](catalogs/providers.yaml), [инструменты](catalogs/tools.yaml), [серверы MCP](catalogs/mcp-servers.yaml) и [фреймворки](catalogs/frameworks.yaml). См. [аудит Gansar](docs/gansar-audit.md), [исследование внешних решений](docs/ecosystem-audit.md), [пример живого дела](examples/blockchain-case.json) и [результаты проверки](docs/integration-status.md).
+[Провайдеры](catalogs/providers.yaml), [инструменты](catalogs/tools.yaml), [серверы MCP](catalogs/mcp-servers.yaml), [пример живого дела](examples/blockchain-case.json) и [результаты проверок](docs/integration-status.md).

@@ -15,8 +15,8 @@
 | ENS | `EthereumEnsSource.resolve_name(name)` → проверенная прямая запись в `AddressReport` | Ethereum RPC и дополнительные источники метаданных. `POST /v2/ens/resolve` |
 | TON NFT | `investigate_ton_nft(query, scope, budget, store_path, …)` → `NFTIntelligenceReport` | TONAPI, TONCenter, публичные обозреватели и on-chain проверки. `POST /v2/ton/nft` обслуживает один NFT-контракт |
 | TON-профили и публичные имена | `app/ton_attribution`, `app/sources/web3_identity.py`, Basenames и EAS | Публичные контекстные утверждения, разделённые по источникам. Специализированные desktop-проекции остаются в CLI |
-| Режимы обработки | `app/main.py`, `app/search_runtime.py`, `app/search_worker.py`, TON NFT SQLite | Обычный поиск, пакетный запуск, resume, checkpoint и deadline. REST использует ограниченные временные снимки |
-| Экспорт | `export_html_report`, `export_nft_dossier`, `export_nft_machine_data`, PDF renderer | Локальные HTML/PDF и файлы рабочего каталога. Vibe-OSINT по API собирает JSON, Markdown и граф дела |
+| Режимы обработки | `app/main.py`, `app/search_runtime.py`, `app/search_worker.py`, TON NFT SQLite | REST и MCP поддерживают сбор адреса, очередь пакетных запросов и возобновление с нативного чекпойнта |
+| Экспорт | `export_html_report`, `export_nft_dossier`, `export_nft_machine_data`, PDF renderer | REST и MCP отдают HTML/PDF снимка адреса. Секции API доступны в JSON. Специализированные файлы NFT-досье выпускает Gansar CLI |
 
 ## Сети
 
@@ -34,4 +34,4 @@
 | TON | TONAPI, Tonviewer и штатные источники TON при доступности |
 | Solana | Solscan и Solana RPC |
 
-Base фигурирует в публичных источниках атрибуции Gansar. Набор финансовых сетей API берётся из типа `AddressReport.Chain`. Проверенная выдача в live-тестах включает Ethereum и Polygon. Поддержка остальных сетей отражает маршрутизацию исходного анализатора и доступность его источников.
+Base фигурирует в публичных источниках атрибуции Gansar. Набор финансовых сетей API берётся из типа `AddressReport.Chain`. Все 11 сетей возвращали наблюдения на живых запросах в двух последовательных циклах проверки. [Результаты](integration-status.md).

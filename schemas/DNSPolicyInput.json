@@ -1,0 +1,16 @@
+{
+  "additionalProperties": false,
+  "properties": {
+    "value": {
+      "maxLength": 200,
+      "pattern": "^[A-Za-z0-9-]+(?:\\.[A-Za-z0-9-]+)+$",
+      "title": "Value",
+      "type": "string"
+    }
+  },
+  "required": [
+    "value"
+  ],
+  "title": "DNSPolicyInput",
+  "type": "object"
+}

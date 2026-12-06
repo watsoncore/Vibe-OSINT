@@ -9,6 +9,7 @@ requires:
   env: [VIBE_HIBP_API_KEY]
 inputs: [value]
 outputs: [findings, relationships, outcomes]
+implementation: executable
 ---
 
 ## Назначение

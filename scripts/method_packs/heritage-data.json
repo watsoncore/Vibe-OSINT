@@ -1,0 +1,233 @@
+{
+  "category": "public-records",
+  "implementation": "instrumental",
+  "tools": [
+    "browser",
+    "loc-api",
+    "nara-catalog",
+    "iiif"
+  ],
+  "sources": [
+    "https://www.loc.gov/apis/",
+    "https://www.loc.gov/collections/",
+    "https://www.archives.gov/research/catalog/lcdrg",
+    "https://iiif.io/api/presentation/3.0/"
+  ],
+  "example": "Library of Congress item with public catalog ID",
+  "input": "a public collection accession, library item or public archival scan",
+  "methods": [
+    {
+      "id": "loc-item-id-canonical-url",
+      "goal": "Anchor a Library of Congress citation to the actual catalog item.",
+      "operation": "Open loc.gov/item/{identifier}/ and JSON metadata if offered, then verify id and item.url.",
+      "verification": "Match exact item ID and subject type across formats.",
+      "pivot": "Use permalink as the evidence source rather than search URL.",
+      "limitation": "A search result can represent an entire collection."
+    },
+    {
+      "id": "loc-collection-membership-audit",
+      "goal": "Verify item membership in a named public digital collection.",
+      "operation": "Read catalog partof/collection highlights and open the collection scope page.",
+      "verification": "Confirm actual item membership rather than a keyword mention.",
+      "pivot": "Check collection metadata for digitization dates or selections.",
+      "limitation": "Collection-level coverage can be curated rather than exhaustive."
+    },
+    {
+      "id": "loc-date-approximation-check",
+      "goal": "Read whether a supplied item's date is a year, interval or uncertain date.",
+      "operation": "Compare item.date and dates arrays with visible catalog notes.",
+      "verification": "Preserve stated precision and brackets or qualifiers.",
+      "pivot": "Check original creator inscription where digitized.",
+      "limitation": "Catalog-created and subject dates can be different."
+    },
+    {
+      "id": "loc-authority-name-vs-credit",
+      "goal": "Distinguish a catalog authority label from a work credit.",
+      "operation": "Compare contributor role and name with the visible printed credit or creator line.",
+      "verification": "Keep photographer, publisher and former owner as separate roles where available.",
+      "pivot": "Use authority record only for identity disambiguation.",
+      "limitation": "A listed name may be an organization."
+    },
+    {
+      "id": "loc-location-subject-vs-producer",
+      "goal": "Identify why a public geographical label appears in a library catalog.",
+      "operation": "Read location, subject and creation statement and inspect the original item caption.",
+      "verification": "Distinguish depicted place, publication place and holding institution.",
+      "pivot": "Compare a historical place gazetteer if the place label changed.",
+      "limitation": "Single location metadata fields may aggregate distinct roles."
+    },
+    {
+      "id": "loc-digital-resource-media-type",
+      "goal": "Validate the file type and scope of a public resource linked from catalog metadata.",
+      "operation": "Open resources and files entries for the exact item and compare MIME, extension and visible viewer content.",
+      "verification": "Check derivative dimensions and source date before treating link as master asset.",
+      "pivot": "Follow the institution's documented resource manifest.",
+      "limitation": "A resource can include multiple files for one item."
+    },
+    {
+      "id": "loc-rights-statement-vs-access",
+      "goal": "Verify the rights and access note attached to a public archival image.",
+      "operation": "Read the item's rights advisory and collection-wide rights terms separately.",
+      "verification": "Record applicable licensing URL and any item-specific notice.",
+      "pivot": "Look up the stated source rights vocabulary when needed.",
+      "limitation": "Access through a public viewer is not a license grant."
+    },
+    {
+      "id": "loc-digitized-portion-check",
+      "goal": "Verify whether a digital catalog item exposes the whole original volume.",
+      "operation": "Compare catalog extent statement, online images and pages enumeration.",
+      "verification": "Record first/last available page and missing inserts before making a completeness claim.",
+      "pivot": "Check a second authorized digitization if pages are missing.",
+      "limitation": "Selection and digitization practices vary across collections."
+    },
+    {
+      "id": "loc-newspaper-issue-edition-match",
+      "goal": "Match a newspaper scan to exact issue date and edition.",
+      "operation": "Check LCCN, issue date, edition and sequence in the catalog and masthead.",
+      "verification": "Distinguish title-level record from issue-level and page identifier.",
+      "pivot": "Verify column location with the exact QR/sequence link.",
+      "limitation": "Alternative city editions can share the same date."
+    },
+    {
+      "id": "loc-map-sheet-index-check",
+      "goal": "Locate the correct map sheet in a public map series.",
+      "operation": "Read series metadata and index sheet names, confirm sheet number and scale on the actual scan.",
+      "verification": "Match edition and revision date separately from catalog accession date.",
+      "pivot": "Compare official geospatial extent if converted to coordinates.",
+      "limitation": "Map sheets can be updated while retaining the same title."
+    },
+    {
+      "id": "loc-library-format-crosswalk",
+      "goal": "Connect a public work with its scan, audio or transcript without merging formats.",
+      "operation": "Read original_format and digital resource identifiers within the item record.",
+      "verification": "Require accession and creator correspondence; annotate resource kind separately.",
+      "pivot": "Follow transcript timecodes or page labels for precise citations.",
+      "limitation": "Alternate media may omit sections of the original."
+    },
+    {
+      "id": "nara-series-item-hierarchy",
+      "goal": "Verify a record's position within a National Archives series hierarchy.",
+      "operation": "Open exact NAID metadata and compare item/folder/series relationships.",
+      "verification": "Require matched hierarchy ID rather than relying on folder title.",
+      "pivot": "Read series creator and disposition scope metadata.",
+      "limitation": "A container record is not an item-level scan.",
+      "example": "A public NARA Catalog record by National Archives Identifier (NAID) and its parent identifier"
+    },
+    {
+      "id": "nara-record-group-authority",
+      "goal": "Identify the agency provenance behind a national archive record group.",
+      "operation": "Read record group creator and successor/predecessor notes in the official catalog.",
+      "verification": "Check dates of authority before assigning creator role to the item.",
+      "pivot": "Open the exact office hierarchy or series scope.",
+      "limitation": "A holding archive is distinct from the original authoring agency.",
+      "example": "A public NARA Catalog record by National Archives Identifier (NAID) and its parent identifier"
+    },
+    {
+      "id": "nara-record-digitization-missingness",
+      "goal": "Determine whether an archival item exists even when digital reproduction is absent.",
+      "operation": "Read item record access restrictions and digital object count or viewer status.",
+      "verification": "Separate original record description and digitization status.",
+      "pivot": "Use the officially listed alternate reproduction or archives reference path.",
+      "limitation": "A non-digitized record can remain catalogued.",
+      "example": "A public NARA Catalog record by National Archives Identifier (NAID) and its parent identifier"
+    },
+    {
+      "id": "nara-file-unit-vs-exhibit",
+      "goal": "Connect cited evidence to an archival file unit and its visible exhibits.",
+      "operation": "Compare file unit title and displayed object metadata, then map quoted evidence to an exact page or resource.",
+      "verification": "Verify accession, sequence and revision when comparing documents with similar names.",
+      "pivot": "Check official inventory if exhibits are listed separately.",
+      "limitation": "Physical original order may differ from digital presentation.",
+      "example": "A public NARA Catalog record by National Archives Identifier (NAID) and its parent identifier"
+    },
+    {
+      "id": "iiif-version-manifest-inspection",
+      "goal": "Verify an IIIF collection link is a presentation manifest for the expected item.",
+      "operation": "Read the JSON type/context and locate item Canvases using the documented Presentation version.",
+      "verification": "Distinguish a collection, manifest and image service URL.",
+      "pivot": "Verify exact canvas media body for the cited page.",
+      "limitation": "Presentation 2 uses sequences, while version 3 uses items.",
+      "example": "A public IIIF Presentation manifest URL and the target canvas ID copied from it"
+    },
+    {
+      "id": "iiif-language-map-reading",
+      "goal": "Select the intended language label from official IIIF metadata.",
+      "operation": "Read language-map keys and exact provided text; log any fallback choice.",
+      "verification": "Compare labels across languages without assuming identical scope.",
+      "pivot": "Check catalog descriptions if the manifest uses none or und.",
+      "limitation": "A display library can pick a locale by default.",
+      "example": "A public IIIF Presentation manifest URL and the target canvas ID copied from it"
+    },
+    {
+      "id": "iiif-canvas-fragment-proof",
+      "goal": "Cite a specific image region of an official IIIF canvas.",
+      "operation": "Find the canvas ID and image dimensions, then validate any xywh fragment against bounds.",
+      "verification": "Keep original coordinate frame and pixel scale; apply rotation only as documented.",
+      "pivot": "Compare the rendered full canvas if location is ambiguous.",
+      "limitation": "A region crop omits context outside its bounds.",
+      "example": "A public IIIF Presentation manifest URL and the target canvas ID copied from it"
+    },
+    {
+      "id": "iiif-image-service-version",
+      "goal": "Choose an official IIIF viewer or image request supported by the published service.",
+      "operation": "Read image service info.json and identify API version, profile and sizes.",
+      "verification": "Use advertised dimensions or region formats rather than guessing unsupported endpoints.",
+      "pivot": "Compare item rights metadata for whether external reuse is allowed.",
+      "limitation": "Some images expose only restricted derivatives.",
+      "example": "A public IIIF Presentation manifest URL and the target canvas ID copied from it"
+    },
+    {
+      "id": "iiif-accompanying-canvas-identity",
+      "goal": "Distinguish an accompanying cover or annotation resource from the evidentiary page.",
+      "operation": "Review manifest starting canvas, accompanyingCanvas and item order fields.",
+      "verification": "Cross-check visual page labels before making a citation.",
+      "pivot": "Use actual canvas ID rather than viewer URL position.",
+      "limitation": "An initial representative image may not appear in the document sequence.",
+      "example": "A public IIIF Presentation manifest URL and the target canvas ID copied from it"
+    },
+    {
+      "id": "public-gazetteer-name-id-proof",
+      "goal": "Verify an official public geographic identifier behind a widely reused place name.",
+      "operation": "Read national gazetteer entry and compare status, locality and feature type with the public source.",
+      "verification": "Require the same official ID before merging duplicate-looking names.",
+      "pivot": "Check historical alternate place names and date intervals.",
+      "limitation": "Features can share a name within one region."
+    },
+    {
+      "id": "public-museum-accession-verification",
+      "goal": "Link a displayed museum object to its exact public accession number.",
+      "operation": "Open the institution's official collection record and match accession, title and object class.",
+      "verification": "Verify catalog ID versus donor or lot ID, and compare the documented image.",
+      "pivot": "Check acquisition history for changes in naming or attribution.",
+      "limitation": "A collection can renumber objects or keep related items grouped.",
+      "example": "A museum's public collection entry and its accession number"
+    },
+    {
+      "id": "public-exhibition-loan-vs-ownership",
+      "goal": "Distinguish venue exhibition of an artwork from ownership by that institution.",
+      "operation": "Compare object holding institution with exhibitor and documented loan credit.",
+      "verification": "Record exact exhibition dates and named lender if formally stated.",
+      "pivot": "Check original public loan list or catalogue tombstone.",
+      "limitation": "An exhibit page alone may omit lender and owner distinctions.",
+      "example": "The exhibition page and the museum collection record for the displayed object"
+    },
+    {
+      "id": "public-library-edition-disambiguation",
+      "goal": "Disambiguate editions of a book when a claimed quote appears only in one.",
+      "operation": "Compare ISBN, imprint, publication year and edition note in official library records.",
+      "verification": "Inspect exact page in the matching edition rather than assuming pagination repeats.",
+      "pivot": "Check national bibliography or publisher edition history.",
+      "limitation": "Reprints can share title and author with revised content.",
+      "example": "Two public library catalogue records with their ISBN or ISSN and publication years"
+    },
+    {
+      "id": "public-serial-title-continuation",
+      "goal": "Trace a journal or newspaper through documented title changes.",
+      "operation": "Read catalog preceding/succeeding titles and ISSN or LCCN link records.",
+      "verification": "Preserve publication intervals and edition scope for each title.",
+      "pivot": "Verify which edition contains the cited public article.",
+      "limitation": "A continued title can use a separate identifier and volume numbering.",
+      "example": "Two public library catalogue records with their ISBN or ISSN and publication years"
+    }
+  ]
+}

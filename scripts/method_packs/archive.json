@@ -1,0 +1,207 @@
+{
+  "category": "source-verification",
+  "implementation": "methodological",
+  "tools": [
+    "browser",
+    "internet-archive",
+    "llm"
+  ],
+  "sources": [
+    "https://www.loc.gov/apis/",
+    "https://www.archives.gov/research/catalog/lcdrg",
+    "https://archive.org/developers/",
+    "https://web.archive.org/"
+  ],
+  "example": "https://www.w3.org/",
+  "input": "a public URL, archive accession or documented timestamp",
+  "methods": [
+    {
+      "id": "archive-capture-redirect-proof",
+      "goal": "Trace which URL an archival replay actually captured.",
+      "operation": "Open the timestamped capture and write down original URL, capture time, redirect target and final archived content.",
+      "verification": "Check HTTP and HTTPS and www variants independently. A replay redirect can jump to a different capture date.",
+      "pivot": "Look up captures for the final URL and exactly the relevant date range.",
+      "limitation": "Timestamped URLs can replay the nearest available capture rather than the requested instant."
+    },
+    {
+      "id": "archive-asset-capture-date",
+      "goal": "Check whether an archived image is contemporaneous with its containing page.",
+      "operation": "Read archived image URL, original filename and the image's own capture timestamp from the replay.",
+      "verification": "Treat the image and HTML timestamp as separate evidence. A later image replay can alter historic page appearance.",
+      "pivot": "Compare a second close capture or another public preservation archive.",
+      "limitation": "Archival replay can fill missing assets with nearby captures."
+    },
+    {
+      "id": "archive-date-bounding",
+      "goal": "Bracket when a publicly documented change first appears in available archives.",
+      "operation": "Select a last capture without the change and a first capture with it, then verify both direct records.",
+      "verification": "Report an interval bounded by captures rather than an exact date from an archival sampling gap.",
+      "pivot": "Check original announcement date from an official source inside that interval.",
+      "limitation": "Older snapshots can be sparse or omit dynamically generated parts."
+    },
+    {
+      "id": "archive-frontpage-vs-deep-url",
+      "goal": "Determine whether an archived citation points to the exact resource or a generic homepage.",
+      "operation": "Open the capture at the full path and compare page title and canonical URL against the user's cited material.",
+      "verification": "Reject generic login, homepage or site removal replacements as content corroboration.",
+      "pivot": "Search quoted title or a stable identifier in the original site archive.",
+      "limitation": "Some URLs are archived only after redirecting to a new path."
+    },
+    {
+      "id": "archive-content-status-distinction",
+      "goal": "Distinguish a captured server error from removal of the subject page.",
+      "operation": "Inspect replay's original status code and content where available, then compare adjacent captures.",
+      "verification": "Record the capture-specific status and avoid inferring when content was first removed.",
+      "pivot": "Check a publisher redirect notice, replacement permalink or archived REST metadata.",
+      "limitation": "Automated crawlers can capture temporary server errors."
+    },
+    {
+      "id": "archive-trailing-slash-differentiation",
+      "goal": "Verify whether two archive URLs with and without a slash are the same resource.",
+      "operation": "Compare specific captures for exact original URL and documented rel=canonical or redirects.",
+      "verification": "Require actual archived redirect or identical source identity for a merged citation.",
+      "pivot": "Check query-string variants that may change the represented content.",
+      "limitation": "Servers can distinguish visually similar paths."
+    },
+    {
+      "id": "archive-listing-pagination-coverage",
+      "goal": "Check whether an archived index captures the page range needed to support a membership claim.",
+      "operation": "Inspect pagination, fetched content and capture dates for the target index, document every examined page.",
+      "verification": "Confirm that archived pages belong to the same snapshot series and exact cursor parameter.",
+      "pivot": "Use an item-level archive capture to corroborate presence when available.",
+      "limitation": "A preserved first page cannot establish absence from later pages."
+    },
+    {
+      "id": "archive-replay-identifier-match",
+      "goal": "Map a preserved display item to the exact archival accession.",
+      "operation": "Read the accession from repository metadata and compare the item's title, institutional owner and identifier.",
+      "verification": "Use the controller's accession record or object ID instead of the browser session URL.",
+      "pivot": "Query the archive's permanent object link if the discoverability URL is unstable.",
+      "limitation": "Some public archives expose both a collection ID and an item ID."
+    },
+    {
+      "id": "archive-canonical-url-parameter-filter",
+      "goal": "Separate a source's essential URL parameters from analytics parameters in a citation.",
+      "operation": "Compare raw and cleaned URL only after opening both permitted public views and checking described object IDs.",
+      "verification": "Keep query terms that select an object, language, date or revision. Drop pure tracking only when content matches.",
+      "pivot": "Open rel=canonical or archive record for the stable URL.",
+      "limitation": "An aggressive URL cleaner can silently select a different document."
+    },
+    {
+      "id": "archive-collection-scope-note",
+      "goal": "Determine what a public archival collection record can support at item level.",
+      "operation": "Read collection scope and its inventory. Locate the exact box, series or item identifier cited.",
+      "verification": "Separate collection-level description dates from the dates of individual items.",
+      "pivot": "Use the authorized item scan or find aid where the record links to one.",
+      "limitation": "Collections can contain undigitized or access-restricted objects."
+    },
+    {
+      "id": "archive-locality-coordinate-precision",
+      "goal": "Check historical place coordinates recorded in a preservation catalog.",
+      "operation": "Compare collection place label with a historical gazetteer and recording date, then record coordinate precision.",
+      "verification": "Place tags may refer to depicted landscape, photographer location or collection location. Label the role.",
+      "pivot": "Compare the original map sheet or page description.",
+      "limitation": "Georeferenced coordinates may represent a town centroid rather than the photographed position."
+    },
+    {
+      "id": "archive-language-version-provenance",
+      "goal": "Identify which language edition an archive actually preserves.",
+      "operation": "Check lang tag, page path, publisher edition notice and capture timestamp for the source.",
+      "verification": "Compare actual text and identified edition, not just percent-encoded URL similarity.",
+      "pivot": "Open the publisher translation history if important dates differ.",
+      "limitation": "A multilingual portal can default to a locale absent from one snapshot."
+    },
+    {
+      "id": "archive-public-record-pagination",
+      "goal": "Validate a page quotation in a scanned public record.",
+      "operation": "Open the archived item's sequence and compare printed page number, viewer page index and actual passage.",
+      "verification": "Record both indices and accession in a citation.",
+      "pivot": "Cross-check a text transcription with the visible scan if present.",
+      "limitation": "Cover sheets and blank inserts alter viewer numbering."
+    },
+    {
+      "id": "archive-orphaned-permalink-discovery",
+      "goal": "Find a replacement for a documented stale official permalink.",
+      "operation": "Search exact title and accession on the institution's internal public search, then compare new URL and metadata.",
+      "verification": "Match authoring agency and date. Require a redirect or stable ID before replacing a citation.",
+      "pivot": "Keep both URLs and the replacement event if confirmed.",
+      "limitation": "Search engines can rank an unofficial copy above the migrated primary record."
+    },
+    {
+      "id": "archive-web-difference-dedup",
+      "goal": "Identify text changes across two dated versions without treating template changes as substantive.",
+      "operation": "Extract the main visible content from comparable archived revisions and diff the paragraph order after documenting extraction.",
+      "verification": "Keep removed, added and unchanged factual paragraphs separately. Ignore dynamic menus only after reading them.",
+      "pivot": "Compare the publisher's revision history for reasons behind substantive changes.",
+      "limitation": "Boilerplate revisions can alter checksums without editorial changes."
+    },
+    {
+      "id": "archive-observation-missingness",
+      "goal": "Interpret an archive lookup's empty result without inferring censorship or deletion.",
+      "operation": "Try exact canonical path and known alternate official URLs, then inspect archive coverage and source restrictions.",
+      "verification": "Write that no qualifying capture appeared under the tested scope, with exact date window and tools.",
+      "pivot": "Check another public archive or the publisher's revision history.",
+      "limitation": "An archive can omit material for reasons that are indistinguishable externally."
+    },
+    {
+      "id": "archive-viewer-scan-original",
+      "goal": "Find the authoritative scan behind a thumbnail or low-resolution embedded view.",
+      "operation": "Inspect a collection's rights and image/download metadata, then open the highest permitted official derivative.",
+      "verification": "Match source item ID and scan sequence. Retain the derivative size and checksum when recorded.",
+      "pivot": "Compare the viewer manifest if resolutions or crop sizes differ.",
+      "limitation": "Thumbnail color correction can differ from the original scan.",
+      "example": "A public digitised Library of Congress item with two labelled pages and a IIIF manifest"
+    },
+    {
+      "id": "archive-digital-preservation-rights",
+      "goal": "Read the explicit rights statement for reuse of a public archival item.",
+      "operation": "Open rights or license metadata, check whether it applies to the item, collection or digital scan.",
+      "verification": "Keep rights and access statements separate and retain their URLs as citations.",
+      "pivot": "Check author, version and jurisdiction for an independent rights issue where needed.",
+      "limitation": "Public visibility does not itself establish an unrestricted license.",
+      "example": "A public archive image detail page and its rights and access statement"
+    },
+    {
+      "id": "archive-manifest-canvas-index",
+      "goal": "Find the exact IIIF canvas corresponding to a scanned page.",
+      "operation": "Open the primary item manifest, follow Canvas.id or sequence and match page label and embedded annotation body.",
+      "verification": "Bind image-service ID and canvas ID to the official item accession.",
+      "pivot": "Review alternate renderings only after verifying they refer to the same canvas.",
+      "limitation": "Manifest v2 and v3 use different structures, and order can change.",
+      "example": "A public digitised Library of Congress item with two labelled pages and a IIIF manifest"
+    },
+    {
+      "id": "archive-ocr-evidence-verification",
+      "goal": "Verify whether an apparent historical name is OCR output or appears in the source image.",
+      "operation": "Open the exact scan, compare OCR text line to the visible typeset text, and capture page/column context.",
+      "verification": "Quote the visible source where legible. Mark uncertain letters explicitly.",
+      "pivot": "Search alternate spellings only after recording uncertainty.",
+      "limitation": "OCR confidence is not a guarantee of correct reading.",
+      "example": "A public digitised Library of Congress item with two labelled pages and a IIIF manifest"
+    },
+    {
+      "id": "archive-content-negation-context",
+      "goal": "Verify a quotation whose meaning depends on negation or surrounding qualifiers.",
+      "operation": "Open the exact preserved page and read the whole sentence and adjacent paragraph, including headings and footnotes.",
+      "verification": "Record any limiting clause that changes the apparent claim and cite its location.",
+      "pivot": "Compare an original report that the page quotes.",
+      "limitation": "Short snippets can erase negation, dates and attribution."
+    },
+    {
+      "id": "archive-publication-retraction-timestamp",
+      "goal": "Establish the earliest reliable public timestamp for an announced withdrawal of a page.",
+      "operation": "Compare official notice, capture of prior page and first confirmed withdrawal or redirection.",
+      "verification": "Record source chronology and distinguish replacement text from formal editorial action.",
+      "pivot": "Check the publisher's disclosure page if a decision about retraction matters.",
+      "limitation": "Archival coverage cannot establish the exact minute of a change."
+    },
+    {
+      "id": "archive-chronology-capture-vs-publication",
+      "goal": "Explain whether a cited archival timestamp is when content appeared or when it was preserved.",
+      "operation": "Capture page-declared date and archive capture time independently, then verify earlier mentions or publisher metadata.",
+      "verification": "Use observed-at for archive time and publication date only when supported by the source.",
+      "pivot": "Review other snapshots for edits after the publication date.",
+      "limitation": "An archive can preserve an old page much later than its publication."
+    }
+  ]
+}

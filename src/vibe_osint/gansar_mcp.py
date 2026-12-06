@@ -1,6 +1,6 @@
 from __future__ import annotations
 
-from typing import Annotated
+from typing import Annotated, Literal
 
 from mcp.server.fastmcp import FastMCP
 from mcp.server.fastmcp.exceptions import ToolError
@@ -30,6 +30,8 @@ async def _native_call(function, *args, **kwargs):
         raise ToolError(error.code) from None
     except ValidationError:
         raise ToolError("Invalid Gansar response") from None
+    except OSError:
+        raise ToolError("Gansar export directory unavailable") from None
 
 
 @server.tool()
@@ -132,6 +134,39 @@ async def gansar_resolve_ens(
 async def gansar_investigate_ton_nft(address: native.AddressText) -> native.NFTResult:
     """Read bounded, verified on-chain evidence for one TON NFT item."""
     return await _native_call(native.ton_nft, address)
+
+
+@server.tool()
+async def gansar_start_batch(
+    investigations: Annotated[list[native.BatchAddress], Field(min_length=1, max_length=8)],
+) -> native.BatchState:
+    """Queue up to eight public address investigations in a detached Gansar batch."""
+    return await _native_call(native.start_batch, investigations)
+
+
+@server.tool()
+async def gansar_batch_status(batch_id: native.SnapshotID) -> native.BatchState:
+    """Read per-address completion, errors and snapshot identifiers for a batch."""
+    return await _native_call(native.batch_status, batch_id)
+
+
+@server.tool()
+async def gansar_resume_investigation(
+    snapshot_id: native.SnapshotID,
+    max_transactions: Annotated[int, Field(ge=1, le=250)] = 100,
+) -> native.Investigation:
+    """Continue an existing investigation from its source cursors into a new snapshot."""
+    return await _native_call(native.resume, snapshot_id, max_transactions)
+
+
+@server.tool()
+async def gansar_export_snapshot(
+    snapshot_id: native.SnapshotID,
+    format: Literal["html", "pdf"] = "html",
+    language: Literal["ru", "en"] = "ru",
+) -> native.ExportResult:
+    """Write a native HTML or PDF snapshot to the local Gansar exports directory."""
+    return await _native_call(native.download_report, snapshot_id, format, language)
 
 
 def main() -> None:

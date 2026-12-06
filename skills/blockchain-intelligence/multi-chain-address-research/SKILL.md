@@ -9,6 +9,7 @@ requires:
   env: []
 inputs: [value, chains, max_transactions]
 outputs: [findings, relationships, outcomes]
+implementation: executable
 ---
 
 ## Назначение

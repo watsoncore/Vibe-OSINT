@@ -24,6 +24,22 @@ SECTIONS = (
     "Формат результата",
     "Пример запуска",
 )
+SkillImplementation = Literal["executable", "instrumental", "methodological"]
+
+
+class MethodInput(Model):
+    subject: str = Field(min_length=1, max_length=400)
+
+
+class MethodObservation(Model):
+    source_url: SourceURL
+    observation: str = Field(min_length=1, max_length=800)
+    state: Literal["confirmed", "candidate", "inconclusive"]
+
+
+class MethodResult(Model):
+    evidence: list[MethodObservation]
+    limitations: list[str]
 
 
 class Provider(Model):
@@ -43,8 +59,10 @@ class Skill(Model):
     description: str
     input_schema: str
     output_schema: str
-    providers: list[Identifier] = Field(min_length=1)
-    tools: tuple[Literal["vibe-osint"], ...] = ("vibe-osint",)
+    providers: list[Identifier] = Field(default_factory=list)
+    tools: tuple[Identifier, ...] = ("vibe-osint",)
+    implementation: SkillImplementation = "executable"
+    sources: list[SourceURL] = Field(default_factory=list)
     required_env: list[str] = Field(default_factory=list)
     workflow_file: str
     risk_level: Literal["public", "verified-domain"]
@@ -75,6 +93,8 @@ def schema_documents() -> dict[str, dict]:
         "schemas/case-report-page.json": CaseReportPage.model_json_schema(),
         "schemas/research-input.json": ResearchInput.model_json_schema(),
         "schemas/research-result.json": ResearchResult.model_json_schema(),
+        "schemas/method-input.json": MethodInput.model_json_schema(),
+        "schemas/method-result.json": MethodResult.model_json_schema(),
         **{
             f"schemas/{workflow.inputs.__name__}.json": workflow.inputs.model_json_schema()
             for workflow in WORKFLOWS.values()
@@ -117,9 +137,10 @@ def lint(root: Path | None = None) -> list[str]:
     entry_ids = {entry.id for entry in entries}
     if len(entry_ids) != len(entries):
         errors.append("Duplicate skill ID")
-    if entry_ids != set(WORKFLOWS):
+    registered = {entry.id for entry in entries if entry.implementation == "executable"}
+    if registered != set(WORKFLOWS):
         errors.append(
-            f"Catalog and executable workflows differ: {sorted(entry_ids ^ set(WORKFLOWS))}"
+            f"Catalog and executable workflows differ: {sorted(registered ^ set(WORKFLOWS))}"
         )
     known_files = {entry.workflow_file for entry in entries}
     real_files = {
@@ -135,33 +156,42 @@ def lint(root: Path | None = None) -> list[str]:
                 errors.append(f"{path}: schema differs from runtime model")
         except (OSError, ValueError) as exc:
             errors.append(f"{path}: {exc}")
-
     names: set[str] = set()
     descriptions: set[str] = set()
     methodologies: set[str] = set()
     signatures: set[tuple] = set()
     for entry in entries:
         try:
-            workflow = WORKFLOWS[entry.id]
-            signature = (workflow.inputs, tuple(step.adapter for step in workflow.steps))
-            if signature in signatures:
-                raise ValueError("duplicate executable workflow")
-            signatures.add(signature)
-            if [step.provider for step in workflow.steps] != entry.providers:
-                raise ValueError("provider order differs from workflow")
+            if entry.implementation == "executable":
+                workflow = WORKFLOWS[entry.id]
+                signature = (workflow.inputs, tuple(step.adapter for step in workflow.steps))
+                if signature in signatures:
+                    raise ValueError("duplicate executable workflow")
+                signatures.add(signature)
+                if [step.provider for step in workflow.steps] != entry.providers:
+                    raise ValueError("provider order differs from workflow")
+                input_model = workflow.inputs
+                input_path = f"schemas/{input_model.__name__}.json"
+                output_path = "schemas/run-result.json"
+                outputs = ["findings", "relationships", "outcomes"]
+            else:
+                if not entry.tools or not entry.sources or entry.id in WORKFLOWS:
+                    raise ValueError("external skill must declare its tools and primary sources")
+                input_model = MethodInput
+                input_path = "schemas/method-input.json"
+                output_path = "schemas/method-result.json"
+                outputs = ["evidence", "limitations"]
             env = {key for provider in entry.providers for key in provider_map[provider].auth_env}
             if set(entry.required_env) != env:
                 raise ValueError("required ENV differs from provider registry")
-            if (
-                entry.input_schema != f"schemas/{workflow.inputs.__name__}.json"
-                or entry.output_schema != "schemas/run-result.json"
-            ):
+            if entry.input_schema != input_path or entry.output_schema != output_path:
                 raise ValueError("schema paths differ from the executable workflow")
             frontmatter, sections = _read_skill(root, entry)
             expected = {
                 "name": entry.id,
                 "description": entry.description,
                 "category": entry.category,
+                "implementation": entry.implementation,
                 "requires": {
                     "providers": entry.providers,
                     "tools": list(entry.tools),
@@ -172,17 +202,17 @@ def lint(root: Path | None = None) -> list[str]:
                 raise ValueError("frontmatter differs from catalog")
             if not re.fullmatch(r"[0-9]+\.[0-9]+\.[0-9]+", str(frontmatter.get("version", ""))):
                 raise ValueError("expected a semantic version")
-            if frontmatter.get("inputs") != list(workflow.inputs.model_fields):
+            if frontmatter.get("inputs") != list(input_model.model_fields):
                 raise ValueError("frontmatter inputs differ from runtime input")
-            if frontmatter.get("outputs") != ["findings", "relationships", "outcomes"]:
+            if frontmatter.get("outputs") != outputs:
                 raise ValueError("frontmatter outputs differ from result projection")
             if any(len(sections.get(section, "")) < 22 for section in SECTIONS):
                 raise ValueError("missing or empty mandatory section")
-            if not any(
-                url in sections["Источники и инструменты"]
-                for provider in entry.providers
-                for url in provider_map[provider].docs
-            ):
+            sources = [
+                *entry.sources,
+                *(url for item in entry.providers for url in provider_map[item].docs),
+            ]
+            if not any(url in sections["Источники и инструменты"] for url in sources):
                 raise ValueError("missing provider documentation link")
             for collection, value in (
                 (names, entry.name),
@@ -196,7 +226,9 @@ def lint(root: Path | None = None) -> list[str]:
             examples = re.findall(r"```json\n(.*?)\n```", sections["Пример запуска"], re.DOTALL)
             if len(examples) != 2 or not isinstance(json.loads(examples[1]), dict):
                 raise ValueError("provide JSON input and output examples")
-            workflow.inputs.model_validate_json(examples[0])
+            input_model.model_validate_json(examples[0])
+            if entry.implementation != "executable":
+                MethodResult.model_validate_json(examples[1])
         except (KeyError, OSError, TypeError, ValueError, ValidationError, yaml.YAMLError) as exc:
             errors.append(f"{entry.id}: {exc}")
     return errors

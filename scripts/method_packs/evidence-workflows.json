@@ -1,0 +1,219 @@
+{
+  "category": "report-generation",
+  "implementation": "methodological",
+  "tools": [
+    "browser",
+    "llm",
+    "vibe-osint"
+  ],
+  "sources": [
+    "https://www.w3.org/TR/prov-dm/",
+    "https://www.w3.org/TR/annotation-model/",
+    "https://github.com/watsoncore/Vibe-OSINT",
+    "https://agentskills.io/specification"
+  ],
+  "example": "A public case with a structured evidence ledger",
+  "input": "a public case report, structured observations and source URLs",
+  "methods": [
+    {
+      "id": "report-acquisition-manifest",
+      "goal": "Produce a verifiable manifest of acquired public artifacts.",
+      "operation": "List exact canonical URLs, date/time, media type, byte hashes where downloaded and acquisition scope.",
+      "verification": "Match artifact hashes and URLs before citing.",
+      "pivot": "Compare subsequent versions with original manifest entries.",
+      "limitation": "A manifest does not prove original authorship."
+    },
+    {
+      "id": "report-lineage-timezone-exhibit",
+      "goal": "Export a timeline with dates anchored to their timezone provenance.",
+      "operation": "Identify which entries have offsets, source local dates or UTC timestamps and format each consistently.",
+      "verification": "Mark offset assumptions and preserve original source date text.",
+      "pivot": "Check a primary date in an official place/time registry if needed.",
+      "limitation": "DST boundaries can change local day interpretation."
+    },
+    {
+      "id": "report-source-citation-anchor-check",
+      "goal": "Verify all anchor links land on the claim they supposedly establish.",
+      "operation": "Open each source link in a bounded report section and check exact page, timecode or section anchor.",
+      "verification": "Mark links that redirect to a general page and retain precise passage label.",
+      "pivot": "Find stable paths for references to deeply nested material.",
+      "limitation": "Some anchors are generated or mutable."
+    },
+    {
+      "id": "report-provenance-agency-roles",
+      "goal": "Display the different public actors behind a recorded assertion.",
+      "operation": "Separate the authoring agency, collector, archive and redistributor in provenance metadata.",
+      "verification": "Only assign originating-author role when it is supported by the source.",
+      "pivot": "Open included copyright or institutional provenance fields.",
+      "limitation": "Ownership of a website does not make it the originating author."
+    },
+    {
+      "id": "report-observation-normalization-lineage",
+      "goal": "Make a report reproduce a transformation from raw record to normalized claim.",
+      "operation": "Keep original field name/value and documented conversion formula or normalization rule.",
+      "verification": "Verify the original source still returns the exact referenced value when possible.",
+      "pivot": "Provide a brief second recomputation for key figures.",
+      "limitation": "Schema revisions can change field semantics."
+    },
+    {
+      "id": "report-duplicate-claim-scope",
+      "goal": "Combine duplicated report claims while retaining distinct source and date support.",
+      "operation": "Compare claim wording, subject, effective date and units across duplicate paragraphs.",
+      "verification": "Merge only logically identical assertions with preserved links.",
+      "pivot": "Retain alternative formulations when one has a wider claim scope.",
+      "limitation": "Narrative overlap can hide different qualifiers."
+    },
+    {
+      "id": "report-resolution-outcome-tables",
+      "goal": "Build an evidence table showing how candidate matches were accepted or rejected.",
+      "operation": "List candidate identifier, tested criteria, matching evidence IDs and outcome.",
+      "verification": "Keep rejection reason and unresolved state reproducible.",
+      "pivot": "Add next primary lookup only for meaningful unresolved candidates.",
+      "limitation": "One missing field does not prove a candidate false."
+    },
+    {
+      "id": "report-conflict-paired-source",
+      "goal": "Present a conflict with two precise source records and the remaining uncertainty.",
+      "operation": "Quote both relevant claims and label different measurement or date definitions explicitly.",
+      "verification": "Require disagreement over the same factual question before calling it a contradiction.",
+      "pivot": "Identify a third direct-source check that could distinguish versions.",
+      "limitation": "Unaligned date scopes can look like conflict."
+    },
+    {
+      "id": "report-source-trust-scope",
+      "goal": "Explain scope of authority in a report that relies on official and public sources.",
+      "operation": "For each consequential claim note whether source is official issuer, witness, derivative or commentary.",
+      "verification": "Verify that the source has direct authority for that type of claim, regardless of site reputation.",
+      "pivot": "Seek a matching primary statement for any strong claim lacking one.",
+      "limitation": "A first-party statement can report only organizational knowledge."
+    },
+    {
+      "id": "report-sampling-caveat",
+      "goal": "Document limits of a report derived from bounded public search.",
+      "operation": "Record query set, recorded timeframe, number of inspected records and selection rule.",
+      "verification": "Separate source coverage and sampled cases; avoid a universal statement.",
+      "pivot": "Repeat with an independent bounded sample if helpful.",
+      "limitation": "Ranked results can be biased toward popularity or recency."
+    },
+    {
+      "id": "report-ambiguous-quote-citation",
+      "goal": "Preserve source meaning when paraphrasing an ambiguous quotation.",
+      "operation": "Record exact original clause and adjacent context, list possible readings and choose only supported wording.",
+      "verification": "Require pronoun, referent and qualifier checks against source text.",
+      "pivot": "Ask a second source about the referent where appropriate.",
+      "limitation": "Paraphrase can hide a conditional statement."
+    },
+    {
+      "id": "report-missing-artifact-notice",
+      "goal": "Mark a missing source attachment without silently swapping in another file.",
+      "operation": "Record exact expected artifact, API response or UI visibility and capture time.",
+      "verification": "Preserve link and authoritative listing as limited evidence, rather than a file-content claim.",
+      "pivot": "Find a licensed primary copy or documented successor artifact.",
+      "limitation": "Attachments can be temporarily unavailable."
+    },
+    {
+      "id": "report-reporting-window-alignment",
+      "goal": "Ensure every section uses the same intended investigation date window.",
+      "operation": "Compare exported event times and observation timestamps to case start/end constraints.",
+      "verification": "Show out-of-window corroborating material with distinct labels.",
+      "pivot": "Decide whether an earlier historical boundary belongs in a dedicated context paragraph.",
+      "limitation": "Tools often default to different start and end dates."
+    },
+    {
+      "id": "report-causal-vs-temporal-edge",
+      "goal": "Check whether a graph edge shows timing or an established causal claim.",
+      "operation": "Read the source for each proposed cause and attach experimental, documentary or institutional evidence if present.",
+      "verification": "Represent sequence as before/after until causation has separate evidence.",
+      "pivot": "Add a plausible alternate explanation and test with another source.",
+      "limitation": "Temporal adjacency alone is an observational relationship."
+    },
+    {
+      "id": "report-hash-bundle-compatibility",
+      "goal": "Verify that an exported case bundle preserves hashes after transfer.",
+      "operation": "Recalculate digests from the exact unpacked paths and compare manifest values.",
+      "verification": "Check archive vs individual file digest and permissions before recording mismatch.",
+      "pivot": "Regenerate manifest using exact package revision if needed.",
+      "limitation": "Line-ending conversion changes byte hashes."
+    },
+    {
+      "id": "report-audience-safe-fields",
+      "goal": "Prepare public-facing fields for a report without unnecessary sensitive material.",
+      "operation": "Review the report against authorization and public-source scope; remove unrelated identifiers and credentials.",
+      "verification": "Keep evidence sufficient for validation through public source URL and extract.",
+      "pivot": "Check screenshots and embedded metadata for unintended visible fields.",
+      "limitation": "Attachments can contain more data than main prose."
+    },
+    {
+      "id": "report-reference-id-resolution",
+      "goal": "Verify that every finding in an exported graph resolves back to evidence.",
+      "operation": "Join edge evidence IDs against the exact case ledger and inspect references with missing values.",
+      "verification": "Confirm node identity and edge provenance from cited rows.",
+      "pivot": "Export a corrected subset or reconnect links explicitly rather than guessing.",
+      "limitation": "Typed graph formats can truncate or stringify identifiers."
+    },
+    {
+      "id": "report-correction-addendum-trace",
+      "goal": "Publish a local draft correction with durable reference to original report observation.",
+      "operation": "Link the old observation, dated replacement source and precise changed fields.",
+      "verification": "Record corrected and unresolved parts separately and preserve earlier provenance.",
+      "pivot": "Update impacted summary and graph views consistently.",
+      "limitation": "A source revision can narrow rather than contradict a claim."
+    },
+    {
+      "id": "report-false-precision-review",
+      "goal": "Identify decimals or timestamps that overstate source precision.",
+      "operation": "Compare displayed figures against authoritative source rounding and time units.",
+      "verification": "Rescale or round summary to defensible precision and retain raw fields in evidence.",
+      "pivot": "Check whether uncertainty interval should replace a point estimate.",
+      "limitation": "Number of visible decimals is not necessarily accuracy."
+    },
+    {
+      "id": "report-field-absence-explanation",
+      "goal": "Explain why a requested field is absent from evidence output.",
+      "operation": "Read provider outcome, schema and entitlement or coverage status for the exact request.",
+      "verification": "Distinguish unsupported, missing permissions, empty result and transient failure.",
+      "pivot": "Try a specifically capable public source when allowed.",
+      "limitation": "An empty field cannot support a numeric zero without a defined contract."
+    },
+    {
+      "id": "report-alternative-interpretation-section",
+      "goal": "Include plausible alternatives when a conclusion rests on weak evidence.",
+      "operation": "List evidence that supports each interpretation and a public disambiguating observation.",
+      "verification": "Keep earlier confidence unchanged until further evidence passes a declared test.",
+      "pivot": "Use independent data with different observational biases.",
+      "limitation": "Several hypotheses can remain consistent with a limited dataset."
+    },
+    {
+      "id": "report-evidence-index-review",
+      "goal": "Build a compact citation index mapping report assertions to reusable sources.",
+      "operation": "Give each assertion a stable local ID, then record linked evidence IDs and exact page or position.",
+      "verification": "Verify links and evidence IDs under the same case namespace.",
+      "pivot": "Fold duplicate sources without losing source lineage.",
+      "limitation": "A bibliography alone cannot show which fact uses which source."
+    },
+    {
+      "id": "report-method-choice-audit",
+      "goal": "Explain why one provider was used for one claim and another for a different claim.",
+      "operation": "Compare documented capability, source coverage and actual outcomes for each phase.",
+      "verification": "Require method scope to match claim type and cite source limitations.",
+      "pivot": "Use a backup only if it can observe the same fact.",
+      "limitation": "A provider's broader branding does not imply field-level availability."
+    },
+    {
+      "id": "report-llm-proposal-rejection-log",
+      "goal": "Record why a model-generated theory was rejected or deferred.",
+      "operation": "Keep proposal ID, cited evidence IDs and the exact independent check that failed or was unavailable.",
+      "verification": "Separate factual contradiction, unsupported action and unavailable verification.",
+      "pivot": "Revisit only if the underlying evidence changes or better scope is supplied.",
+      "limitation": "Storing raw model text alone does not establish a fact."
+    },
+    {
+      "id": "report-reproducible-case-package",
+      "goal": "Prepare a case export that another operator can reproduce on public inputs.",
+      "operation": "Export scoped input metadata, tool versions, source URLs, dates, result JSON and graph links.",
+      "verification": "Verify every artifact opens and document conditions that alter a repeat result.",
+      "pivot": "Run one representative public query against its exact recorded route.",
+      "limitation": "Live sources and licensed provider access may differ between operators."
+    }
+  ]
+}

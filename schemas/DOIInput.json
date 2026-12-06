@@ -1,0 +1,16 @@
+{
+  "additionalProperties": false,
+  "properties": {
+    "value": {
+      "maxLength": 180,
+      "pattern": "^10\\.[0-9]{4,9}/[A-Za-z0-9._;()/:+-]+$",
+      "title": "Value",
+      "type": "string"
+    }
+  },
+  "required": [
+    "value"
+  ],
+  "title": "DOIInput",
+  "type": "object"
+}

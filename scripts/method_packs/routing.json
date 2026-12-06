@@ -1,0 +1,192 @@
+{
+  "category": "network-intelligence",
+  "implementation": "instrumental",
+  "tools": [
+    "curl",
+    "ripestat"
+  ],
+  "sources": [
+    "https://stat.ripe.net/docs/data-api/api-endpoints/network-info",
+    "https://stat.ripe.net/docs/data-api/api-endpoints/as-overview",
+    "https://stat.ripe.net/docs/data-api/api-endpoints/routing-history",
+    "https://stat.ripe.net/docs/data-api/api-endpoints/announced-prefixes"
+  ],
+  "example": "AS13335",
+  "input": "a public ASN, IP or allocation documented in the query, with UTC dates where applicable",
+  "methods": [
+    {
+      "id": "asn-registration-overview",
+      "goal": "Determine the registry-derived name and announcing status of one ASN.",
+      "operation": "Use https://stat.ripe.net/data/as-overview/data.json?resource=AS13335 and project holder and announced.",
+      "verification": "Compare holder to one public RIR RDAP autnum record, including the registry and observation date.",
+      "pivot": "Use the public org name as an input to an official registry search.",
+      "limitation": "A routed organization can announce resources operated by others."
+    },
+    {
+      "id": "asn-announcement-visibility",
+      "goal": "Observe which prefixes RIS sees announced by an ASN during the requested interval.",
+      "operation": "Use /data/announced-prefixes/data.json with resource and explicit starttime/endtime. Retain the prefix timeline.",
+      "verification": "Check visible spans and any minimum peer visibility parameter before comparing counts.",
+      "pivot": "Look up the target prefix separately through routing-history.",
+      "limitation": "Visibility at RIS peers is different from registry allocation."
+    },
+    {
+      "id": "prefix-origin-history",
+      "goal": "Document transitions in observed BGP origin for one public prefix.",
+      "operation": "Use /data/routing-history/data.json?resource=1.1.1.0/24 and a bounded date window; inspect by-origin timelines.",
+      "verification": "Compare adjacent origin intervals and distinguish overlap from a replacement on a common UTC date.",
+      "pivot": "Use a historical BGP state snapshot near the transition.",
+      "limitation": "Sparse collector observations can produce gaps.",
+      "example": "1.1.1.0/24"
+    },
+    {
+      "id": "prefix-route-summary",
+      "goal": "Compare observed route origin with the registered netblock in an allocation report.",
+      "operation": "Use RIPEstat /data/prefix-overview/data.json for the exact prefix and relevant RIR RDAP for the allocation.",
+      "verification": "Store exact-resource flag and announced origin separately from registry entities.",
+      "pivot": "Query RIPEstat network-info for a representative IP value within the prefix.",
+      "limitation": "The most specific route and bounding allocation can differ.",
+      "example": "1.1.1.0/24"
+    },
+    {
+      "id": "asn-neighbor-directions",
+      "goal": "Check which AS neighbors are observed for an ASN and how the collector describes direction.",
+      "operation": "Use /data/asn-neighbours/data.json?resource=AS13335 and read neighbour_asc and relation fields.",
+      "verification": "A collector path is an observation separate from contracts, transit agreements or ownership.",
+      "pivot": "Review the same observation on a known historical timestamp if the relationship matters.",
+      "limitation": "Route collectors cannot see all commercial links."
+    },
+    {
+      "id": "asn-path-length-window",
+      "goal": "Track the distribution of BGP path lengths across selected RIS collectors.",
+      "operation": "Use /data/as-path-length/data.json for one ASN, then extract lengths grouped by collector or peer.",
+      "verification": "Avoid averaging different peer populations without stating the denominator and date.",
+      "pivot": "Follow the cited route record for the exact resource and date.",
+      "limitation": "Averages can shift because visibility changes rather than routing policy."
+    },
+    {
+      "id": "asn-country-resource-count",
+      "goal": "Count registry-associated ASNs using a country-code resource table.",
+      "operation": "Use /data/country-asns/data.json?resource=NL and inspect routed and non-routed definitions.",
+      "verification": "Check the country attached to registration instead of caller or traffic location.",
+      "pivot": "Compare /data/country-resource-list/data.json?resource=NL for the related resource category.",
+      "limitation": "Country associations are statistical and can be coarse.",
+      "example": "NL"
+    },
+    {
+      "id": "region-prefix-allocation-span",
+      "goal": "Identify address-space hierarchy around one publicly announced block.",
+      "operation": "Use /data/address-space-hierarchy/data.json for the exact prefix and inspect less and more specific records.",
+      "verification": "Check the relationship by CIDR containment instead of textual string prefix.",
+      "pivot": "Verify the bounding RIR registration using RDAP.",
+      "limitation": "Registry delegation may contain multiple nested administrative levels.",
+      "example": "1.1.1.0/24"
+    },
+    {
+      "id": "routing-state-snapshot",
+      "goal": "Capture the AS paths RIS reported for a prefix at a point in time.",
+      "operation": "Use /data/bgp-state/data.json with resource=1.1.1.0/24 and timestamp at a UTC capture date.",
+      "verification": "Keep source collector and peer visible beside each path and confirm target_prefix.",
+      "pivot": "Read the updates just before and after the timestamp to establish direction of change.",
+      "limitation": "A point snapshot can miss changes between updates.",
+      "example": "1.1.1.0/24"
+    },
+    {
+      "id": "routing-update-event-window",
+      "goal": "Verify a visible announcement or withdrawal in a narrow UTC window.",
+      "operation": "Use /data/bgp-updates/data.json with a resource and explicit starttime/endtime; filter by documented event type.",
+      "verification": "Record path, source and timestamp. Multiple peers can report one underlying routing event.",
+      "pivot": "Compare state snapshots before and after the event.",
+      "limitation": "Collector clocks and sampling can vary.",
+      "example": "1.1.1.0/24"
+    },
+    {
+      "id": "route-prefix-as-consistency",
+      "goal": "See how observed prefix-origin pairings differ from IRR registration.",
+      "operation": "Use /data/prefix-routing-consistency/data.json on the exact prefix and inspect in_bgp and in_whois fields.",
+      "verification": "Compare the prefix length and ASN explicitly for every mismatch.",
+      "pivot": "Look up the relevant route object in its named registry.",
+      "limitation": "A stale IRR object does not itself prove a routing incident.",
+      "example": "1.1.1.0/24"
+    },
+    {
+      "id": "bgp-visibility-denominator",
+      "goal": "Audit the denominator behind a publicly reported route visibility percentage.",
+      "operation": "Open RIPEstat Routing Status for the prefix; record visibility peers seeing and total peers at that date.",
+      "verification": "Use the same address family and data collector set across measurements.",
+      "pivot": "Review a second date for collector population shifts.",
+      "limitation": "RIS visibility differs from global Internet reachability.",
+      "example": "1.1.1.0/24"
+    },
+    {
+      "id": "prefix-rpki-route-status",
+      "goal": "Determine the ROA validation status of one observed prefix-origin pair.",
+      "operation": "Use the RIPEstat rpki-validation API with resource=AS13335 and prefix=1.1.1.0/24.",
+      "verification": "Distinguish valid, invalid ASN, invalid length and unknown ROA coverage using exact parameters.",
+      "pivot": "Verify the covering ROA and maxLength in a second validator.",
+      "limitation": "Validation changes when ROAs are created or expired."
+    },
+    {
+      "id": "address-reverse-zone-delegation",
+      "goal": "Compare the reverse-DNS delegation zone with the relevant address range.",
+      "operation": "Use /data/reverse-dns-consistency/data.json for the prefix and inspect reverse-space DNS status.",
+      "verification": "Separately record authoritative zone data and PTR data because they describe different behavior.",
+      "pivot": "Query PTR for a documented single address in the supported range.",
+      "limitation": "Nested reverse delegation can omit a single host PTR.",
+      "example": "1.1.1.0/24"
+    },
+    {
+      "id": "rir-allocation-history",
+      "goal": "Place one allocation prefix in a RIR statistical file timeline.",
+      "operation": "Read /data/allocation-history/data.json with the public prefix and compare the registry delegation source date.",
+      "verification": "Keep the exact allocated size and original assigned status separately from subsequent transfers.",
+      "pivot": "Read the current authorized RDAP response for the matched RIR.",
+      "limitation": "Historical registry statistics are revised and lack view of all internal reassignments.",
+      "example": "1.1.1.0/24"
+    },
+    {
+      "id": "rir-abuse-contact-validation",
+      "goal": "Confirm the official abuse-report routing address for a delegated range without sending mail.",
+      "operation": "Use RIPEstat /data/abuse-contact-finder/data.json with the IP, then validate the role contact from registry scope.",
+      "verification": "Prefer role mailbox and record source network range. Exclude individual staff details.",
+      "pivot": "Compare the published provider abuse page before preparing a report.",
+      "limitation": "Contacts may be missing or deferred to another authority.",
+      "example": "1.1.1.1"
+    },
+    {
+      "id": "routing-moas-evidence",
+      "goal": "Verify that more than one origin was visible at the same time for a public prefix.",
+      "operation": "Use routing-history origin intervals and a contemporaneous BGP-state snapshot for the same exact prefix.",
+      "verification": "Require overlapping observations on independent peers or show exact peer evidence for each origin.",
+      "pivot": "Check anycast or planned migration announcements from the network operator.",
+      "limitation": "Multiple origins can be expected and do not establish hijacking.",
+      "example": "1.1.1.0/24"
+    },
+    {
+      "id": "registrant-network-vs-origin",
+      "goal": "Avoid confusing the publicly registered holder with traffic origin in a case report.",
+      "operation": "Read a RIR RDAP network response and the RIPEstat network-info result for the same single IP.",
+      "verification": "Use separate graph relations for registration and announcement. Match prefixes by containment.",
+      "pivot": "Verify the origin's own AS Overview entry as an independent display source.",
+      "limitation": "All three records may refer to different organizations legitimately.",
+      "example": "1.1.1.1"
+    },
+    {
+      "id": "asn-irr-policy-source",
+      "goal": "Identify which public routing registry publishes a given aut-num object.",
+      "operation": "Read RIPEstat Whois for the ASN and preserve each record's source attribute and object type.",
+      "verification": "Separate IRR routing-policy sources from RIR organization records.",
+      "pivot": "Open the stated IRR source for the exact aut-num object.",
+      "limitation": "One public aggregate lookup can include stale overlapping objects."
+    },
+    {
+      "id": "ipv6-allocation-granularity",
+      "goal": "Verify a public IPv6 resource's prefix lengths before comparing address-space quantities.",
+      "operation": "Read public RDAP for one IPv6 allocation plus RIPEstat prefix overview and record each CIDR length.",
+      "verification": "Compare address counts using powers of two derived from the exact prefix length.",
+      "pivot": "Check the registry hierarchy if two sources display different aggregate sizes.",
+      "limitation": "IPv6 address counts do not measure deployed hosts.",
+      "example": "2606:4700::/32"
+    }
+  ]
+}

@@ -1,0 +1,51 @@
+{
+  "category": "blockchain-intelligence",
+  "implementation": "instrumental",
+  "tools": [
+    "vibe-gansar",
+    "vibe-osint"
+  ],
+  "sources": [
+    "https://github.com/watsoncore/Gansar/blob/main/docs/AGENT_API.md"
+  ],
+  "example": "Public Ethereum addresses selected for an authorized study",
+  "input": "a public wallet address, an explicitly scoped list of addresses, or a Gansar snapshot ID, as indicated in the procedure",
+  "methods": [
+    {
+      "id": "gansar-batch-outcome-review",
+      "goal": "Separate successful address collections, upstream misses and input errors from a Gansar batch.",
+      "operation": "Submit up to eight public addresses with explicit networks via gansar_start_batch. Poll gansar_batch_status and map each input index back to the original addresses before opening completed snapshots.",
+      "verification": "Compare every successful snapshot’s address and network with the original indexed input. Keep error codes as separate rows and verify provider coverage in each successful snapshot.",
+      "pivot": "Resume only the partial snapshots that can benefit from more collection. Correct and resubmit invalid inputs as a separate batch.",
+      "limitation": "Batch status is process-local. Save the completed snapshot IDs before restarting the service.",
+      "example": "Ethereum and Avalanche public address 0x0000000000000000000000000000000000000000 as two explicitly scoped requests"
+    },
+    {
+      "id": "gansar-snapshot-resume-diff",
+      "goal": "Measure which visible observations changed after resuming one Gansar snapshot.",
+      "operation": "Read the original snapshot and the section pages relevant to the question. Use gansar_resume_investigation with the same collection limit and read the corresponding pages of the child.",
+      "verification": "Match parent_id and compare rows by chain, kind, source and key. Record added rows, field changes and upstream state changes separately from pagination differences.",
+      "pivot": "If an important row changed, follow its public evidence URL and keep both observation timestamps in the case.",
+      "limitation": "A bounded snapshot may omit an older row. An expired or evicted parent gives no basis for a diff.",
+      "example": "The snapshot ID returned by gansar_investigate_address for public Ethereum address 0x0000000000000000000000000000000000000000"
+    },
+    {
+      "id": "gansar-archive-report-proof",
+      "goal": "Archive a Gansar report and retain a way to match its content to the snapshot.",
+      "operation": "Read gansar_investigation for the address, chains and collected_at values. Call gansar_export_snapshot for the required report format and keep the path, size and SHA-256 with that metadata.",
+      "verification": "Recompute the digest from the saved bytes and check that the document shows the target address and network. Confirm the snapshot sections used to support any conclusion.",
+      "pivot": "For an externally shared finding, cite the upstream record alongside the export digest.",
+      "limitation": "The digest identifies these exact bytes. A new export can have different bytes and a PDF is static.",
+      "example": "A live Gansar snapshot ID and requested format HTML or PDF"
+    },
+    {
+      "id": "gansar-compare-balance-wei",
+      "goal": "Check whether Gansar and Blockscout observed the same integer wei balance for one Ethereum address.",
+      "operation": "Read the Gansar balances section for eth and locate the ethereum_rpc row with amount_wei. Run ethereum-address-state with the same hexadecimal address and read Blockscout’s coin_balance.",
+      "verification": "Compare both integer strings as exact wei. Preserve the two observation IDs and the explorer’s update block. Treat a missing integer or uncertain corresponding height as a limit on the inference.",
+      "pivot": "To establish a discrepancy at one block, query canonical Ethereum state at the explorer’s update block and check the matching block reference.",
+      "limitation": "A latest RPC observation and an indexed balance may belong to different blocks. Float-derived values can hide low-order wei differences.",
+      "example": "Ethereum mainnet public address 0x0000000000000000000000000000000000000000"
+    }
+  ]
+}

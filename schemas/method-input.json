@@ -1,0 +1,16 @@
+{
+  "additionalProperties": false,
+  "properties": {
+    "subject": {
+      "maxLength": 400,
+      "minLength": 1,
+      "title": "Subject",
+      "type": "string"
+    }
+  },
+  "required": [
+    "subject"
+  ],
+  "title": "MethodInput",
+  "type": "object"
+}

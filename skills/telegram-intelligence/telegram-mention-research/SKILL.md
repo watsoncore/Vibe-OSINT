@@ -9,6 +9,7 @@ requires:
   env: [TGSTAT_API_TOKEN]
 inputs: [value, limit, offset]
 outputs: [findings, relationships, outcomes]
+implementation: executable
 ---
 
 ## Назначение

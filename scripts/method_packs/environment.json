@@ -1,0 +1,232 @@
+{
+  "category": "geoint",
+  "implementation": "instrumental",
+  "tools": [
+    "browser",
+    "noaa-data",
+    "nasa-worldview",
+    "usgs"
+  ],
+  "sources": [
+    "https://www.ncei.noaa.gov/access",
+    "https://worldview.earthdata.nasa.gov/",
+    "https://www.usgs.gov/tools/earthexplorer",
+    "https://browser.dataspace.copernicus.eu/",
+    "https://www.wmo.int/"
+  ],
+  "example": "A public meteorological station ID and UTC date range",
+  "input": "a public station, product, geographic area or officially documented event",
+  "methods": [
+    {
+      "id": "climate-station-identifier-crosswalk",
+      "goal": "Resolve a public weather station across datasets without joining by name.",
+      "operation": "Compare official station catalog IDs, coordinates, operator and active intervals.",
+      "verification": "Require geographic and temporal compatibility before confirming shared station identity.",
+      "pivot": "Look up historical station moves using metadata.",
+      "limitation": "Names may be used for multiple rural and city stations."
+    },
+    {
+      "id": "climate-observed-vs-normal-value",
+      "goal": "Check whether a reported weather figure is an observation or climate normal.",
+      "operation": "Read dataset product label, date and NOAA or official climatological period.",
+      "verification": "Keep the baseline interval explicitly separate from daily observation interval.",
+      "pivot": "Check source calculation window and spatial resolution.",
+      "limitation": "Weather and normal values can use different station networks."
+    },
+    {
+      "id": "climate-temperature-time-of-observation",
+      "goal": "Check the date convention behind a reported daily temperature maximum.",
+      "operation": "Read station metadata, observation schedule and dataset record date.",
+      "verification": "Record local time, UTC offset and convention for day attribution.",
+      "pivot": "Compare hourly observations if exact threshold timing matters.",
+      "limitation": "Daily extrema can belong to a prior calendar interval."
+    },
+    {
+      "id": "climate-precipitation-trace-vs-zero",
+      "goal": "Interpret a trace precipitation flag in official records.",
+      "operation": "Read observation flag and measurement unit from the dataset codebook.",
+      "verification": "Represent trace, measured zero and missing separately.",
+      "pivot": "Find nearby documented stations for context while retaining station scope.",
+      "limitation": "Thresholds and instrument sensitivity vary.",
+      "example": "NOAA GHCN-Daily station USW00094728 and a daily precipitation row with measurement flags"
+    },
+    {
+      "id": "climate-station-move-break",
+      "goal": "Assess whether an apparent climate series break coincided with a station relocation.",
+      "operation": "Compare station histories, coordinates and dates with observations around the break.",
+      "verification": "Record timing and uncertainty before inferring instrumental effect.",
+      "pivot": "Compare regional homogenized datasets and independent stations.",
+      "limitation": "A coincident station move does not prove the cause of a trend break."
+    },
+    {
+      "id": "climate-measurement-unit-conversion",
+      "goal": "Check temperature, pressure or wind conversion in a public report.",
+      "operation": "Verify original unit and documented conversion; recalculate with appropriate precision.",
+      "verification": "Distinguish mean versus gust, station versus sea-level pressure and exact use of degree scales.",
+      "pivot": "Check original data encoding if decimals were implied.",
+      "limitation": "Rounding and omitted unit multipliers can cause apparent changes."
+    },
+    {
+      "id": "climate-hourly-vs-daily-aggregation",
+      "goal": "Reconcile an hourly dataset with published daily averages.",
+      "operation": "Match local day boundary, aggregation convention, completeness and sample frequency.",
+      "verification": "Compare identical station ID and quality flags for each contributing reading.",
+      "pivot": "Review official product averaging method when results diverge.",
+      "limitation": "Daily products can include manual or corrected observations not in hourly exports."
+    },
+    {
+      "id": "climate-radar-vs-gauge-precipitation",
+      "goal": "Explain a difference between radar estimates and point rain gauge totals.",
+      "operation": "Compare the selected radar pixel/product interval with nearby gauge point and clock window.",
+      "verification": "Keep areal estimate and point observation separate and note quality flags.",
+      "pivot": "Check official combined precipitation product for corroboration.",
+      "limitation": "Radar beam and terrain effects can bias estimates."
+    },
+    {
+      "id": "climate-drought-index-window",
+      "goal": "Identify which accumulation window a public drought index describes.",
+      "operation": "Read index product documentation and map legend for timeframe and percentile or standardization method.",
+      "verification": "Compare matching periods and source region before claiming change.",
+      "pivot": "Check official drought report or precipitation anomaly data.",
+      "limitation": "A short-period anomaly can differ from long-term drought."
+    },
+    {
+      "id": "climate-snow-depth-vs-snowfall",
+      "goal": "Verify which snow metric is reported for a public station.",
+      "operation": "Read depth and snowfall columns and observation date in official data.",
+      "verification": "Distinguish snow on ground from newly fallen in measured window.",
+      "pivot": "Compare independent survey or point metadata if state matters.",
+      "limitation": "Settling, drifting and melting affect snow depth."
+    },
+    {
+      "id": "climate-sea-ice-extent-vs-area",
+      "goal": "Check whether a quoted sea-ice statistic uses extent or actual area.",
+      "operation": "Read official product legend and concentration threshold before comparing values.",
+      "verification": "Record area aggregation and unit. Keep extent and area as separate statistics.",
+      "pivot": "Compare date-specific concentration maps for regional context.",
+      "limitation": "Thresholds and resolution limit exact boundary interpretation.",
+      "example": "NSIDC Sea Ice Index monthly data for September 2024, Arctic region"
+    },
+    {
+      "id": "climate-satellite-aerosol-scope",
+      "goal": "Assess what an official aerosol optical depth layer can support.",
+      "operation": "Open NASA Worldview layer details and note sensor date, retrieval quality and cloud masking.",
+      "verification": "Distinguish column aerosol optical depth from measured ground-level concentration.",
+      "pivot": "Compare official air-quality station data for ground claims.",
+      "limitation": "AOD varies with aerosol height and atmospheric conditions.",
+      "example": "NASA Worldview public imagery layer and UTC observation date for a documented regional event"
+    },
+    {
+      "id": "climate-radar-pass-time-comparison",
+      "goal": "Compare two public SAR acquisitions before interpreting change.",
+      "operation": "Open Copernicus product records and record direction, polarization and acquisition time.",
+      "verification": "Require comparable geometry before evaluating backscatter change.",
+      "pivot": "Check optical or official incident data for separate corroboration.",
+      "limitation": "Different orbit directions can change layover and shadow.",
+      "example": "NASA Worldview public imagery layer and UTC observation date for a documented regional event"
+    },
+    {
+      "id": "climate-sea-surface-temperature-revision",
+      "goal": "Verify published sea surface temperature from the documented product rather than a screenshot color.",
+      "operation": "Read exact public product, date, spatial pixel and quality flags from API or documented download.",
+      "verification": "Record sea surface vs air temperature and analysis/retrieval differences.",
+      "pivot": "Cross-check in-situ buoy or official dataset metadata.",
+      "limitation": "Cloud masking and gridding can hide or smooth peaks."
+    },
+    {
+      "id": "climate-fire-sensor-overpass-gap",
+      "goal": "Check whether a fire detection gap corresponds to missing overpass coverage.",
+      "operation": "Compare active-fire layer acquisition times, cloud flags and swath footprint around the area.",
+      "verification": "Do not equate lack of detection with fire cessation unless visible swath coverage supports it.",
+      "pivot": "Cross-check official incident updates and another sensor.",
+      "limitation": "Overpass scheduling limits temporal coverage.",
+      "example": "NASA Worldview public imagery layer and UTC observation date for a documented regional event"
+    },
+    {
+      "id": "climate-land-cover-class-translation",
+      "goal": "Crosswalk two public land cover classes without silently harmonizing them.",
+      "operation": "Read original legends, definitions, resolution and date from each product.",
+      "verification": "Only map classes if definitions are substantively equivalent, or document overlap.",
+      "pivot": "Check source classification methodology and reported accuracy.",
+      "limitation": "A forest class can use different canopy thresholds across products."
+    },
+    {
+      "id": "climate-coastal-dem-datum",
+      "goal": "Reconcile elevations from a coastal public dataset and a topographic map.",
+      "operation": "Read vertical datum and units, including geoid vs ellipsoid, and compare geodetic transformation information.",
+      "verification": "Keep original measurements and quantify uncertainty after conversion.",
+      "pivot": "Check local gauge or geodetic control information.",
+      "limitation": "Vertical datum differences can be larger than claimed elevation precision.",
+      "example": "Coastal digital elevation dataset tile with vertical datum and tide station metadata"
+    },
+    {
+      "id": "climate-fires-perimeter-vs-hotspot",
+      "goal": "Distinguish a modeled or official incident perimeter from thermal observations.",
+      "operation": "Compare cited perimeter's release time and source against NASA FIRMS point detections.",
+      "verification": "A point observation and a boundary describe different geometries; record both.",
+      "pivot": "Verify current perimeter revision in the official incident portal.",
+      "limitation": "Hotspot locations can be displaced by resolution or clouds.",
+      "example": "NASA Worldview public imagery layer and UTC observation date for a documented regional event"
+    },
+    {
+      "id": "climate-air-quality-api-station-context",
+      "goal": "Read an official air-quality observation with unit and averaging period.",
+      "operation": "Check station metadata and pollutant parameter method, then verify measurement time and validated status.",
+      "verification": "Keep daily average separate from instantaneous or hourly reading.",
+      "pivot": "Compare official quality assurance flags and source agency thresholds.",
+      "limitation": "Instrument method and meteorology can affect comparability."
+    },
+    {
+      "id": "climate-heat-index-vs-observed-temperature",
+      "goal": "Verify whether a public weather headline describes temperature or apparent heat.",
+      "operation": "Read original meteorological report and compare observed dry-bulb, humidity and derived heat index labels.",
+      "verification": "Identify derivation inputs and reporting interval.",
+      "pivot": "Compare official forecast text with observations at the relevant station.",
+      "limitation": "Apparent heat indices are model-derived and can use different formulas."
+    },
+    {
+      "id": "climate-current-river-stage-vs-discharge",
+      "goal": "Verify unit and station context of a public river measurement.",
+      "operation": "Open USGS water station metadata and selected parameter; compare stage in length vs discharge in volume/time.",
+      "verification": "Keep station datum and observation revisions. Distinguish derived rating curves.",
+      "pivot": "Check gauge-specific official flood thresholds if referenced.",
+      "limitation": "Gauge stage is relative to that site's datum.",
+      "example": "USGS monitoring station 01646500, with gage height and discharge observations"
+    },
+    {
+      "id": "climate-woa-depth-layer-selection",
+      "goal": "Verify which depth layer a cited public ocean atlas plot represents.",
+      "operation": "Check product metadata for standard level, season, grid and variable, then compare legends.",
+      "verification": "Bind exact depth units and seasonal period before citing the value.",
+      "pivot": "Compare additional depth levels for gradient context.",
+      "limitation": "An interpolated atlas value may differ from an in-situ measurement.",
+      "example": "NOAA World Ocean Atlas 2023 temperature field, depth 100 m and its grid reference"
+    },
+    {
+      "id": "climate-census-area-vintage-geodata",
+      "goal": "Check that a public statistic is mapped to the right area boundary vintage.",
+      "operation": "Read data year and geographic identifier, then match the original boundary release.",
+      "verification": "Use consistent identifier and vintage before spatial joins.",
+      "pivot": "Check published relationship files for changed boundaries.",
+      "limitation": "A city name can span several datasets and periods.",
+      "example": "US Census tract boundary vintages 2010 and 2020 with a GEOID crosswalk"
+    },
+    {
+      "id": "climate-earth-observation-license",
+      "goal": "Verify reuse and attribution terms attached to a satellite product rather than its viewer.",
+      "operation": "Open acquisition metadata, product license and data-provider terms for the actual download.",
+      "verification": "Cite data and processing source independently from viewer provider.",
+      "pivot": "Check whether a downstream derivative imposes additional terms.",
+      "limitation": "A public map screenshot may include third-party layers.",
+      "example": "NASA Worldview public imagery layer and UTC observation date for a documented regional event"
+    },
+    {
+      "id": "climate-weather-station-quality-flags",
+      "goal": "Check why a single meteorological observation is flagged.",
+      "operation": "Read source-specific quality marker and raw observation with timestamp.",
+      "verification": "Record whether flag denotes estimated, suspect, corrected or missing value.",
+      "pivot": "Compare an independent official source over same interval.",
+      "limitation": "A clean-looking numeric value can still carry a quality warning."
+    }
+  ]
+}

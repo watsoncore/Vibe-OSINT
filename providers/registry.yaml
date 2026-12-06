@@ -95,3 +95,45 @@
   rate_limit: Public service request limits apply.
   notes: Bitcoin mainnet transaction inclusion from Esplora.
   last_verified: '2026-12-06'
+- id: crossref
+  status: verified_api
+  docs:
+  - https://www.crossref.org/documentation/retrieve-metadata/rest-api/
+  rate_limit: Public API and upstream fair-use limits apply.
+  notes: Depositor metadata can reflect incomplete corrections or a different version.
+  last_verified: '2026-12-06'
+- id: datacite
+  status: verified_api
+  docs:
+  - https://support.datacite.org/docs/api
+  rate_limit: Public API and upstream fair-use limits apply.
+  notes: Repositories can omit related identifiers or deposit incomplete direction and version information.
+  last_verified: '2026-12-06'
+- id: usgs-event
+  status: verified_api
+  docs:
+  - https://earthquake.usgs.gov/fdsnws/event/1/
+  rate_limit: Public API and upstream fair-use limits apply.
+  notes: An automatic earthquake solution can be revised after analyst review.
+  last_verified: '2026-12-06'
+- id: federal-register
+  status: verified_api
+  docs:
+  - https://www.federalregister.gov/developers/documentation/api/v1
+  rate_limit: Public API and upstream fair-use limits apply.
+  notes: A publication record alone does not establish a regulation’s present effect.
+  last_verified: '2026-12-06'
+- id: world-bank
+  status: verified_api
+  docs:
+  - https://datahelpdesk.worldbank.org/knowledgebase/topics/125589-developer-information
+  rate_limit: Public API and upstream fair-use limits apply.
+  notes: Null means the response lacks a value. Estimates and historical figures can be revised.
+  last_verified: '2026-12-06'
+- id: google-doh
+  status: verified_api
+  docs:
+  - https://developers.google.com/speed/public-dns/docs/doh/json
+  rate_limit: Public API and upstream fair-use limits apply.
+  notes: Empty exact-owner answers leave ancestor policy unresolved. Cached data is time-bound.
+  last_verified: '2026-12-06'

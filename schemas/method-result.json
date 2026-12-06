@@ -1,0 +1,59 @@
+{
+  "$defs": {
+    "MethodObservation": {
+      "additionalProperties": false,
+      "properties": {
+        "source_url": {
+          "maxLength": 2048,
+          "title": "Source Url",
+          "type": "string"
+        },
+        "observation": {
+          "maxLength": 800,
+          "minLength": 1,
+          "title": "Observation",
+          "type": "string"
+        },
+        "state": {
+          "enum": [
+            "confirmed",
+            "candidate",
+            "inconclusive"
+          ],
+          "title": "State",
+          "type": "string"
+        }
+      },
+      "required": [
+        "source_url",
+        "observation",
+        "state"
+      ],
+      "title": "MethodObservation",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "evidence": {
+      "items": {
+        "$ref": "#/$defs/MethodObservation"
+      },
+      "title": "Evidence",
+      "type": "array"
+    },
+    "limitations": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Limitations",
+      "type": "array"
+    }
+  },
+  "required": [
+    "evidence",
+    "limitations"
+  ],
+  "title": "MethodResult",
+  "type": "object"
+}

@@ -1,5 +1,57 @@
 {
   "$defs": {
+    "HypothesisCheck": {
+      "additionalProperties": false,
+      "properties": {
+        "question": {
+          "maxLength": 400,
+          "minLength": 1,
+          "title": "Question",
+          "type": "string"
+        },
+        "result": {
+          "enum": [
+            "values-agree",
+            "values-differ"
+          ],
+          "title": "Result",
+          "type": "string"
+        },
+        "evidence_ids": {
+          "maxItems": 2,
+          "minItems": 2,
+          "prefixItems": [
+            {
+              "pattern": "^ev-[0-9a-f]{24}$",
+              "type": "string"
+            },
+            {
+              "pattern": "^ev-[0-9a-f]{24}$",
+              "type": "string"
+            }
+          ],
+          "title": "Evidence Ids",
+          "type": "array"
+        },
+        "limitations": {
+          "items": {
+            "maxLength": 400,
+            "minLength": 1,
+            "type": "string"
+          },
+          "title": "Limitations",
+          "type": "array"
+        }
+      },
+      "required": [
+        "question",
+        "result",
+        "evidence_ids",
+        "limitations"
+      ],
+      "title": "HypothesisCheck",
+      "type": "object"
+    },
     "ResearchStep": {
       "additionalProperties": false,
       "properties": {
@@ -70,6 +122,13 @@
       "minLength": 1,
       "title": "Stop Reason",
       "type": "string"
+    },
+    "checks": {
+      "items": {
+        "$ref": "#/$defs/HypothesisCheck"
+      },
+      "title": "Checks",
+      "type": "array"
     }
   },
   "required": [

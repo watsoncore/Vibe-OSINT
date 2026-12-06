@@ -1,0 +1,237 @@
+{
+  "category": "public-records",
+  "implementation": "instrumental",
+  "tools": [
+    "curl",
+    "browser",
+    "world-bank-api",
+    "wikidata"
+  ],
+  "sources": [
+    "https://datahelpdesk.worldbank.org/knowledgebase/topics/125589-developer-information",
+    "https://www.wikidata.org/wiki/Wikidata:Data_access",
+    "https://www.federalregister.gov/developers/documentation/api/v1",
+    "https://earthquake.usgs.gov/fdsnws/event/1/"
+  ],
+  "example": "WLD GDP (current US$)",
+  "input": "a public indicator, code, document number, geographic area or exact historical event ID",
+  "methods": [
+    {
+      "id": "world-bank-series-classification",
+      "goal": "Verify the precise definition of a World Bank indicator.",
+      "operation": "Call api.worldbank.org/v2/indicator/NY.GDP.MKTP.CD?format=json and read definition, sources and organization.",
+      "verification": "Compare identifier, units and scale with the alleged series.",
+      "pivot": "Follow the source note for methodology changes.",
+      "limitation": "Similar indicator names can have different price bases."
+    },
+    {
+      "id": "world-bank-country-aggregate-boundary",
+      "goal": "Distinguish economies and income-group aggregates in a World Bank response.",
+      "operation": "Read country/{code} data and verify the analytical group or country category.",
+      "verification": "Keep aggregate membership separate from country-level records.",
+      "pivot": "Check historical members for the relevant year.",
+      "limitation": "Group codes and assignments can change."
+    },
+    {
+      "id": "world-bank-missing-observation",
+      "goal": "Identify whether an indicator value is zero or missing.",
+      "operation": "Read JSON value, period and last-updated fields without filling nulls.",
+      "verification": "Represent null and zero distinctly in the evidence.",
+      "pivot": "Cross-check an official national publication for missing years.",
+      "limitation": "Gaps can reflect survey cadence."
+    },
+    {
+      "id": "world-bank-price-base-crosswalk",
+      "goal": "Determine whether two series use current, constant or PPP prices.",
+      "operation": "Match the exact World Bank indicator codes and read base-year definitions.",
+      "verification": "Use like-for-like units for comparison and retain exact codes.",
+      "pivot": "Check revision notes when the base year changes.",
+      "limitation": "Different price concepts are not interchangeable."
+    },
+    {
+      "id": "world-bank-population-denominator",
+      "goal": "Validate the denominator of a per-capita indicator claim.",
+      "operation": "Fetch aggregate and population series for the exact same economy, year and source vintage.",
+      "verification": "Recompute with decimal precision and preserve differences from advertised ratio.",
+      "pivot": "Check alternatives such as midyear or resident population definitions.",
+      "limitation": "Aggregate and population revisions can be asynchronous."
+    },
+    {
+      "id": "world-bank-vintage-history",
+      "goal": "Track revisions to a historic figure between official releases.",
+      "operation": "Record API lastupdated and compare to a dated archived official data release for the same indicator.",
+      "verification": "Match economy, year, exact series and vintage before quantifying change.",
+      "pivot": "Read release notes to assess the reported cause.",
+      "limitation": "The current API may expose only the most recent estimate."
+    },
+    {
+      "id": "world-bank-page-total-verification",
+      "goal": "Verify that a public data extraction covers all planned pages.",
+      "operation": "Read the API envelope pages, per_page and total fields before collecting records.",
+      "verification": "Compare unique economy/indicator/period keys to documented total.",
+      "pivot": "Narrow date and indicator sets if volume is excessive.",
+      "limitation": "Aggregates enter the total whenever filters include them."
+    },
+    {
+      "id": "world-bank-country-code-normalization",
+      "goal": "Crosswalk an economy's code across an official registry and World Bank.",
+      "operation": "Read iso2Code and ID from country endpoint along with official name.",
+      "verification": "Match code namespace rather than digits or letters alone.",
+      "pivot": "Check UN M49 data if the dataset uses numeric codes.",
+      "limitation": "Statistical economies can use non-ISO codes."
+    },
+    {
+      "id": "public-dataset-fiscal-calendar",
+      "goal": "Check whether a dataset year refers to calendar or fiscal year.",
+      "operation": "Read source metadata and exact reporting interval before aligning years.",
+      "verification": "Record start/end dates and accounting jurisdiction.",
+      "pivot": "Consult the official budget or accounting framework if unclear.",
+      "limitation": "A year-labelled series can straddle two calendar years.",
+      "example": "An official indicator release with a source table, version, period and published series definition"
+    },
+    {
+      "id": "public-dataset-seasonal-adjustment",
+      "goal": "Distinguish seasonally adjusted and unadjusted readings of the same official metric.",
+      "operation": "Compare identifiers and adjustment notes from the statistical agency.",
+      "verification": "Use matching adjustment choices for rate comparisons.",
+      "pivot": "Check release table footnotes for methodology changes.",
+      "limitation": "Adjusted and raw values can legitimately diverge.",
+      "example": "An official indicator release with a source table, version, period and published series definition"
+    },
+    {
+      "id": "public-dataset-observation-status",
+      "goal": "Explain whether an official value is provisional, revised or final.",
+      "operation": "Read row flags and the exact codebook edition for that release.",
+      "verification": "Preserve flag beside the value and document missing flags.",
+      "pivot": "Compare the next official release for any revision.",
+      "limitation": "Status vocabulary varies by collection and year.",
+      "example": "An official indicator release with a source table, version, period and published series definition"
+    },
+    {
+      "id": "public-dataset-query-repeatability",
+      "goal": "Verify a public data selection can be reproduced.",
+      "operation": "Save filters, dimensions, dataset version and exact API URL; repeat on the same vintage.",
+      "verification": "Compare unique identifiers rather than assuming order is stable.",
+      "pivot": "Preserve source contract and exact series keys.",
+      "limitation": "Mutable services can revise historical values without changing URLs.",
+      "example": "An official indicator release with a source table, version, period and published series definition"
+    },
+    {
+      "id": "wikidata-reference-quality",
+      "goal": "Check whether an exact claim has a usable primary reference.",
+      "operation": "Open the QID statement and inspect reference URL, stated-in source, qualifier and retrieval date.",
+      "verification": "Validate linked material independently before citing factual support.",
+      "pivot": "Find canonical reference identifier if link was removed.",
+      "limitation": "A statement may contain no usable citation.",
+      "example": "Wikidata Q42 and its English sitelink or chosen statement with references"
+    },
+    {
+      "id": "wikidata-qualifier-time-scope",
+      "goal": "Read start/end qualifiers for a public entity relationship.",
+      "operation": "Inspect entity statement rank and temporal qualifiers, then open primary references.",
+      "verification": "Distinguish ranks and verify the relevant reporting interval.",
+      "pivot": "Compare an organizational primary record for transition dates.",
+      "limitation": "Missing end time does not establish a current relationship.",
+      "example": "Wikidata Q42 and its English sitelink or chosen statement with references"
+    },
+    {
+      "id": "wikidata-external-id-crosswalk",
+      "goal": "Link a public organization QID to the external registry identifier asserted for it.",
+      "operation": "Read property, identifier value, formatting URL and reference.",
+      "verification": "Require primary registry record to match identity and jurisdiction independently.",
+      "pivot": "Search external authority for previously merged records.",
+      "limitation": "Community assertions can be stale.",
+      "example": "Wikidata Q42 and its English sitelink or chosen statement with references"
+    },
+    {
+      "id": "wikidata-sitelink-language-mismatch",
+      "goal": "Verify two public language pages refer to the same concept.",
+      "operation": "Inspect interlanguage links and central QID, then compare scope of both articles.",
+      "verification": "Check actual subject rather than relying on translation.",
+      "pivot": "Open articles' separate references to identify original sources.",
+      "limitation": "Sitelinks can lag article merges or splits.",
+      "example": "Wikidata Q42 and its English sitelink or chosen statement with references"
+    },
+    {
+      "id": "wikidata-redirect-entity-history",
+      "goal": "Check whether an old QID resolves to a new representative after a merge.",
+      "operation": "Read entity response and redirect metadata, compare previous and current names and IDs.",
+      "verification": "Preserve redirect provenance and verify actual institutional identity.",
+      "pivot": "Read public merge discussion or official cross-reference.",
+      "limitation": "A redirect can be reverted.",
+      "example": "Wikidata Q42 and its English sitelink or chosen statement with references"
+    },
+    {
+      "id": "usgs-earthquake-magnitude-type",
+      "goal": "Verify which magnitude scale a cited earthquake source reported.",
+      "operation": "Read /fdsnws/event/1/query?format=geojson&eventid={id}; inspect mag and magType.",
+      "verification": "Keep scale, update time and status separate from rounded media figures.",
+      "pivot": "Compare alternate source products and versions.",
+      "limitation": "Moment and local magnitudes describe different measurements.",
+      "example": "USGS earthquake event us6000jllz"
+    },
+    {
+      "id": "usgs-earthquake-depth-coordinate-order",
+      "goal": "Validate depth and geographic coordinate order for an earthquake.",
+      "operation": "Read event geometry and record longitude, latitude and depth in documented order and units.",
+      "verification": "Compare official map location and depth metadata before conversion.",
+      "pivot": "Check updated origin products if epicentre was revised.",
+      "limitation": "Initial depth can be fixed or constrained.",
+      "example": "USGS earthquake event us6000jllz"
+    },
+    {
+      "id": "usgs-earthquake-pager-vs-shakemap",
+      "goal": "Check whether a public impact claim came from loss estimate or shaking intensity.",
+      "operation": "Open event products for PAGER and ShakeMap and capture their separate meanings.",
+      "verification": "Record product revisions and their uncertainty.",
+      "pivot": "Compare official incident reports as available.",
+      "limitation": "Modeled products can update independently.",
+      "example": "USGS earthquake event us6000jllz"
+    },
+    {
+      "id": "usgs-earthquake-felt-vs-modeled-intensity",
+      "goal": "Compare public felt-report observations with modeled shaking estimates.",
+      "operation": "Read Did You Feel It and ShakeMap products for the same event, location and intensity definition.",
+      "verification": "Separate self-reporting from modeled or station data.",
+      "pivot": "Check a public regional seismic report.",
+      "limitation": "Public reports exhibit population and response bias.",
+      "example": "USGS earthquake event us6000jllz"
+    },
+    {
+      "id": "federal-register-document-id-match",
+      "goal": "Locate exact US Federal Register document by publication number.",
+      "operation": "Open the official API detail for the exact document number; match agency and publication date.",
+      "verification": "Distinguish publication number, docket ID and RIN fields before joining.",
+      "pivot": "Follow linked authenticated PDF when available.",
+      "limitation": "Several documents in a matter share a docket.",
+      "example": "Federal Register document number 2024-12240, or its primary citation when checking the comment window"
+    },
+    {
+      "id": "federal-register-rule-vs-proposal",
+      "goal": "Verify type and status of a specific Federal Register document.",
+      "operation": "Read document type, action and relevant dates in official text.",
+      "verification": "Separate proposed, final, correction and notice. Record effective date separately.",
+      "pivot": "Follow later correction or withdrawal notice if applicable.",
+      "limitation": "Publication and applicability can have different dates.",
+      "example": "Federal Register document number 2024-12240, or its primary citation when checking the comment window"
+    },
+    {
+      "id": "federal-register-correction-cycle",
+      "goal": "Find a correction linked to an earlier rule.",
+      "operation": "Search official document number or RIN plus correction and inspect precise citations.",
+      "verification": "Require citation back to original document; identify changed sections or dates.",
+      "pivot": "Consult original and corrected versions next to each other.",
+      "limitation": "A new notice may amend only part of the former publication.",
+      "example": "Federal Register document number 2024-12240, or its primary citation when checking the comment window"
+    },
+    {
+      "id": "federal-register-comment-window",
+      "goal": "Verify an official document's stated public comment period.",
+      "operation": "Read dates, addresses and any extension notices covering the same docket.",
+      "verification": "Check relevant deadline and timezone in the most recent official notice.",
+      "pivot": "Open the agency's public docket for documented changes.",
+      "limitation": "Search results can quote a superseded deadline.",
+      "example": "Federal Register document number 2024-12240, or its primary citation when checking the comment window"
+    }
+  ]
+}

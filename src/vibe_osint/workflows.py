@@ -8,7 +8,7 @@ from uuid import uuid4
 import httpx
 from pydantic import TypeAdapter
 
-from .adapters import explorers, gansar, gansar_v2, registries, search
+from .adapters import explorers, gansar, gansar_v2, public_data, registries, search
 from .adapters.base import Adapter, Collection, Context
 from .evidence import CaseName, Entity, Model, ProviderOutcome, RunResult
 from .http import ProviderError
@@ -42,6 +42,37 @@ class Workflow:
 
 
 WORKFLOWS = {
+    **{
+        name: Workflow(inputs, (Step(provider, adapter),))
+        for name, provider, inputs, adapter in (
+            ("crossref-doi-metadata", "crossref", public_data.DOIInput, public_data.crossref_work),
+            ("datacite-doi-relations", "datacite", public_data.DOIInput, public_data.datacite_work),
+            (
+                "usgs-event-catalog",
+                "usgs-event",
+                public_data.EarthquakeEventInput,
+                public_data.usgs_event,
+            ),
+            (
+                "federal-register-record",
+                "federal-register",
+                public_data.RegisterDocumentInput,
+                public_data.federal_document,
+            ),
+            (
+                "world-bank-period-value",
+                "world-bank",
+                public_data.WorldBankInput,
+                public_data.world_bank_value,
+            ),
+            (
+                "dns-exact-caa-observation",
+                "google-doh",
+                public_data.DNSPolicyInput,
+                public_data.published_caa,
+            ),
+        )
+    },
     "github-repository-record": Workflow(
         RepositoryInput, (Step("github", search.github_repository),)
     ),

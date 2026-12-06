@@ -1,0 +1,204 @@
+{
+  "category": "blockchain-intelligence",
+  "implementation": "instrumental",
+  "tools": [
+    "curl",
+    "blockstream-esplora",
+    "gansar"
+  ],
+  "sources": [
+    "https://github.com/Blockstream/esplora/blob/master/API.md",
+    "https://developer.bitcoin.org/reference/transactions.html",
+    "https://github.com/watsoncore/Gansar/blob/main/docs/AGENT_API.md"
+  ],
+  "example": "4a5e1e4baab89f3a32518a88c31bc87f618f76673e2cc77ab2127b7afdeda33b",
+  "input": "a public Bitcoin mainnet txid, address, block height or hash identified in the procedure",
+  "methods": [
+    {
+      "id": "bitcoin-block-header-height-crosscheck",
+      "goal": "Bind a transaction's reported block to the canonical header hash.",
+      "operation": "Fetch Esplora /block-height/{height}, then /block/{hash}/header and record height/hash pair.",
+      "verification": "Compare transaction status block hash and height with the independently resolved header.",
+      "pivot": "Review common chain tip when observing a potential reorganization.",
+      "limitation": "A height can point to a different block after a reorg.",
+      "example": "Bitcoin mainnet block height 840000"
+    },
+    {
+      "id": "bitcoin-merkle-inclusion-proof",
+      "goal": "Validate a transaction's inclusion from an Esplora Merkle proof and header.",
+      "operation": "Read /tx/{txid}/merkle-proof and block header; recompute the Merkle root from branch, position and parsed hash byte order.",
+      "verification": "Require equality to the root in the matching header and document chain-status scope.",
+      "pivot": "Compare the known block hash with another public node or archive.",
+      "limitation": "A correct branch can prove inclusion in a block outside the current best chain.",
+      "example": "Bitcoin mainnet block height 840000 and a txid from its decoded transaction list"
+    },
+    {
+      "id": "bitcoin-coinbase-input-check",
+      "goal": "Classify a public transaction as coinbase using its input structure.",
+      "operation": "Read /tx/{txid} and verify the first input's is_coinbase field and the absence of a prevout.",
+      "verification": "Check block membership and position before treating outputs as mining reward.",
+      "pivot": "Compare block reward and fees in the same block for allocation context.",
+      "limitation": "Historic coinbase outputs can have special spendability rules."
+    },
+    {
+      "id": "bitcoin-output-spend-provenance",
+      "goal": "Verify whether a specified transaction output was spent.",
+      "operation": "Read /tx/{txid}/outspend/{vout} from Esplora, then open the returned spending txid and its exact input.",
+      "verification": "Require exact recorded outpoint instead of linking by amount or address alone.",
+      "pivot": "Verify the spending transaction's confirmation and canonical block.",
+      "limitation": "A mempool spend may be replaced or dropped."
+    },
+    {
+      "id": "bitcoin-utxo-current-state",
+      "goal": "Check an exact public address's currently indexed unspent outpoints.",
+      "operation": "Read /address/{address}/utxo, compare txid/vout values and group confirmed versus unconfirmed entries.",
+      "verification": "Compare any cited outpoint to its outspend record. Report observation time.",
+      "pivot": "Verify original output's locking script and nominal BTC value.",
+      "limitation": "Indexer lag and mempool variants can cause transient differences.",
+      "example": "1A1zP1eP5QGefi2DMPTfTL5SLmv7DivfNa"
+    },
+    {
+      "id": "bitcoin-tx-amount-fee-recompute",
+      "goal": "Cross-check the fee of a non-coinbase transaction using public inputs and outputs.",
+      "operation": "Read /tx/{txid}, sum prevout.value and vout.value as integers in satoshis and subtract.",
+      "verification": "Require a complete prevout set and consistent units; compare to the API fee field.",
+      "pivot": "Divide by documented virtual size for a fee-rate calculation, using the transaction's reported weight.",
+      "limitation": "Missing indexed prevouts prevent an exact total."
+    },
+    {
+      "id": "bitcoin-vsize-weight-check",
+      "goal": "Verify the published transaction size metric used in a fee-rate report.",
+      "operation": "Read weight and size from Esplora and compute vsize as ceil(weight/4).",
+      "verification": "Use virtual bytes when reporting sats/vB; preserve actual byte size separately.",
+      "pivot": "Check SegWit witness presence to explain differing size measures.",
+      "limitation": "Custodial users may pay provider fees unrelated to network fee."
+    },
+    {
+      "id": "bitcoin-script-type-attribution",
+      "goal": "Identify the public locking script type of one transaction output.",
+      "operation": "Read scriptpubkey_type, scriptpubkey and optional scriptpubkey_address from the exact selected vout.",
+      "verification": "Match output index and network; do not infer owner from format or script type.",
+      "pivot": "Check the spending inputs for public script context if confirmed.",
+      "limitation": "Some scripts have no conventional address representation."
+    },
+    {
+      "id": "bitcoin-output-change-evidence",
+      "goal": "Assess a proposed change output hypothesis from public transaction data.",
+      "operation": "Compare output amounts, script types and later public reuse against fixed task scope.",
+      "verification": "Treat change classification as a hypothesis unless an independent source confirms wallet behavior.",
+      "pivot": "Trace a bounded public outpoint rather than assuming a common owner from inputs.",
+      "limitation": "CoinJoin, batching and address reuse can invalidate heuristics."
+    },
+    {
+      "id": "bitcoin-confirmed-history-pagination",
+      "goal": "Verify distinct confirmed address history pages and their cursor chain.",
+      "operation": "Start with /address/{address}/txs/chain and follow the last seen txid according to Esplora docs.",
+      "verification": "Deduplicate exact txids and retain page boundaries and observation time.",
+      "pivot": "Compare omitted mempool events using separate txs/mempool endpoint.",
+      "limitation": "An address's first page can change as new blocks arrive.",
+      "example": "1A1zP1eP5QGefi2DMPTfTL5SLmv7DivfNa"
+    },
+    {
+      "id": "bitcoin-block-tx-index-proof",
+      "goal": "Check the transaction ID at a published block position.",
+      "operation": "Resolve block by hash, use /block/{hash}/txid/{index} and compare to /tx/{txid}/status.",
+      "verification": "Record zero-based index and exact block hash; confirm pagination or index convention.",
+      "pivot": "Verify coinbase when index equals zero.",
+      "limitation": "A block height alone does not freeze its transaction ordering.",
+      "example": "Bitcoin mainnet block height 840000 and its transaction at index 0"
+    },
+    {
+      "id": "bitcoin-address-summary-reconcile",
+      "goal": "Reconcile observed Bitcoin address balance from Esplora's funded and spent counters.",
+      "operation": "Read /address/{address}; subtract spent_txo_sum from funded_txo_sum for chain_stats and mempool_stats independently.",
+      "verification": "Keep sats as integers and clearly label whether mempool adjustments are included.",
+      "pivot": "Compare the current UTXO list for a possible indexing discrepancy.",
+      "limitation": "The displayed address balances from two explorers can cover different confirmation windows.",
+      "example": "1A1zP1eP5QGefi2DMPTfTL5SLmv7DivfNa"
+    },
+    {
+      "id": "bitcoin-tip-confirmation-count",
+      "goal": "Measure confirmations from a tx block height and observed current chain height.",
+      "operation": "Read /tx/{txid}/status, confirm block status and read /blocks/tip/height in one observation window.",
+      "verification": "Compute tip minus block height plus one only for best-chain confirmed block.",
+      "pivot": "Repeat after a known new block if status changed.",
+      "limitation": "Tip can change between API calls.",
+      "example": "Bitcoin mainnet block height 840000 and the current tip returned by the same Esplora server"
+    },
+    {
+      "id": "bitcoin-mempool-vs-chain-timestamps",
+      "goal": "Separate witnessed mempool appearance from first confirmed block time.",
+      "operation": "Read source's documented mempool timestamp when available and use status block_time for confirmed event.",
+      "verification": "Use publication time or observation time only appropriate to the source state.",
+      "pivot": "Check whether another explorer observed the transaction earlier.",
+      "limitation": "Most standard Bitcoin transactions do not carry a trusted creation timestamp."
+    },
+    {
+      "id": "bitcoin-txid-vs-witness-id",
+      "goal": "Disambiguate canonical transaction ID and witness transaction ID in a public record.",
+      "operation": "Use the exact raw serialized transaction from authorized public explorer and trusted offline decode to inspect txid and hash.",
+      "verification": "Compare identifiers according to witness serialization. Confirm indexing uses the expected identifier.",
+      "pivot": "Verify transaction block inclusion with the canonical txid.",
+      "limitation": "Some explorer displays shorten both hashes and conceal different values."
+    },
+    {
+      "id": "bitcoin-address-script-hash-crosswalk",
+      "goal": "Verify that a pubkey script and publicly recorded address correspond.",
+      "operation": "Decode the public script using trusted Bitcoin tooling or data from its Esplora transaction output.",
+      "verification": "Confirm checksum and network and compare exact locking script bytes.",
+      "pivot": "If using Esplora scripthash, compute its documented hash order from the script.",
+      "limitation": "The same address cannot represent every script form.",
+      "example": "Bitcoin mainnet address 1A1zP1eP5QGefi2DMPTfTL5SLmv7DivfNa"
+    },
+    {
+      "id": "bitcoin-batch-recipient-distinction",
+      "goal": "Distinguish output recipient counts from individual payments in a public transaction.",
+      "operation": "Read vout list and classify observed scripts, duplicated addresses and provably unspendable outputs.",
+      "verification": "Report outputs separately from inferred economic recipients.",
+      "pivot": "Compare exchange or service documentation if interpreting a batch payout.",
+      "limitation": "Change, dust and grouped payouts make exact recipient counts uncertain."
+    },
+    {
+      "id": "bitcoin-dust-context",
+      "goal": "Classify a small output without conflating network fee and transfer value.",
+      "operation": "Record the output amount, exact script type and current policy reference for relay dust conditions.",
+      "verification": "State the current relay estimate as contextual, not a consensus validation result.",
+      "pivot": "Check whether the output was later spent and associated fee context.",
+      "limitation": "Dust thresholds depend on script and policy settings."
+    },
+    {
+      "id": "bitcoin-conflicting-mempool-observation",
+      "goal": "Investigate whether two public mempool records attempt to spend the same known outpoint.",
+      "operation": "Compare exact vin txid/vout indexes from two supplied public txids and document time of each observation.",
+      "verification": "Require matching outpoint and observable state rather than a shared sender text.",
+      "pivot": "Check latest canonical block inclusion for both txids.",
+      "limitation": "A replacement can make the earlier version disappear from an index.",
+      "example": "Two saved mempool records spending the same Bitcoin txid and output index"
+    },
+    {
+      "id": "bitcoin-genesis-output-context",
+      "goal": "Explain why a genesis coinbase record differs from a normal spendable output.",
+      "operation": "Open block zero and its coinbase transaction in two public sources, compare consensus history with displayed address statistics.",
+      "verification": "Keep known original genesis output separate from later transactions to the same address.",
+      "pivot": "Examine canonical outpoints of later donations independently.",
+      "limitation": "A sum in an explorer may omit the historical genesis output from spendable funds.",
+      "example": "Bitcoin mainnet block height 0, coinbase output index 0"
+    },
+    {
+      "id": "bitcoin-input-prevout-time-order",
+      "goal": "Verify time ordering of transactions linked by an input outpoint.",
+      "operation": "Open the referenced prevout and compare its block position or unconfirmed status with the spending input.",
+      "verification": "Check exact txid/vout and use block order when timestamps tie.",
+      "pivot": "Compare confirmed status and verify both records on canonical chain.",
+      "limitation": "Block timestamps are coarse and may repeat or move nonmonotonically."
+    },
+    {
+      "id": "bitcoin-amount-format-crosscheck",
+      "goal": "Validate that a cited Bitcoin amount was converted correctly from sats.",
+      "operation": "Extract integer values from Esplora for exact fields and convert with decimal division by 100000000.",
+      "verification": "Preserve sign, integer original and decimal display. Separate net and gross values.",
+      "pivot": "Compare the same exact output or fee in a second public explorer.",
+      "limitation": "Floating-point rounding and decimal commas can alter accurate reporting."
+    }
+  ]
+}

@@ -9,6 +9,7 @@ requires:
   env: []
 inputs: [value, limit, offset]
 outputs: [findings, relationships, outcomes]
+implementation: executable
 ---
 
 ## Назначение

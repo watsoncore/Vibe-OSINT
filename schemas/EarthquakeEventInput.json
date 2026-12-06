@@ -1,0 +1,15 @@
+{
+  "additionalProperties": false,
+  "properties": {
+    "value": {
+      "pattern": "^[A-Za-z0-9]{4,24}$",
+      "title": "Value",
+      "type": "string"
+    }
+  },
+  "required": [
+    "value"
+  ],
+  "title": "EarthquakeEventInput",
+  "type": "object"
+}

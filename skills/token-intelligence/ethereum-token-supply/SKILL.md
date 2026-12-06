@@ -9,6 +9,7 @@ requires:
   env: []
 inputs: [value]
 outputs: [findings, relationships, outcomes]
+implementation: executable
 ---
 
 ## Назначение

@@ -1,0 +1,203 @@
+{
+  "category": "public-records",
+  "implementation": "instrumental",
+  "tools": [
+    "browser",
+    "crossref",
+    "openalex"
+  ],
+  "sources": [
+    "https://www.crossref.org/documentation/retrieve-metadata/rest-api/",
+    "https://api.crossref.org/swagger-ui/index.html",
+    "https://docs.openalex.org/",
+    "https://www.loc.gov/apis/"
+  ],
+  "example": "10.1038/nature14539",
+  "input": "a publication DOI, a public scholarly index ID or a collection record",
+  "methods": [
+    {
+      "id": "doi-canonical-resolution",
+      "goal": "Check whether a DOI resolves to the claimed publication.",
+      "operation": "Resolve https://doi.org/{doi} and fetch https://api.crossref.org/works/{doi} for observed metadata.",
+      "verification": "Match canonical DOI, title and publication venue. Preserve both the registrar and landing URLs.",
+      "pivot": "Compare a DataCite record if Crossref reports the DOI is absent.",
+      "limitation": "A valid DOI may be registered through a different registration agency."
+    },
+    {
+      "id": "doi-correction-link",
+      "goal": "Find the official correction notice connected to a work.",
+      "operation": "Read Crossref relation and update-to metadata where present, and inspect the publisher landing page for corrections.",
+      "verification": "Check that the notice explicitly cites the original DOI and read the parts changed.",
+      "pivot": "Open the correction DOI as a separate document with its own date.",
+      "limitation": "A publisher can omit relations in registration metadata.",
+      "example": "A publisher's public correction notice DOI and the corrected article DOI"
+    },
+    {
+      "id": "doi-retraction-notice-link",
+      "goal": "Establish whether the publisher formally retracted a work.",
+      "operation": "Check the Crossmark or publisher notice attached to the DOI and capture the notice's own accession.",
+      "verification": "Separate editorial expressions of concern, corrections and formal retractions.",
+      "pivot": "Cross-check an index record and its update date against the primary notice.",
+      "limitation": "A mirror's red warning may lag the actual publisher.",
+      "example": "A publisher's public retraction notice DOI and the original DOI named in it"
+    },
+    {
+      "id": "doi-preprint-journal-version",
+      "goal": "Link a public preprint and version of record with verified identifiers.",
+      "operation": "Compare DOI relations such as is-preprint-of and official repository version statements.",
+      "verification": "Require an explicit link or precise metadata match with date and author order, then mark the confidence.",
+      "pivot": "Compare findings only after checking the version used by each citation.",
+      "limitation": "A preprint title can change during review.",
+      "example": "A preprint DOI and the journal DOI claimed to correspond to it"
+    },
+    {
+      "id": "doi-date-field-semantics",
+      "goal": "Distinguish a work's created, deposited, published-online and print dates.",
+      "operation": "Read Crossref message date fields and check the earliest online date against the publisher issue.",
+      "verification": "Note which date has day-level precision. Keep indexed and created metadata dates out of chronology of publication.",
+      "pivot": "Compare an archived publisher page if a date decision matters.",
+      "limitation": "A work can have separate early view and issue assignments."
+    },
+    {
+      "id": "doi-reference-completeness",
+      "goal": "Measure whether a DOI record contains machine-readable references.",
+      "operation": "Fetch Crossref work, compare reference-count and the actual reference array with the printed bibliography.",
+      "verification": "Treat omitted or unstructured references as unavailable rather than counting them as absent citations.",
+      "pivot": "Open the reported reference DOI for exact identity and related records.",
+      "limitation": "Publisher deposit policies and entitlement affect reference visibility."
+    },
+    {
+      "id": "doi-funder-grant-match",
+      "goal": "Verify the source and syntax of a reported research award ID.",
+      "operation": "Read funder and award fields from Crossref and the article funding statement. Follow the awarding agency's public search.",
+      "verification": "Normalize award punctuation and require matching program and agency namespace.",
+      "pivot": "Check the linked grant record period and project title.",
+      "limitation": "A paper can acknowledge support that funded only one co-author."
+    },
+    {
+      "id": "doi-license-effective-date",
+      "goal": "Verify the registered license terms associated with a version of a paper.",
+      "operation": "Read Crossref license.url, start and content-version and compare it with the article license text.",
+      "verification": "Record the version and license start date. Separate deposit license from the final PDF's license.",
+      "pivot": "Follow the official license URL for its scope and terms.",
+      "limitation": "Repository and publisher versions can have different licenses."
+    },
+    {
+      "id": "doi-isbn-edition-bridge",
+      "goal": "Link a DOI for a book or chapter to the right ISBN edition.",
+      "operation": "Read Crossref ISBN and isbn-type plus container-title, then compare against a national library catalog.",
+      "verification": "Distinguish print and electronic editions and verify the chapter's host title.",
+      "pivot": "Search the publisher edition page or collection identifier.",
+      "limitation": "A book DOI and a chapter DOI describe different citation units.",
+      "example": "A scholarly monograph DOI and the ISBN printed alongside its designated edition"
+    },
+    {
+      "id": "doi-publication-type-audit",
+      "goal": "Check whether a source is a proceedings paper, posted content, chapter or journal article.",
+      "operation": "Read Crossref type and subtype if available, then open the publisher record for the venue.",
+      "verification": "Use type plus the primary venue to resolve conflicts with the citing site's description.",
+      "pivot": "Follow the collection or proceedings parent for the event date.",
+      "limitation": "Depositors may choose broad type labels."
+    },
+    {
+      "id": "research-institution-ror-match",
+      "goal": "Confirm a public institution's standardized ROR identifier from official records.",
+      "operation": "Search ROR's public registry using the exact legal institution name and country, and inspect aliases.",
+      "verification": "Match country, domain and institutional subtype before accepting a result.",
+      "pivot": "Use the verified ROR in OpenAlex institution filter or the publisher affiliation block.",
+      "limitation": "An academic system and a constituent campus can have separate IDs.",
+      "example": "University of Oxford"
+    },
+    {
+      "id": "research-affiliation-date-scope",
+      "goal": "Verify that an institutional affiliation refers to the work date instead of the current profile.",
+      "operation": "Compare the work's deposited authorship institutions with the affiliation lines on the primary paper.",
+      "verification": "Use publication-date affiliation, preserve the organization ID and leave dual affiliations separate.",
+      "pivot": "Inspect the institutional repository record of the same version.",
+      "limitation": "Current profile data can change after the work was published."
+    },
+    {
+      "id": "openalex-work-source-validation",
+      "goal": "Reconcile an OpenAlex work record with its canonical publication source.",
+      "operation": "Look up the work by DOI using OpenAlex. Inspect primary_location, locations and ids.",
+      "verification": "Require the DOI and actual title match and distinguish repository locations from the primary publishing source.",
+      "pivot": "Open the publisher record and a permitted repository copy separately.",
+      "limitation": "Some works have multiple copies and one normalized OpenAlex ID."
+    },
+    {
+      "id": "openalex-citation-time-window",
+      "goal": "Explain why the same work has different citation counts across observations.",
+      "operation": "Record OpenAlex cited_by_count and counts_by_year along with capture dates, then compare a different database using the same scope.",
+      "verification": "Treat database counts as index observations. Match DOI and time interval before computing any change.",
+      "pivot": "Inspect a few recently indexed cited-by works for scope differences.",
+      "limitation": "Citation counts can move after backfills, deduplication and index corrections.",
+      "example": "OpenAlex record for DOI 10.1038/nature14539 and citations published in a selected year"
+    },
+    {
+      "id": "openalex-oa-version-location",
+      "goal": "Verify which version of a work is at a published open-access location.",
+      "operation": "Compare OpenAlex locations and OA status, then open the allowed source and read the version label.",
+      "verification": "Check published or accepted version alongside license and repository accession.",
+      "pivot": "Follow a version-of-record DOI to compare timestamps and revisions.",
+      "limitation": "An accessible browser page does not itself confer redistribution rights."
+    },
+    {
+      "id": "openalex-source-issn-link",
+      "goal": "Match an indexed source to an exact journal ISSN-L rather than a similar title.",
+      "operation": "Read OpenAlex source identifiers for issn_l and issn and compare the publisher or ISSN register entries.",
+      "verification": "Check print and electronic ISSN relationships, and document title changes.",
+      "pivot": "Look for successor or predecessor titles in an official catalog.",
+      "limitation": "Different publication series can use near-identical names."
+    },
+    {
+      "id": "openalex-topic-classification-review",
+      "goal": "Validate whether an automated topic label actually fits a public work.",
+      "operation": "Compare the OpenAlex topic score or label with the title, abstract and keywords of the exact source.",
+      "verification": "Record the automated category as a machine assertion until the source supports it.",
+      "pivot": "Inspect the source's own discipline keywords for alternative classification.",
+      "limitation": "Index topics are inferred and can change with model revisions."
+    },
+    {
+      "id": "scholar-orcid-identifier-evidence",
+      "goal": "Verify that a public ORCID is asserted for a particular authorship.",
+      "operation": "Compare the ORCID in the publisher record with the ORCID attached to the DOI or work metadata.",
+      "verification": "Require exact canonical ORCID digits and the same authorship position. Avoid collecting private profile fields.",
+      "pivot": "Check the authorized public works list for the DOI if needed.",
+      "limitation": "Names alone are insufficient, especially for transliterated names.",
+      "example": "A public ORCID profile ID and the DOI of a work cited by both the profile and publisher"
+    },
+    {
+      "id": "scholar-multi-author-disambiguation",
+      "goal": "Distinguish authors whose citation abbreviations collide.",
+      "operation": "Compare full display names, organization affiliations as of publication and identifiers on the exact works.",
+      "verification": "Use a DOI-linked ORCID or direct authorship statement for confirmation; record candidates if identifiers are absent.",
+      "pivot": "Check another publication that contains an authoritative identifier cross-reference.",
+      "limitation": "An institutional affiliation alone may be shared by multiple authors."
+    },
+    {
+      "id": "scholar-dataset-version-link",
+      "goal": "Establish the exact dataset version cited by a publication.",
+      "operation": "Read the data availability statement, follow a DataCite version DOI and inspect IsVersionOf or version-specific metadata.",
+      "verification": "Keep version DOI and concept DOI separate. Compare release timestamps with the methods section.",
+      "pivot": "Read the version-specific landing page and associated checksum if available.",
+      "limitation": "Concept DOI pages can default to a version newer than the one used.",
+      "example": "DataCite DOI 10.5281/zenodo.1003150 and its related identifiers"
+    },
+    {
+      "id": "scholar-supplement-link",
+      "goal": "Verify that a supplement belongs to the exact article revision in a citation.",
+      "operation": "Open the primary article's supplement links and record file label, DOI if any, version and hash where published.",
+      "verification": "Check whether the supplement has changed between correction and original publication.",
+      "pivot": "Compare the linked journal archive or repository record when a supplement was withdrawn.",
+      "limitation": "Filenames can be reused across multiple versions."
+    },
+    {
+      "id": "scholar-bibliographic-page-vs-number",
+      "goal": "Disambiguate a page range from an electronic article identifier.",
+      "operation": "Compare Crossref page or article-number with the issue table of contents and PDF header.",
+      "verification": "Store the publisher's article ID and count PDF pages separately from printed page range.",
+      "pivot": "Use volume, issue and DOI in the full citation.",
+      "limitation": "Some citation styles print article numbers in the same position as pages."
+    }
+  ]
+}
