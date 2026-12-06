@@ -10,10 +10,12 @@ from pathlib import Path
 from pydantic import TypeAdapter, ValidationError
 
 from .catalog import lint, providers, schema_documents, skills
+from .ecosystem import CATALOG_KINDS, discover, export_skills
 from .evidence import CaseName, EvidenceId
 from .http import ProviderError, quiet_transport_logs
 from .ledger import Ledger
 from .llm import capability_check, suggest
+from .onchain_research import ResearchInput, research
 from .reporting import case_report, compare_findings, markdown
 from .workflows import WORKFLOWS, execute, new_client
 
@@ -39,6 +41,13 @@ def _parser() -> argparse.ArgumentParser:
     commands = parser.add_subparsers(dest="command", required=True)
     commands.add_parser("skills", help="List runnable skills and their requirements")
     commands.add_parser("providers", help="Show provider status and official documentation")
+    catalog = commands.add_parser(
+        "catalog", help="Discover skills, providers, tools and agent integrations"
+    )
+    catalog.add_argument("kind", choices=CATALOG_KINDS)
+    export = commands.add_parser("export-skills", help="Export portable Agent Skills directories")
+    export.add_argument("destination", type=Path)
+    export.add_argument("--skill", choices=sorted(WORKFLOWS))
     commands.add_parser("skill-lint", help="Check the catalog, methods, examples and schemas")
     commands.add_parser("llm-check", help="Check function-calling support on a local model")
 
@@ -53,6 +62,11 @@ def _parser() -> argparse.ArgumentParser:
     run.add_argument("--limit", type=int)
     run.add_argument("--page", type=int)
     run.add_argument("--offset", type=int)
+    run.add_argument("--chain")
+    run.add_argument("--chains", nargs="+")
+    run.add_argument("--max-transactions", type=int)
+    run.add_argument("--direction")
+    run.add_argument("--asset")
 
     report = commands.add_parser("report", help="Export recorded evidence and outcomes")
     report.add_argument("case")
@@ -63,6 +77,16 @@ def _parser() -> argparse.ArgumentParser:
     compare.add_argument("case")
     compare.add_argument("left")
     compare.add_argument("right")
+
+    investigate = commands.add_parser(
+        "investigate-chain", help="Run bounded public blockchain research"
+    )
+    investigate.add_argument("value")
+    investigate.add_argument("--case", default="default")
+    investigate.add_argument("--chain")
+    investigate.add_argument("--max-transactions", type=int, default=50)
+    investigate.add_argument("--max-steps", type=int, default=3)
+    investigate.add_argument("--llm", action="store_true")
 
     proposals = commands.add_parser(
         "suggest", help="Ask the local model for cited review questions"
@@ -83,7 +107,17 @@ async def _run(args: argparse.Namespace) -> int:
             raise ValueError("Source evidence is absent from the specified case")
     fields = {
         key: getattr(args, key)
-        for key in ("value", "limit", "page", "offset")
+        for key in (
+            "value",
+            "limit",
+            "page",
+            "offset",
+            "chain",
+            "chains",
+            "max_transactions",
+            "direction",
+            "asset",
+        )
         if getattr(args, key) is not None
     }
     if args.input_json is not None or args.input_file is not None:
@@ -98,6 +132,20 @@ async def _run(args: argparse.Namespace) -> int:
     ledger.record(result)
     _emit(_json(result.model_dump(mode="json")))
     return 2 if all(outcome.state in {"error", "skipped"} for outcome in result.outcomes) else 0
+
+
+async def _research(args: argparse.Namespace) -> int:
+    data = ResearchInput(
+        value=args.value,
+        chain=args.chain,
+        max_transactions=args.max_transactions,
+        max_steps=args.max_steps,
+        use_model=args.llm,
+    )
+    async with new_client() as client:
+        result = await research(client, Ledger(), data, args.case)
+    _emit(_json(result.model_dump(mode="json")))
+    return 0 if result.steps else 2
 
 
 def lint_main() -> int:
@@ -115,12 +163,18 @@ def main(argv: list[str] | None = None) -> int:
     try:
         if args.command == "run":
             return asyncio.run(_run(args))
+        if args.command == "investigate-chain":
+            return asyncio.run(_research(args))
         if args.command == "skill-lint":
             return lint_main()
         if args.command == "skills":
             _emit(_json([item.model_dump(mode="json") for item in skills()]))
         elif args.command == "providers":
             _emit(_json([item.model_dump(mode="json") for item in providers()]))
+        elif args.command == "catalog":
+            _emit(_json(discover(args.kind).model_dump(mode="json")))
+        elif args.command == "export-skills":
+            _emit(_json({"written": export_skills(args.destination, args.skill)}))
         elif args.command == "schema":
             _emit(_json(schema_documents()[f"schemas/{args.name}.json"]))
         elif args.command == "report":

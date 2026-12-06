@@ -67,8 +67,14 @@ def skills(root: Path | None = None) -> list[Skill]:
 
 
 def schema_documents() -> dict[str, dict]:
+    from .evidence import CaseReportPage
+    from .onchain_research import ResearchInput, ResearchResult
+
     return {
         "schemas/run-result.json": RunResult.model_json_schema(),
+        "schemas/case-report-page.json": CaseReportPage.model_json_schema(),
+        "schemas/research-input.json": ResearchInput.model_json_schema(),
+        "schemas/research-result.json": ResearchResult.model_json_schema(),
         **{
             f"schemas/{workflow.inputs.__name__}.json": workflow.inputs.model_json_schema()
             for workflow in WORKFLOWS.values()

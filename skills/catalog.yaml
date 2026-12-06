@@ -154,3 +154,183 @@
   workflow_file: skills/blockchain-intelligence/bitcoin-transaction-history/SKILL.md
   risk_level: public
   last_verified: '2026-12-06'
+- id: wallet-balance-intelligence
+  name: "Баланс адреса по активам"
+  category: wallet-intelligence
+  description: "Сверить суммы баланса, которые штатный анализатор Gansar сохранил по выбранной сети."
+  input_schema: schemas/ViewInput.json
+  output_schema: schemas/run-result.json
+  providers: [gansar-agent-api]
+  tools: [vibe-osint]
+  required_env: []
+  workflow_file: skills/wallet-intelligence/wallet-balance-intelligence/SKILL.md
+  risk_level: public
+  last_verified: '2026-12-06'
+- id: transaction-flow-research
+  name: "Фильтр входящих и исходящих транзакций"
+  category: transaction-analysis
+  description: "Разобрать направленность недавних транзакций Gansar с фильтрами сети, актива и направления."
+  input_schema: schemas/TransferInput.json
+  output_schema: schemas/run-result.json
+  providers: [gansar-agent-api]
+  tools: [vibe-osint]
+  required_env: []
+  workflow_file: skills/transaction-analysis/transaction-flow-research/SKILL.md
+  risk_level: public
+  last_verified: null
+- id: wallet-token-inventory
+  name: "Наблюдаемая токеновая инвентаризация"
+  category: wallet-intelligence
+  description: "Отделить текущие удержания и исторические токеновые наблюдения в снимке Gansar."
+  input_schema: schemas/ViewInput.json
+  output_schema: schemas/run-result.json
+  providers: [gansar-agent-api]
+  tools: [vibe-osint]
+  required_env: []
+  workflow_file: skills/wallet-intelligence/wallet-token-inventory/SKILL.md
+  risk_level: public
+  last_verified: null
+- id: wallet-activity-timeline
+  name: "Хронология активности адреса"
+  category: wallet-intelligence
+  description: "Построить хронологию активности по первой и последней датам, интервалам простоя и группам операций."
+  input_schema: schemas/ViewInput.json
+  output_schema: schemas/run-result.json
+  providers: [gansar-agent-api]
+  tools: [vibe-osint]
+  required_env: []
+  workflow_file: skills/wallet-intelligence/wallet-activity-timeline/SKILL.md
+  risk_level: public
+  last_verified: null
+- id: wallet-counterparty-analysis
+  name: "Контрагенты публичного адреса"
+  category: wallet-intelligence
+  description: "Разобрать наблюдаемые связи адреса с контрагентами и суммы по каждому активу отдельно."
+  input_schema: schemas/ViewInput.json
+  output_schema: schemas/run-result.json
+  providers: [gansar-agent-api]
+  tools: [vibe-osint]
+  required_env: []
+  workflow_file: skills/wallet-intelligence/wallet-counterparty-analysis/SKILL.md
+  risk_level: public
+  last_verified: null
+- id: public-wallet-label-review
+  name: "Проверка публичной метки адреса"
+  category: wallet-intelligence
+  description: "Сохранить публичную метку адреса с её источником и оценкой уверенности Gansar."
+  input_schema: schemas/ViewInput.json
+  output_schema: schemas/run-result.json
+  providers: [gansar-agent-api]
+  tools: [vibe-osint]
+  required_env: []
+  workflow_file: skills/wallet-intelligence/public-wallet-label-review/SKILL.md
+  risk_level: public
+  last_verified: null
+- id: verified-contract-intelligence
+  name: "Публичная верификация контракта"
+  category: token-intelligence
+  description: "Зафиксировать факт и источник верификации контракта и доступные атрибуты его публичной карточки."
+  input_schema: schemas/ViewInput.json
+  output_schema: schemas/run-result.json
+  providers: [gansar-agent-api]
+  tools: [vibe-osint]
+  required_env: []
+  workflow_file: skills/token-intelligence/verified-contract-intelligence/SKILL.md
+  risk_level: public
+  last_verified: null
+- id: wallet-activity-paths
+  name: "Наблюдаемые пути и повторные операции"
+  category: transaction-analysis
+  description: "Разобрать кандидатный путь активности Gansar по адресам, типу сигнала и идентификаторам транзакций."
+  input_schema: schemas/ViewInput.json
+  output_schema: schemas/run-result.json
+  providers: [gansar-agent-api]
+  tools: [vibe-osint]
+  required_env: []
+  workflow_file: skills/transaction-analysis/wallet-activity-paths/SKILL.md
+  risk_level: public
+  last_verified: null
+- id: blockchain-graph-investigation
+  name: "Граф подтверждаемых связей"
+  category: graph-analysis
+  description: "Изучить рёбра графа Gansar, для которых инфраструктура сохранила публичный URL доказательства."
+  input_schema: schemas/ViewInput.json
+  output_schema: schemas/run-result.json
+  providers: [gansar-agent-api]
+  tools: [vibe-osint]
+  required_env: []
+  workflow_file: skills/graph-analysis/blockchain-graph-investigation/SKILL.md
+  risk_level: public
+  last_verified: null
+- id: multi-chain-address-research
+  name: "Сравнение одного адреса в нескольких сетях"
+  category: blockchain-intelligence
+  description: "Собрать один снимок для списка EVM-сетей и хранить состояния цепочек как разные сущности."
+  input_schema: schemas/MultiChainInput.json
+  output_schema: schemas/run-result.json
+  providers: [gansar-agent-api]
+  tools: [vibe-osint]
+  required_env: []
+  workflow_file: skills/blockchain-intelligence/multi-chain-address-research/SKILL.md
+  risk_level: public
+  last_verified: '2026-12-06'
+- id: ens-forward-resolution
+  name: "Проверка прямой записи ENS"
+  category: wallet-intelligence
+  description: "Запросить и проверить привязку публичного имени .eth к адресу Ethereum через штатный разрешатель Gansar."
+  input_schema: schemas/ENSInput.json
+  output_schema: schemas/run-result.json
+  providers: [gansar-agent-api]
+  tools: [vibe-osint]
+  required_env: []
+  workflow_file: skills/wallet-intelligence/ens-forward-resolution/SKILL.md
+  risk_level: public
+  last_verified: '2026-12-06'
+- id: ton-nft-ownership-evidence
+  name: "Доказательства владения TON NFT"
+  category: token-intelligence
+  description: "Получить on-chain наблюдения о владельце отдельного TON NFT и ссылки на подтверждающие события."
+  input_schema: schemas/NFTInput.json
+  output_schema: schemas/run-result.json
+  providers: [gansar-agent-api]
+  tools: [vibe-osint]
+  required_env: []
+  workflow_file: skills/token-intelligence/ton-nft-ownership-evidence/SKILL.md
+  risk_level: public
+  last_verified: null
+- id: ethereum-address-state
+  name: "Состояние Ethereum-адреса по Blockscout"
+  category: blockchain-intelligence
+  description: "Проверить нативный баланс, признак контракта и высоту обновления публичного Ethereum-адреса."
+  input_schema: schemas/EthereumExplorerInput.json
+  output_schema: schemas/run-result.json
+  providers: [blockscout]
+  tools: [vibe-osint]
+  required_env: []
+  workflow_file: skills/blockchain-intelligence/ethereum-address-state/SKILL.md
+  risk_level: public
+  last_verified: '2026-12-06'
+- id: ethereum-token-supply
+  name: "Предложение токена по Blockscout"
+  category: token-intelligence
+  description: "Сверить тип, базовые единицы предложения и число проиндексированных держателей токена Ethereum."
+  input_schema: schemas/EthereumExplorerInput.json
+  output_schema: schemas/run-result.json
+  providers: [blockscout]
+  tools: [vibe-osint]
+  required_env: []
+  workflow_file: skills/token-intelligence/ethereum-token-supply/SKILL.md
+  risk_level: public
+  last_verified: '2026-12-06'
+- id: bitcoin-confirmation-check
+  name: "Включение Bitcoin-транзакции в блок"
+  category: transaction-analysis
+  description: "Проверить, наблюдает ли Esplora публичную Bitcoin-транзакцию в блоке, и сохранить ссылку на блок."
+  input_schema: schemas/BitcoinTransactionInput.json
+  output_schema: schemas/run-result.json
+  providers: [blockstream-esplora]
+  tools: [vibe-osint]
+  required_env: []
+  workflow_file: skills/transaction-analysis/bitcoin-confirmation-check/SKILL.md
+  risk_level: public
+  last_verified: '2026-12-06'

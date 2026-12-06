@@ -2,7 +2,7 @@
 
 Vibe-OSINT собирает проверяемые сведения о публичных проектах, организациях, доменах и блокчейн-адресах. CLI сохраняет каждый запуск в SQLite, включая статус каждого источника. Из одного дела можно выгрузить JSON, граф или читаемый Markdown-отчёт.
 
-Стартовый каталог содержит 13 навыков. Он покрывает веб-упоминания, публичные публикации Telegram, GitHub, регистрационные и маршрутизационные сведения, корпоративные реестры, проверку подписки HIBP и Bitcoin. У каждого навыка есть методика, входная схема и известные ограничения.
+Каталог содержит 28 навыков, в том числе 14 на базе Gansar. Он покрывает веб-упоминания, публичные публикации Telegram, GitHub, регистрационные и маршрутизационные сведения, корпоративные реестры, аудит подписки HIBP и исследования в 11 блокчейн-сетях. У каждого навыка есть методика, входная схема и условия проверки.
 
 ## Установка
 
@@ -44,10 +44,18 @@ uv run vibe-osint run ip-intelligence 1.1.1.1 --case registry
 
 ## Gansar и агенты
 
-Gansar API запускается отдельным процессом и использует Bitcoin-адаптер Gansar. В API доступны сводка адреса и ограниченная пагинация транзакций. MCP-клиент обращается к этому API, а Vibe-OSINT преобразует ответ в наблюдения со ссылками на блокчейн-обозреватель.
+Gansar API вызывает штатный мультичейн-анализатор и сохраняет ограниченный снимок адреса. Vibe-OSINT преобразует транзакции, балансы, токены, хронологию, метки, контрагентов, контракты, пути и граф из этого снимка в наблюдения со ссылками. Также доступны проверка прямой записи ENS, наблюдения по TON NFT и прямые запросы к Blockscout и Esplora.
 
-Инструкции для [Gansar](integrations/gansar/README.md), [Hermes](integrations/hermes/README.md), [Open WebUI](integrations/open-webui/README.md), [Codex](integrations/codex/README.md), [Claude Code](integrations/claude-code/README.md) и [Ollama и LM Studio](integrations/local-models/README.md).
+```powershell
+uv run vibe-osint run multi-chain-address-research 0x0000000000000000000000000000000000000000 --chains eth polygon --case chain
+uv run vibe-osint investigate-chain 0x0000000000000000000000000000000000000000 --chain eth --case chain --max-steps 3
+uv run vibe-osint report chain --format graph
+uv run vibe-osint catalog tools
+uv run vibe-osint export-skills ./portable-skills
+```
 
-Локальная модель может предложить вопросы для проверки после сбора материалов. Каждый вопрос ссылается на ID уже записанных наблюдений. Команда `llm-check` проверяет реальный вызов функции на выбранной модели. Команда `suggest` выводит вопросы для проверки человеком.
+Инструкции для [Gansar](integrations/gansar/README.md), [Hermes](integrations/hermes/README.md), [Open WebUI](integrations/open-webui/README.md), [Codex](integrations/codex/README.md), [Claude Code](integrations/claude-code/README.md), [Python-фреймворков](integrations/agent-frameworks/README.md) и [Ollama и LM Studio](integrations/local-models/README.md).
 
-За сведениями об интерфейсах, квотах и статусе проверки обращайтесь к [реестру провайдеров](providers/registry.yaml) и [заметкам по источникам](docs/sources.md). Список навыков и входных схем лежит в [каталоге](skills/catalog.yaml).
+Команда `investigate-chain --llm` позволяет настроенной локальной модели выбрать следующую доступную секцию снимка или проверку Ethereum через Blockscout. Исследование ограничено пятью шагами и 90 секундами. Журнал сохраняет выбор, результаты и связь с предыдущим наблюдением. `llm-check` проверяет вызов инструмента, а `suggest` выводит вопросы для ручной проверки.
+
+Каталоги включают [навыки](catalogs/skills.yaml), [провайдеров](catalogs/providers.yaml), [инструменты](catalogs/tools.yaml), [серверы MCP](catalogs/mcp-servers.yaml) и [фреймворки](catalogs/frameworks.yaml). См. [аудит Gansar](docs/gansar-audit.md), [исследование внешних решений](docs/ecosystem-audit.md), [пример живого дела](examples/blockchain-case.json) и [результаты проверки](docs/integration-status.md).

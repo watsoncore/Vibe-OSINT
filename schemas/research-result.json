@@ -1,0 +1,80 @@
+{
+  "$defs": {
+    "ResearchStep": {
+      "additionalProperties": false,
+      "properties": {
+        "action": {
+          "maxLength": 400,
+          "minLength": 1,
+          "title": "Action",
+          "type": "string"
+        },
+        "reason": {
+          "maxLength": 400,
+          "minLength": 1,
+          "title": "Reason",
+          "type": "string"
+        },
+        "planner": {
+          "pattern": "^(model|default)$",
+          "title": "Planner",
+          "type": "string"
+        },
+        "run_id": {
+          "maxLength": 400,
+          "minLength": 1,
+          "title": "Run Id",
+          "type": "string"
+        }
+      },
+      "required": [
+        "action",
+        "reason",
+        "planner",
+        "run_id"
+      ],
+      "title": "ResearchStep",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "case": {
+      "pattern": "^[a-zA-Z0-9][a-zA-Z0-9_-]{0,63}$",
+      "title": "Case",
+      "type": "string"
+    },
+    "snapshot_id": {
+      "anyOf": [
+        {
+          "pattern": "^[a-f0-9]{32}$",
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Snapshot Id"
+    },
+    "steps": {
+      "items": {
+        "$ref": "#/$defs/ResearchStep"
+      },
+      "title": "Steps",
+      "type": "array"
+    },
+    "stop_reason": {
+      "default": "budget",
+      "maxLength": 400,
+      "minLength": 1,
+      "title": "Stop Reason",
+      "type": "string"
+    }
+  },
+  "required": [
+    "case"
+  ],
+  "title": "ResearchResult",
+  "type": "object"
+}

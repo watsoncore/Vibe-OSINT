@@ -51,7 +51,7 @@ async def sample_run(*, case="local", skill="github-release-history", provider="
 
 def test_catalog_paths_and_schemas():
     assert not lint()
-    assert len(skills()) == 13
+    assert len(skills()) == 28
 
 
 def test_agent_config_syntax():

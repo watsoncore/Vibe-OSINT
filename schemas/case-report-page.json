@@ -1,0 +1,242 @@
+{
+  "$defs": {
+    "Entity": {
+      "additionalProperties": false,
+      "properties": {
+        "type": {
+          "pattern": "^[a-z][a-z0-9-]{0,62}$",
+          "title": "Type",
+          "type": "string"
+        },
+        "value": {
+          "maxLength": 400,
+          "minLength": 1,
+          "title": "Value",
+          "type": "string"
+        }
+      },
+      "required": [
+        "type",
+        "value"
+      ],
+      "title": "Entity",
+      "type": "object"
+    },
+    "Evidence": {
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "pattern": "^ev-[0-9a-f]{24}$",
+          "title": "Id",
+          "type": "string"
+        },
+        "entity": {
+          "$ref": "#/$defs/Entity"
+        },
+        "source": {
+          "pattern": "^[a-z][a-z0-9-]{0,62}$",
+          "title": "Source",
+          "type": "string"
+        },
+        "source_url": {
+          "maxLength": 2048,
+          "title": "Source Url",
+          "type": "string"
+        },
+        "observed_at": {
+          "format": "date-time",
+          "title": "Observed At",
+          "type": "string"
+        },
+        "published_at": {
+          "anyOf": [
+            {
+              "format": "date-time",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Published At"
+        },
+        "query_id": {
+          "maxLength": 400,
+          "minLength": 1,
+          "title": "Query Id",
+          "type": "string"
+        },
+        "query": {
+          "maxLength": 400,
+          "minLength": 1,
+          "title": "Query",
+          "type": "string"
+        },
+        "claim": {
+          "maxLength": 400,
+          "minLength": 1,
+          "title": "Claim",
+          "type": "string"
+        },
+        "excerpt": {
+          "default": "",
+          "maxLength": 800,
+          "title": "Excerpt",
+          "type": "string"
+        },
+        "confidence": {
+          "default": "medium",
+          "enum": [
+            "high",
+            "medium",
+            "low"
+          ],
+          "title": "Confidence",
+          "type": "string"
+        },
+        "verification_status": {
+          "default": "source_checked",
+          "enum": [
+            "source_checked",
+            "indexed_excerpt"
+          ],
+          "title": "Verification Status",
+          "type": "string"
+        },
+        "limitations": {
+          "items": {
+            "maxLength": 400,
+            "minLength": 1,
+            "type": "string"
+          },
+          "maxItems": 10,
+          "title": "Limitations",
+          "type": "array"
+        },
+        "metadata": {
+          "additionalProperties": {
+            "$ref": "#/$defs/JsonValue"
+          },
+          "title": "Metadata",
+          "type": "object"
+        },
+        "parent_evidence_id": {
+          "anyOf": [
+            {
+              "pattern": "^ev-[0-9a-f]{24}$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Parent Evidence Id"
+        }
+      },
+      "required": [
+        "id",
+        "entity",
+        "source",
+        "source_url",
+        "query_id",
+        "query",
+        "claim"
+      ],
+      "title": "Evidence",
+      "type": "object"
+    },
+    "GraphEdge": {
+      "additionalProperties": false,
+      "properties": {
+        "subject": {
+          "maxLength": 470,
+          "title": "Subject",
+          "type": "string"
+        },
+        "predicate": {
+          "pattern": "^[a-z][a-z0-9-]{0,62}$",
+          "title": "Predicate",
+          "type": "string"
+        },
+        "object": {
+          "maxLength": 470,
+          "title": "Object",
+          "type": "string"
+        },
+        "evidence_ids": {
+          "items": {
+            "pattern": "^ev-[0-9a-f]{24}$",
+            "type": "string"
+          },
+          "title": "Evidence Ids",
+          "type": "array"
+        }
+      },
+      "required": [
+        "subject",
+        "predicate",
+        "object",
+        "evidence_ids"
+      ],
+      "title": "GraphEdge",
+      "type": "object"
+    },
+    "JsonValue": {}
+  },
+  "additionalProperties": false,
+  "properties": {
+    "case": {
+      "pattern": "^[a-zA-Z0-9][a-zA-Z0-9_-]{0,63}$",
+      "title": "Case",
+      "type": "string"
+    },
+    "run_count": {
+      "title": "Run Count",
+      "type": "integer"
+    },
+    "outcomes": {
+      "additionalProperties": {
+        "type": "integer"
+      },
+      "title": "Outcomes",
+      "type": "object"
+    },
+    "findings": {
+      "items": {
+        "$ref": "#/$defs/Evidence"
+      },
+      "title": "Findings",
+      "type": "array"
+    },
+    "edges": {
+      "items": {
+        "$ref": "#/$defs/GraphEdge"
+      },
+      "title": "Edges",
+      "type": "array"
+    },
+    "next_offset": {
+      "anyOf": [
+        {
+          "type": "integer"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "title": "Next Offset"
+    }
+  },
+  "required": [
+    "case",
+    "run_count",
+    "outcomes",
+    "findings",
+    "edges",
+    "next_offset"
+  ],
+  "title": "CaseReportPage",
+  "type": "object"
+}

@@ -1,0 +1,60 @@
+- id: hermes
+  name: Hermes Agent
+  category: agent-host
+  status: integrated
+  format: [agent-skills, stdio-mcp]
+  docs: integrations/hermes/README.md
+- id: open-webui
+  name: Open WebUI
+  category: agent-host
+  status: integrated
+  format: [openapi, mcpo]
+  docs: integrations/open-webui/README.md
+- id: codex
+  name: Codex
+  category: agent-host
+  status: configured
+  format: [agent-skills, stdio-mcp]
+  docs: integrations/codex/README.md
+- id: claude-code
+  name: Claude Code
+  category: agent-host
+  status: configured
+  format: [agent-skills, stdio-mcp]
+  docs: integrations/claude-code/README.md
+- id: langchain
+  name: LangChain
+  category: orchestration
+  status: verified_runtime
+  format: [stdio-mcp, structured-tool]
+  docs: integrations/agent-frameworks/README.md
+- id: langgraph
+  name: LangGraph
+  category: orchestration
+  status: verified_runtime
+  format: [state-graph, langchain-tool]
+  docs: integrations/agent-frameworks/README.md
+- id: llamaindex
+  name: LlamaIndex
+  category: orchestration
+  status: verified_runtime
+  format: [stdio-mcp, function-tool]
+  docs: integrations/agent-frameworks/README.md
+- id: crewai
+  name: CrewAI
+  category: orchestration
+  status: verified_runtime
+  format: [stdio-mcp, crewai-tool]
+  docs: integrations/agent-frameworks/README.md
+- id: pydantic-ai
+  name: Pydantic AI
+  category: orchestration
+  status: verified_runtime
+  format: [stdio-mcp, mcp-toolset]
+  docs: integrations/agent-frameworks/README.md
+- id: autogen
+  name: AutoGen
+  category: orchestration
+  status: verified_runtime
+  format: [stdio-mcp, mcp-workbench]
+  docs: integrations/agent-frameworks/README.md

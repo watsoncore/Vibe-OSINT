@@ -1,0 +1,33 @@
+- id: vibe-osint
+  name: Vibe-OSINT public research
+  category: public-research
+  transport: stdio
+  command: [vibe-osint-mcp]
+  status: integrated
+  providers: [github, iana-rdap, ripestat, gleif, gansar-agent-api, blockscout, blockstream-esplora]
+  docs: integrations/hermes/README.md
+  tests: tests/test_servers.py
+- id: vibe-gansar
+  name: Gansar research API client
+  category: blockchain-research
+  transport: stdio
+  command: [vibe-gansar-mcp]
+  status: integrated
+  providers: [gansar, gansar-agent-api]
+  docs: integrations/gansar/README.md
+  tests: tests/test_servers.py
+- id: blockscout-mcp
+  name: Blockscout's published MCP server
+  category: blockchain-research
+  status: catalogued
+  docs: https://github.com/blockscout/mcp-server
+- id: mcp-fetch
+  name: MCP Fetch reference server
+  category: web-research
+  status: catalogued
+  docs: https://github.com/modelcontextprotocol/servers/tree/main/src/fetch
+- id: official-mcp-registry
+  name: Official MCP Registry
+  category: server-discovery
+  status: catalogued
+  docs: https://registry.modelcontextprotocol.io/

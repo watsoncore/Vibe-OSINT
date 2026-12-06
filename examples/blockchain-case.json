@@ -1,0 +1,258 @@
+{
+  "case": "blockchain-example",
+  "run_count": 2,
+  "outcomes": {
+    "gansar-agent-api:partial": 2
+  },
+  "runs": [
+    {
+      "id": "8c9a51a890ed4433b728e6392b7d4250",
+      "skill": "onchain-research",
+      "observed_at": "2026-12-06T08:34:42.837118+00:00",
+      "parent_evidence_id": null,
+      "decision": {
+        "action": "balances",
+        "reason": "First available view in the collection.",
+        "planner": "default"
+      },
+      "outcomes": [
+        {
+          "provider": "gansar-agent-api",
+          "state": "partial",
+          "code": null,
+          "http_status": null,
+          "retry_after": null,
+          "next_offset": null,
+          "reference": "d44ac73af0aa443ba2cd74e8758af5ea"
+        }
+      ]
+    },
+    {
+      "id": "102b728d6fd841a9b155513a6b32dde7",
+      "skill": "onchain-research",
+      "observed_at": "2026-12-06T08:34:42.854759+00:00",
+      "parent_evidence_id": "ev-9847e0db3a6ebba559159cf4",
+      "decision": {
+        "action": "transactions",
+        "reason": "First available view in the collection.",
+        "planner": "default"
+      },
+      "outcomes": [
+        {
+          "provider": "gansar-agent-api",
+          "state": "partial",
+          "code": null,
+          "http_status": null,
+          "retry_after": null,
+          "next_offset": null,
+          "reference": "d44ac73af0aa443ba2cd74e8758af5ea"
+        }
+      ]
+    }
+  ],
+  "findings": [
+    {
+      "id": "ev-406d97948a8a4e02ca5c9034",
+      "entity": {
+        "type": "chain-transaction",
+        "value": "eth:0xb8f514ee4482ab731fefd326489ce500e17de90d733da70c94da83a234e9cebc"
+      },
+      "source": "gansar-agent-api",
+      "source_url": "https://eth.blockscout.com/tx/0xb8f514ee4482ab731fefd326489ce500e17de90d733da70c94da83a234e9cebc",
+      "observed_at": "2026-12-06T08:34:42.854253Z",
+      "published_at": "2026-12-06T08:29:35Z",
+      "query_id": "2f1ae20d55374cc685747cf5c7d94b6b",
+      "query": "eth:0x0000000000000000000000000000000000000000",
+      "claim": "Gansar collected a transaction involving the target",
+      "excerpt": "",
+      "confidence": "medium",
+      "verification_status": "source_checked",
+      "limitations": [
+        "Interpret the source status and coverage for this bounded collection."
+      ],
+      "metadata": {
+        "asset": "WETH",
+        "amount": "0.300000000000000000",
+        "direction": "out",
+        "from_address": "0x0000000000000000000000000000000000000000",
+        "to_address": "0xba3cb449bd2b4adddbc894d8697f5170800eadec",
+        "confirmations": null,
+        "success": null,
+        "chain": "eth",
+        "upstream": "blockscout_eth"
+      },
+      "parent_evidence_id": "ev-9847e0db3a6ebba559159cf4"
+    },
+    {
+      "id": "ev-d6f05f1ce8fc26f265f69cbc",
+      "entity": {
+        "type": "chain-transaction",
+        "value": "eth:0xe022f944ef8e5a34d6c7b25f9efa6c624b1a444b5e034d5b0ae04b955f1c8ee6"
+      },
+      "source": "gansar-agent-api",
+      "source_url": "https://eth.blockscout.com/tx/0xe022f944ef8e5a34d6c7b25f9efa6c624b1a444b5e034d5b0ae04b955f1c8ee6",
+      "observed_at": "2026-12-06T08:34:42.854253Z",
+      "published_at": "2026-12-06T08:29:35Z",
+      "query_id": "2f1ae20d55374cc685747cf5c7d94b6b",
+      "query": "eth:0x0000000000000000000000000000000000000000",
+      "claim": "Gansar collected a transaction involving the target",
+      "excerpt": "",
+      "confidence": "medium",
+      "verification_status": "source_checked",
+      "limitations": [
+        "Interpret the source status and coverage for this bounded collection."
+      ],
+      "metadata": {
+        "asset": "WETH",
+        "amount": "0.000471060930243259",
+        "direction": "in",
+        "from_address": "0x7a250d5630b4cf539739df2c5dacb4c659f2488d",
+        "to_address": "0x0000000000000000000000000000000000000000",
+        "confirmations": null,
+        "success": null,
+        "chain": "eth",
+        "upstream": "blockscout_eth"
+      },
+      "parent_evidence_id": "ev-9847e0db3a6ebba559159cf4"
+    },
+    {
+      "id": "ev-db0c631ecea1811bea7d1003",
+      "entity": {
+        "type": "chain-transaction",
+        "value": "eth:0x4bc4d0f3ba8de2424218bc054e763834420e0d8c4a334ddba3ef51876eacf70d"
+      },
+      "source": "gansar-agent-api",
+      "source_url": "https://eth.blockscout.com/tx/0x4bc4d0f3ba8de2424218bc054e763834420e0d8c4a334ddba3ef51876eacf70d",
+      "observed_at": "2026-12-06T08:34:42.854253Z",
+      "published_at": "2026-12-06T08:29:35Z",
+      "query_id": "2f1ae20d55374cc685747cf5c7d94b6b",
+      "query": "eth:0x0000000000000000000000000000000000000000",
+      "claim": "Gansar collected a transaction involving the target",
+      "excerpt": "",
+      "confidence": "medium",
+      "verification_status": "source_checked",
+      "limitations": [
+        "Interpret the source status and coverage for this bounded collection."
+      ],
+      "metadata": {
+        "asset": "WETH",
+        "amount": "0.000094497696537135",
+        "direction": "in",
+        "from_address": "0x0000000000e07151035608f6116d6bece0bef419",
+        "to_address": "0x0000000000000000000000000000000000000000",
+        "confirmations": null,
+        "success": null,
+        "chain": "eth",
+        "upstream": "blockscout_eth"
+      },
+      "parent_evidence_id": "ev-9847e0db3a6ebba559159cf4"
+    },
+    {
+      "id": "ev-9847e0db3a6ebba559159cf4",
+      "entity": {
+        "type": "chain-address",
+        "value": "eth:0x0000000000000000000000000000000000000000"
+      },
+      "source": "gansar-agent-api",
+      "source_url": "https://etherscan.io/address/0x0000000000000000000000000000000000000000",
+      "observed_at": "2026-12-06T08:34:42.836120Z",
+      "published_at": null,
+      "query_id": "c34290227ff44c58b3e8a8e1814d90f9",
+      "query": "eth:0x0000000000000000000000000000000000000000",
+      "claim": "Gansar collected a public balance",
+      "excerpt": "",
+      "confidence": "medium",
+      "verification_status": "source_checked",
+      "limitations": [
+        "Interpret the source status and coverage for this bounded collection."
+      ],
+      "metadata": {
+        "asset": "ETH",
+        "amount": "14157.9613924757",
+        "chain": "eth",
+        "upstream": "ethereum_rpc"
+      },
+      "parent_evidence_id": null
+    },
+    {
+      "id": "ev-e0f4ec13331e756c963040c6",
+      "entity": {
+        "type": "chain-address",
+        "value": "eth:0x0000000000000000000000000000000000000000"
+      },
+      "source": "gansar-agent-api",
+      "source_url": "https://ethplorer.io/address/0x0000000000000000000000000000000000000000",
+      "observed_at": "2026-12-06T08:34:42.836120Z",
+      "published_at": null,
+      "query_id": "c34290227ff44c58b3e8a8e1814d90f9",
+      "query": "eth:0x0000000000000000000000000000000000000000",
+      "claim": "Gansar collected a public balance",
+      "excerpt": "",
+      "confidence": "medium",
+      "verification_status": "source_checked",
+      "limitations": [
+        "Interpret the source status and coverage for this bounded collection."
+      ],
+      "metadata": {
+        "asset": "ETH",
+        "amount": "14157.9613924757",
+        "chain": "eth",
+        "upstream": "ethplorer"
+      },
+      "parent_evidence_id": null
+    }
+  ],
+  "graph": {
+    "nodes": [
+      {
+        "id": "chain-address:eth:0x0000000000000000000000000000000000000000",
+        "type": "chain-address",
+        "value": "eth:0x0000000000000000000000000000000000000000"
+      },
+      {
+        "id": "chain-transaction:eth:0x4bc4d0f3ba8de2424218bc054e763834420e0d8c4a334ddba3ef51876eacf70d",
+        "type": "chain-transaction",
+        "value": "eth:0x4bc4d0f3ba8de2424218bc054e763834420e0d8c4a334ddba3ef51876eacf70d"
+      },
+      {
+        "id": "chain-transaction:eth:0xb8f514ee4482ab731fefd326489ce500e17de90d733da70c94da83a234e9cebc",
+        "type": "chain-transaction",
+        "value": "eth:0xb8f514ee4482ab731fefd326489ce500e17de90d733da70c94da83a234e9cebc"
+      },
+      {
+        "id": "chain-transaction:eth:0xe022f944ef8e5a34d6c7b25f9efa6c624b1a444b5e034d5b0ae04b955f1c8ee6",
+        "type": "chain-transaction",
+        "value": "eth:0xe022f944ef8e5a34d6c7b25f9efa6c624b1a444b5e034d5b0ae04b955f1c8ee6"
+      }
+    ],
+    "edges": [
+      {
+        "subject": "chain-address:eth:0x0000000000000000000000000000000000000000",
+        "predicate": "has-transaction",
+        "object": "chain-transaction:eth:0x4bc4d0f3ba8de2424218bc054e763834420e0d8c4a334ddba3ef51876eacf70d",
+        "evidence_ids": [
+          "ev-db0c631ecea1811bea7d1003"
+        ]
+      },
+      {
+        "subject": "chain-address:eth:0x0000000000000000000000000000000000000000",
+        "predicate": "has-transaction",
+        "object": "chain-transaction:eth:0xb8f514ee4482ab731fefd326489ce500e17de90d733da70c94da83a234e9cebc",
+        "evidence_ids": [
+          "ev-406d97948a8a4e02ca5c9034"
+        ]
+      },
+      {
+        "subject": "chain-address:eth:0x0000000000000000000000000000000000000000",
+        "predicate": "has-transaction",
+        "object": "chain-transaction:eth:0xe022f944ef8e5a34d6c7b25f9efa6c624b1a444b5e034d5b0ae04b955f1c8ee6",
+        "evidence_ids": [
+          "ev-d6f05f1ce8fc26f265f69cbc"
+        ]
+      }
+    ]
+  },
+  "shared_sources": {},
+  "contradictions": [],
+  "unverified_hypotheses": []
+}

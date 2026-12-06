@@ -81,6 +81,7 @@ class ProviderOutcome(Model):
     http_status: int | None = Field(default=None, ge=100, le=599)
     retry_after: int | None = Field(default=None, ge=0)
     next_offset: int | None = Field(default=None, ge=1)
+    reference: ShortText | None = None
 
 
 class GraphEdge(Model):
@@ -110,6 +111,7 @@ class RunResult(Model):
     outcomes: list[ProviderOutcome] = Field(min_length=1, max_length=15)
     parent_evidence_id: EvidenceId | None = None
     pivots: list[ShortText] = Field(default_factory=list, max_length=20)
+    decision: dict[str, ShortText] | None = None
     contradictions: list[ShortText] = Field(default_factory=list, max_length=20)
     unverified_hypotheses: list[ShortText] = Field(default_factory=list, max_length=20)
 

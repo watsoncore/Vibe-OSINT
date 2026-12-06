@@ -16,7 +16,7 @@ TxHash = Annotated[str, StringConstraints(pattern=r"^[0-9a-f]{64}$")]
 
 
 class SupportedChains(Model):
-    chains: list[Literal["btc"]]
+    chains: list[str]
 
 
 class BitcoinSummary(Model):

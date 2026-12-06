@@ -8,7 +8,7 @@ from uuid import uuid4
 import httpx
 from pydantic import TypeAdapter
 
-from .adapters import gansar, registries, search
+from .adapters import explorers, gansar, gansar_v2, registries, search
 from .adapters.base import Adapter, Collection, Context
 from .evidence import CaseName, Entity, Model, ProviderOutcome, RunResult
 from .http import ProviderError
@@ -31,6 +31,7 @@ from .inputs import (
 class Step:
     provider: str
     adapter: Adapter
+    timeout_seconds: int = 28
 
 
 @dataclass(frozen=True)
@@ -78,6 +79,35 @@ WORKFLOWS = {
     "bitcoin-transaction-history": Workflow(
         BitcoinTransactionsInput, (Step("gansar", gansar.gansar_transactions),)
     ),
+    "ethereum-address-state": Workflow(
+        explorers.EthereumExplorerInput,
+        (Step("blockscout", explorers.blockscout_address),),
+    ),
+    "ethereum-token-supply": Workflow(
+        explorers.EthereumExplorerInput,
+        (Step("blockscout", explorers.blockscout_token),),
+    ),
+    "bitcoin-confirmation-check": Workflow(
+        explorers.BitcoinTransactionInput,
+        (Step("blockstream-esplora", explorers.blockstream_confirmation),),
+    ),
+    **{
+        name: Workflow(inputs, (Step("gansar-agent-api", adapter, timeout_seconds=36),))
+        for name, inputs, adapter in (
+            ("wallet-balance-intelligence", gansar_v2.ViewInput, gansar_v2.wallet_balances),
+            ("transaction-flow-research", gansar_v2.TransferInput, gansar_v2.wallet_transactions),
+            ("wallet-token-inventory", gansar_v2.ViewInput, gansar_v2.wallet_holdings),
+            ("wallet-activity-timeline", gansar_v2.ViewInput, gansar_v2.wallet_timeline),
+            ("wallet-counterparty-analysis", gansar_v2.ViewInput, gansar_v2.wallet_counterparties),
+            ("public-wallet-label-review", gansar_v2.ViewInput, gansar_v2.wallet_labels),
+            ("verified-contract-intelligence", gansar_v2.ViewInput, gansar_v2.contract_metadata),
+            ("wallet-activity-paths", gansar_v2.ViewInput, gansar_v2.wallet_paths),
+            ("blockchain-graph-investigation", gansar_v2.ViewInput, gansar_v2.wallet_graph),
+            ("multi-chain-address-research", gansar_v2.MultiChainInput, gansar_v2.multi_chain),
+            ("ens-forward-resolution", gansar_v2.ENSInput, gansar_v2.ens_record),
+            ("ton-nft-ownership-evidence", gansar_v2.NFTInput, gansar_v2.nft_item),
+        )
+    },
 }
 
 
@@ -89,7 +119,7 @@ async def _collect(
     parent_evidence_id: str | None,
 ) -> tuple[Collection, ProviderOutcome]:
     try:
-        async with asyncio.timeout(28):
+        async with asyncio.timeout(step.timeout_seconds):
             context = Context(client, step.provider, entity, parent_evidence_id=parent_evidence_id)
             batch = await step.adapter(context, values)
     except ProviderError as error:
@@ -110,7 +140,10 @@ async def _collect(
         )
     state = "partial" if batch.partial else ("ok" if batch.findings else "empty")
     return batch, ProviderOutcome(
-        provider=step.provider, state=state, next_offset=batch.next_offset
+        provider=step.provider,
+        state=state,
+        next_offset=batch.next_offset,
+        reference=batch.reference,
     )
 
 

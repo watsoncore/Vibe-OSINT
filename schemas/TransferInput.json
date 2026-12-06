@@ -1,0 +1,94 @@
+{
+  "additionalProperties": false,
+  "properties": {
+    "value": {
+      "maxLength": 128,
+      "minLength": 8,
+      "title": "Value",
+      "type": "string"
+    },
+    "chain": {
+      "anyOf": [
+        {
+          "enum": [
+            "btc",
+            "doge",
+            "eth",
+            "bsc",
+            "polygon",
+            "tron",
+            "ton",
+            "solana",
+            "arbitrum",
+            "optimism",
+            "avalanche"
+          ],
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Chain"
+    },
+    "max_transactions": {
+      "default": 50,
+      "maximum": 250,
+      "minimum": 1,
+      "title": "Max Transactions",
+      "type": "integer"
+    },
+    "limit": {
+      "default": 10,
+      "maximum": 50,
+      "minimum": 1,
+      "title": "Limit",
+      "type": "integer"
+    },
+    "offset": {
+      "default": 0,
+      "maximum": 250,
+      "minimum": 0,
+      "title": "Offset",
+      "type": "integer"
+    },
+    "direction": {
+      "anyOf": [
+        {
+          "enum": [
+            "in",
+            "out",
+            "self",
+            "unknown"
+          ],
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Direction"
+    },
+    "asset": {
+      "anyOf": [
+        {
+          "maxLength": 80,
+          "minLength": 1,
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Asset"
+    }
+  },
+  "required": [
+    "value"
+  ],
+  "title": "TransferInput",
+  "type": "object"
+}

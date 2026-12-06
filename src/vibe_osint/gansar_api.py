@@ -181,3 +181,13 @@ def _net_sats(inputs: list[dict], outputs: list[dict]) -> int | None:
     spent = [item["value_sats"] for item in inputs if item.get("target")]
     received = [item["value_sats"] for item in outputs if item.get("target")]
     return sum(received) - sum(spent) if spent or received else None
+
+
+try:
+    from app.agent_api import InvestigationError, handle_investigation_error, router
+except ModuleNotFoundError as error:
+    if error.name not in {"app", "app.agent_api"}:
+        raise
+else:
+    api.add_exception_handler(InvestigationError, handle_investigation_error)
+    api.include_router(router)

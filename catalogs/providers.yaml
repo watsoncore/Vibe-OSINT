@@ -1,0 +1,97 @@
+- id: github
+  status: verified_api
+  docs:
+    - https://docs.github.com/en/rest/repos/repos#get-a-repository
+    - https://docs.github.com/en/rest/releases/releases#list-releases
+    - https://docs.github.com/en/rest/search/search#search-repositories
+    - https://docs.github.com/en/rest/orgs/orgs#get-an-organization
+  rate_limit: GitHub sets separate REST and search budgets. Check rate-limit headers.
+  notes: Public repository data. VIBE_GITHUB_TOKEN is optional.
+  last_verified: '2026-12-06'
+- id: brave-search
+  status: needs_api_key
+  docs:
+    - https://api-dashboard.search.brave.com/documentation/services/web-search
+  auth_env: [BRAVE_API_KEY]
+  rate_limit: Request budget and retention rights depend on the subscription.
+  notes: Maps web.results to index excerpts.
+- id: brave-context
+  status: needs_api_key
+  docs:
+    - https://api-dashboard.search.brave.com/documentation/services/llm-context
+  auth_env: [BRAVE_API_KEY]
+  rate_limit: Check the Brave plan for LLM Context and storage rights.
+  notes: Maps grounding.generic passages to index excerpts.
+- id: tgstat
+  status: needs_api_key
+  docs:
+    - https://api.tgstat.ru/docs/ru/posts/search.html
+    - https://api.tgstat.ru/docs/ru/objects/Post.html
+  auth_env: [TGSTAT_API_TOKEN]
+  rate_limit: Posts Search entitlement and quotas depend on the TGStat subscription.
+  notes: Stores only brief excerpts with public t.me post links.
+- id: iana-rdap
+  status: verified_api
+  docs:
+    - https://www.iana.org/assignments/rdap-dns/
+    - https://www.rfc-editor.org/rfc/rfc9083
+  rate_limit: Each registry may enforce its own quota.
+  notes: Uses IANA bootstrapping with HTTPS registries. Projects only registration data.
+  last_verified: '2026-12-06'
+- id: ripestat
+  status: verified_api
+  docs:
+    - https://stat.ripe.net/docs/data-api/api-endpoints/network-info
+  rate_limit: RIPEstat Data API usage policy.
+  notes: Passive RIPE RIS routing observations.
+  last_verified: '2026-12-06'
+- id: gleif
+  status: verified_api
+  docs:
+    - https://www.gleif.org/en/lei-data/gleif-api
+  rate_limit: GLEIF public API usage policy.
+  notes: Public LEI reference data and registration status.
+  last_verified: '2026-12-06'
+- id: hibp-public
+  status: verified_api
+  docs:
+    - https://haveibeenpwned.com/API/v3#LatestBreach
+  rate_limit: Cached public breach catalog endpoint.
+  notes: Incident metadata only. HIBP attribution is retained in each finding.
+  last_verified: '2026-12-06'
+- id: hibp-subscription
+  status: needs_api_key
+  docs:
+    - https://haveibeenpwned.com/API/v3#SubscribedDomains
+  auth_env: [VIBE_HIBP_API_KEY]
+  rate_limit: HIBP plan and monitored-domain allowance.
+  notes: Returns only aggregates for the specified verified subscription domain.
+- id: gansar
+  status: verified_api
+  docs:
+    - https://github.com/watsoncore/Gansar/blob/51fc1c478db055a53dee253e8bc28b42ef6b9d7f/app/sources/bitcoin_mempool.py
+  rate_limit: Two concurrent collections and a 22-second collection deadline in the local API.
+  notes: Requires the separate Gansar API process. Bitcoin mainnet only.
+  last_verified: '2026-12-06'
+- id: gansar-agent-api
+  status: verified_api
+  docs:
+    - https://github.com/watsoncore/Gansar/blob/main/docs/AGENT_API.md
+  rate_limit: Two concurrent analyses, 250 transactions and a bounded collection window.
+  notes: Native Gansar analyzer through a local API. Provider credentials and coverage vary by network.
+  last_verified: '2026-12-06'
+- id: blockscout
+  status: verified_api
+  docs:
+    - https://docs.blockscout.com/api-reference/get-address-info
+    - https://docs.blockscout.com/api-reference/get-token-info
+  rate_limit: Public per-instance limits apply.
+  notes: Ethereum mainnet public address and token metadata.
+  last_verified: '2026-12-06'
+- id: blockstream-esplora
+  status: verified_api
+  docs:
+    - https://github.com/Blockstream/esplora/blob/master/API.md
+  rate_limit: Public service request limits apply.
+  notes: Bitcoin mainnet transaction inclusion from Esplora.
+  last_verified: '2026-12-06'

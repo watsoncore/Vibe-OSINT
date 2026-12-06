@@ -1,33 +1,35 @@
-# Gansar API и MCP
+# Gansar Agent API и MCP
 
-REST-сервис Vibe-OSINT использует пакет Gansar из ревизии `51fc1c478db055a53dee253e8bc28b42ef6b9d7f`. Для этого создайте отдельное окружение, в котором установлены Vibe-OSINT и Gansar.
+Создайте отдельное окружение, в котором установлены Vibe-OSINT и Gansar 0.4.0. Вариант запуска через Vibe-OSINT обслуживает API v2 и существующие Bitcoin-маршруты v1 в одном локальном процессе.
 
 ```powershell
 uv venv --python 3.12 .venv-gansar
-uv pip install --python .venv-gansar/Scripts/python.exe ".[api]" "crypto-osint @ git+https://github.com/watsoncore/Gansar.git@51fc1c478db055a53dee253e8bc28b42ef6b9d7f" "selectolax<1"
+uv pip install --python .venv-gansar/Scripts/python.exe ".[api]" "crypto-osint[api] @ git+https://github.com/watsoncore/Gansar.git@58a71a0fe20c1798172a2c4682097dd49ff8aed7"
 .venv-gansar/Scripts/python.exe -m uvicorn vibe_osint.gansar_api:api --host 127.0.0.1 --port 8765
 ```
 
-Для ответа `ready` API проверяет доступность импортов Gansar. Доступность обозревателя проверяется при запросе адреса. Операции документированы в [OpenAPI](../../schemas/gansar-openapi.json).
+Для нового API в отдельной установке Gansar используйте штатную команду `gansar-api`. Документацию отдаёт `/docs`, спецификацию OpenAPI — `/openapi.json`. [Схема API v2](../../schemas/gansar-native-openapi.json) и [схема совместимости Bitcoin v1](../../schemas/gansar-openapi.json) доступны в репозитории.
 
-Ограничение `selectolax<1` поддерживает штатную команду `gansar --help` в этом же окружении. Указанная ревизия Gansar импортирует Modest HTML-парсер, который отключён в selectolax 1.x.
+| REST endpoint | MCP Tool | Назначение |
+|---|---|---|
+| `GET /health` | — | Готовность процесса |
+| `GET /v2/capabilities` | `gansar_capabilities` | Динамический список сетей, секций и операций |
+| `POST /v2/investigations` | `gansar_investigate_address` | Сбор одного ограниченного снимка |
+| `GET /v2/investigations/{snapshot_id}` | `gansar_investigation` | Статус, покрытие источников и секции |
+| `GET /v2/investigations/{snapshot_id}/sections/{section}` | `gansar_investigation_section` | Страницы балансов, транзакций, токенов, хронологии, контрагентов, меток, контрактов, путей и графа |
+| `POST /v2/ens/resolve` | `gansar_resolve_ens` | Прямая запись ENS |
+| `POST /v2/ton/nft` | `gansar_investigate_ton_nft` | Проверяемые on-chain наблюдения одного TON NFT |
+| `GET /v1/chains` | `gansar_get_supported_chains` | Запасной маршрут для старого API. В новом API MCP сначала читает v2 |
+| `GET /v1/bitcoin/addresses/{address}` | `gansar_analyze_address` | Bitcoin-сводка v1 |
+| `GET /v1/bitcoin/addresses/{address}/transactions` | `gansar_get_transactions` | Bitcoin-страница v1 |
+
+Блокчейны API v2 — Bitcoin, Dogecoin, Ethereum, BNB Smart Chain, Polygon, Tron, TON, Solana, Arbitrum, Optimism и Avalanche. Источники и ключи зависят от сети. `partial` отражает ограниченное или неполное покрытие источников. Идентификатор снимка живёт 15 минут в одном процессе. Раздел транзакций принимает `chain`, `direction`, `asset`, `limit` и `offset`.
 
 ```powershell
-Invoke-RestMethod http://127.0.0.1:8765/health
-Invoke-RestMethod http://127.0.0.1:8765/v1/chains
-uv run --extra mcp vibe-gansar-mcp
+Invoke-RestMethod http://127.0.0.1:8765/v2/capabilities
+uv run vibe-osint run multi-chain-address-research 0x0000000000000000000000000000000000000000 --chains eth polygon --case chain
+uv run vibe-osint investigate-chain 0x0000000000000000000000000000000000000000 --chain eth --case chain
+uv run vibe-osint report chain --format graph
 ```
 
-`vibe-gansar-mcp` запускается агентом как stdio-сервер. В фоне должен работать REST API. Переменная `VIBE_GANSAR_API_URL` переопределяет `http://127.0.0.1:8765`.
-
-Через CLI Vibe-OSINT сохраните тот же запрос в дело.
-
-```powershell
-uv run vibe-osint run blockchain-wallet-research 1A1zP1eP5QGefi2DMPTfTL5SLmv7DivfNa --case btc
-uv run vibe-osint run bitcoin-transaction-history 1A1zP1eP5QGefi2DMPTfTL5SLmv7DivfNa --case btc --limit 5
-uv run vibe-osint report btc --format graph
-```
-
-Отчёт API обслуживает только Bitcoin mainnet. Признак `partial` отражает ограничение истории или частичный ответ обозревателя. Одна коллекция охватывает до 100 недавних транзакций, `next_offset` продолжает текущее окно. При новых транзакциях страницы могут сдвигаться, поэтому сравнивайте txid. История по нескольким сетям, сервисные метки, трассировка и отдельный экспорт отчёта Gansar остаются в бэклоге.
-
-Сервис предназначен для локального сетевого интерфейса. Он обрабатывает два одновременных сбора. При смене адреса прослушивания доступ контролирует внешний прокси или сетевой контур оператора.
+`vibe-gansar-mcp` запускается агентом как stdio-сервер. Переменная `VIBE_GANSAR_API_URL` переопределяет `http://127.0.0.1:8765`. Документация штатного API находится в [репозитории Gansar](https://github.com/watsoncore/Gansar/blob/main/docs/AGENT_API.md).

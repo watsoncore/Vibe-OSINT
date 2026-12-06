@@ -1,34 +1,22 @@
 from __future__ import annotations
 
 import sqlite3
-from typing import Annotated, Literal
+from typing import Annotated
 
 from mcp.server.fastmcp import FastMCP
 from mcp.server.fastmcp.exceptions import ToolError
 from pydantic import Field, ValidationError
 
 from .catalog import Skill, skills
-from .evidence import CaseName, CaseReportPage, RunResult
+from .ecosystem import CatalogKind, CatalogPage, discover
+from .evidence import CaseName, CaseReportPage, Identifier, RunResult
 from .http import quiet_transport_logs
 from .ledger import Ledger
+from .onchain_research import ResearchInput, ResearchResult, research
 from .reporting import case_report
 from .workflows import execute, new_client
 
 server = FastMCP("vibe-osint")
-PublicSkill = Literal[
-    "github-repository-record",
-    "github-release-history",
-    "project-web-mentions",
-    "project-context-excerpts",
-    "username-mention-research",
-    "telegram-mention-research",
-    "domain-intelligence",
-    "ip-intelligence",
-    "legal-entity-identifier",
-    "latest-public-breach",
-    "blockchain-wallet-research",
-    "bitcoin-transaction-history",
-]
 
 
 @server.tool()
@@ -38,8 +26,20 @@ def list_public_skills() -> list[Skill]:
 
 
 @server.tool()
-async def run_public_research(skill: PublicSkill, inputs: dict, case: CaseName) -> RunResult:
+def discover_components(kind: CatalogKind) -> CatalogPage:
+    """Discover registered skills, provider contracts, MCP servers and agent frameworks."""
+    catalog = discover(kind)
+    if kind == "skills":
+        catalog.entries = [row for row in catalog.entries if row["risk_level"] == "public"]
+    return catalog
+
+
+@server.tool()
+async def run_public_research(skill: Identifier, inputs: dict, case: CaseName) -> RunResult:
     """Run one public workflow, record source evidence and report each provider outcome."""
+    plan = next((entry for entry in skills() if entry.id == skill), None)
+    if plan is None or plan.risk_level != "public":
+        raise ToolError("Unknown public workflow")
     try:
         async with new_client() as client:
             result = await execute(client, skill, inputs, case)
@@ -84,6 +84,16 @@ def get_case_report(
             "next_offset": offset + limit if offset + limit < len(report["findings"]) else None,
         }
     )
+
+
+@server.tool()
+async def research_public_address(inputs: ResearchInput, case: CaseName) -> ResearchResult:
+    """Run bounded public blockchain research and record each evidence step in the case."""
+    try:
+        async with new_client() as client:
+            return await research(client, Ledger(), inputs, case)
+    except (OSError, sqlite3.Error):
+        raise ToolError("Evidence ledger unavailable") from None
 
 
 def main() -> None:

@@ -219,6 +219,20 @@
           ],
           "default": null,
           "title": "Next Offset"
+        },
+        "reference": {
+          "anyOf": [
+            {
+              "maxLength": 400,
+              "minLength": 1,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Reference"
         }
       },
       "required": [
@@ -336,6 +350,23 @@
       "maxItems": 20,
       "title": "Pivots",
       "type": "array"
+    },
+    "decision": {
+      "anyOf": [
+        {
+          "additionalProperties": {
+            "maxLength": 400,
+            "minLength": 1,
+            "type": "string"
+          },
+          "type": "object"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Decision"
     },
     "contradictions": {
       "items": {

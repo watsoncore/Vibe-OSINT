@@ -19,6 +19,7 @@ class Collection:
     relationships: list[Relationship] = field(default_factory=list)
     partial: bool = False
     next_offset: int | None = None
+    reference: str | None = None
 
 
 @dataclass(frozen=True)

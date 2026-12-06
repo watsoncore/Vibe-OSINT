@@ -123,7 +123,13 @@ async def test_core_mcp_stdio(tmp_path):
     ):
         await session.initialize()
         tools = {item.name: item for item in (await session.list_tools()).tools}
-        assert set(tools) == {"list_public_skills", "run_public_research", "get_case_report"}
+        assert set(tools) == {
+            "list_public_skills",
+            "discover_components",
+            "run_public_research",
+            "get_case_report",
+            "research_public_address",
+        }
         assert "properties" in tools["run_public_research"].inputSchema
         listed = await session.call_tool("list_public_skills")
         assert not listed.isError and "leak-exposure-audit" not in listed.model_dump_json()
@@ -160,6 +166,12 @@ async def test_gansar_mcp_stdio_tool_schemas_and_failure():
             "gansar_get_supported_chains",
             "gansar_analyze_address",
             "gansar_get_transactions",
+            "gansar_capabilities",
+            "gansar_investigate_address",
+            "gansar_investigation",
+            "gansar_investigation_section",
+            "gansar_resolve_ens",
+            "gansar_investigate_ton_nft",
         }
         assert "address" in tools["gansar_get_transactions"].inputSchema["properties"]
         result = await session.call_tool("gansar_get_supported_chains")

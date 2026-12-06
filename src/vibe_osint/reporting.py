@@ -61,6 +61,7 @@ def case_report(ledger: Ledger, case: str, *, public_only: bool = False) -> dict
                 "skill": run.skill,
                 "observed_at": run.observed_at.isoformat(),
                 "parent_evidence_id": run.parent_evidence_id,
+                "decision": run.decision,
                 "outcomes": [item.model_dump(mode="json") for item in run.outcomes],
             }
             for run in runs

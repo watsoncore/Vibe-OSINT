@@ -4,7 +4,7 @@ build-backend = "hatchling.build"
 
 [project]
 name = "vibe-osint"
-version = "0.1.0"
+version = "0.2.0"
 description = "Source-backed public research and evidence ledger"
 requires-python = ">=3.11"
 readme = "README.md"
@@ -36,6 +36,7 @@ packages = ["src/vibe_osint"]
 "providers/registry.yaml" = "vibe_osint/data/providers/registry.yaml"
 "skills" = "vibe_osint/data/skills"
 "schemas" = "vibe_osint/data/schemas"
+"catalogs" = "vibe_osint/data/catalogs"
 
 [tool.pytest.ini_options]
 asyncio_mode = "auto"

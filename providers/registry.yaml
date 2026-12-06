@@ -73,3 +73,25 @@
   rate_limit: Two concurrent collections and a 22-second collection deadline in the local API.
   notes: Requires the separate Gansar API process. Bitcoin mainnet only.
   last_verified: '2026-12-06'
+- id: gansar-agent-api
+  status: verified_api
+  docs:
+    - https://github.com/watsoncore/Gansar/blob/main/docs/AGENT_API.md
+  rate_limit: Two concurrent analyses, 250 transactions and a bounded collection window.
+  notes: Native Gansar analyzer through a local API. Provider credentials and coverage vary by network.
+  last_verified: '2026-12-06'
+- id: blockscout
+  status: verified_api
+  docs:
+    - https://docs.blockscout.com/api-reference/get-address-info
+    - https://docs.blockscout.com/api-reference/get-token-info
+  rate_limit: Public per-instance limits apply.
+  notes: Ethereum mainnet public address and token metadata.
+  last_verified: '2026-12-06'
+- id: blockstream-esplora
+  status: verified_api
+  docs:
+    - https://github.com/Blockstream/esplora/blob/master/API.md
+  rate_limit: Public service request limits apply.
+  notes: Bitcoin mainnet transaction inclusion from Esplora.
+  last_verified: '2026-12-06'

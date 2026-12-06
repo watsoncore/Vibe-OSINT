@@ -1,0 +1,140 @@
+- id: list-public-skills
+  name: list_public_skills
+  server: vibe-osint
+  description: "List public workflows and JSON Schema references."
+  category: public-research
+  status: integrated
+  input_schema: tools/list inputSchema
+  output_schema: tools/list outputSchema
+  docs: README.md
+  tests: tests/test_servers.py
+- id: discover-components
+  name: discover_components
+  server: vibe-osint
+  description: "Discover registered skills, providers, tools, MCP servers and frameworks."
+  category: public-research
+  status: integrated
+  input_schema: tools/list inputSchema
+  output_schema: tools/list outputSchema
+  docs: README.md
+  tests: tests/test_servers.py
+- id: run-public-research
+  name: run_public_research
+  server: vibe-osint
+  description: "Run an allowlisted skill in a named case."
+  category: public-research
+  status: integrated
+  input_schema: tools/list inputSchema
+  output_schema: tools/list outputSchema
+  docs: README.md
+  tests: tests/test_servers.py
+- id: get-case-report
+  name: get_case_report
+  server: vibe-osint
+  description: "Read a paged timeline and linked evidence from a case."
+  category: public-research
+  status: integrated
+  input_schema: tools/list inputSchema
+  output_schema: tools/list outputSchema
+  docs: README.md
+  tests: tests/test_servers.py
+- id: research-public-address
+  name: research_public_address
+  server: vibe-osint
+  description: "Run a budgeted sequence of source-backed blockchain observations."
+  category: public-research
+  status: integrated
+  input_schema: tools/list inputSchema
+  output_schema: tools/list outputSchema
+  docs: README.md
+  tests: tests/test_servers.py
+- id: gansar-get-supported-chains
+  name: gansar_get_supported_chains
+  server: vibe-gansar
+  description: "Discover implemented network identifiers."
+  category: blockchain-research
+  status: integrated
+  input_schema: tools/list inputSchema
+  output_schema: tools/list outputSchema
+  docs: integrations/gansar/README.md
+  tests: tests/test_servers.py
+- id: gansar-analyze-address
+  name: gansar_analyze_address
+  server: vibe-gansar
+  description: "Read the legacy Bitcoin balance and transaction count."
+  category: blockchain-research
+  status: integrated
+  input_schema: tools/list inputSchema
+  output_schema: tools/list outputSchema
+  docs: integrations/gansar/README.md
+  tests: tests/test_servers.py
+- id: gansar-get-transactions
+  name: gansar_get_transactions
+  server: vibe-gansar
+  description: "Read the legacy Bitcoin transaction page."
+  category: blockchain-research
+  status: integrated
+  input_schema: tools/list inputSchema
+  output_schema: tools/list outputSchema
+  docs: integrations/gansar/README.md
+  tests: tests/test_servers.py
+- id: gansar-capabilities
+  name: gansar_capabilities
+  server: vibe-gansar
+  description: "Read supported networks, sections and operation IDs."
+  category: blockchain-research
+  status: integrated
+  input_schema: tools/list inputSchema
+  output_schema: tools/list outputSchema
+  docs: integrations/gansar/README.md
+  tests: tests/test_servers.py
+- id: gansar-investigate-address
+  name: gansar_investigate_address
+  server: vibe-gansar
+  description: "Collect a bounded snapshot using Gansar's native analyzer."
+  category: blockchain-research
+  status: integrated
+  input_schema: tools/list inputSchema
+  output_schema: tools/list outputSchema
+  docs: integrations/gansar/README.md
+  tests: tests/test_servers.py
+- id: gansar-investigation
+  name: gansar_investigation
+  server: vibe-gansar
+  description: "Read an existing snapshot's status and source coverage."
+  category: blockchain-research
+  status: integrated
+  input_schema: tools/list inputSchema
+  output_schema: tools/list outputSchema
+  docs: integrations/gansar/README.md
+  tests: tests/test_servers.py
+- id: gansar-investigation-section
+  name: gansar_investigation_section
+  server: vibe-gansar
+  description: "Read an evidence section with pagination and supported filters."
+  category: blockchain-research
+  status: integrated
+  input_schema: tools/list inputSchema
+  output_schema: tools/list outputSchema
+  docs: integrations/gansar/README.md
+  tests: tests/test_servers.py
+- id: gansar-resolve-ens
+  name: gansar_resolve_ens
+  server: vibe-gansar
+  description: "Verify a forward Ethereum ENS record."
+  category: blockchain-research
+  status: integrated
+  input_schema: tools/list inputSchema
+  output_schema: tools/list outputSchema
+  docs: integrations/gansar/README.md
+  tests: tests/test_servers.py
+- id: gansar-investigate-ton-nft
+  name: gansar_investigate_ton_nft
+  server: vibe-gansar
+  description: "Read on-chain evidence for one TON NFT item."
+  category: blockchain-research
+  status: integrated
+  input_schema: tools/list inputSchema
+  output_schema: tools/list outputSchema
+  docs: integrations/gansar/README.md
+  tests: tests/test_servers.py

@@ -2,7 +2,7 @@
 
 Для Gansar запустите [API](../gansar/README.md). В Open WebUI откройте настройки администратора, найдите Tools в разделе Integrations и добавьте OpenAPI server с адресом `http://127.0.0.1:8765` и путём `/openapi.json`. Возьмите адрес, доступный именно процессу Open WebUI. В контейнере локальный IP может обозначать сам контейнер.
 
-Проверьте `gansar_get_supported_chains`, затем вызовите `gansar_analyze_address` для публичного Bitcoin mainnet адреса. Ответ показывает URL обозревателя и признак частичности.
+Начните с `gansar_capabilities`. Затем вызовите `gansar_investigate_address` для публичного адреса в выбранной сети. Передайте возвращённый `snapshot_id` в `gansar_investigation_section` и откройте нужную страницу. Каждая запись содержит URL и состояние источника. Прежние инструменты Bitcoin доступны при запуске комбинированного API.
 
 Для обычных публичных источников запустите MCP-сервер `vibe-osint-mcp` через мост MCPO из корня репозитория. В Open WebUI добавьте его как второй OpenAPI server.
 

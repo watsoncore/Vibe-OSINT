@@ -1,0 +1,6853 @@
+{
+  "revision": "51fc1c478db055a53dee253e8bc28b42ef6b9d7f",
+  "tracked_app_files_by_area": {
+    "(app root)": 5,
+    "aggregator": 4,
+    "attribution": 38,
+    "exporters": 46,
+    "graph": 3,
+    "models": 2,
+    "parsers": 2,
+    "risk": 2,
+    "services": 1,
+    "sources": 38,
+    "ton_attribution": 7,
+    "ton_nft": 8,
+    "utils": 13
+  },
+  "modules": [
+    {
+      "path": "app/aggregator/__init__.py",
+      "classes": [],
+      "functions": []
+    },
+    {
+      "path": "app/aggregator/analyzer.py",
+      "classes": [],
+      "functions": [
+        {
+          "name": "analyze_address",
+          "line": 3127,
+          "async": true,
+          "parameters": [
+            "address",
+            "timeout_seconds",
+            "max_txs",
+            "include_experimental",
+            "selected_chains",
+            "progress",
+            "deadline",
+            "on_collected",
+            "initial_report",
+            "continuous",
+            "incremental",
+            "on_checkpoint",
+            "checkpoint_interval",
+            "defer_graph",
+            "ens_seed",
+            "public_context_seed"
+          ],
+          "returns": "tuple[AddressReport, dict]"
+        }
+      ]
+    },
+    {
+      "path": "app/aggregator/collection_audit.py",
+      "classes": [],
+      "functions": [
+        {
+          "name": "provider_record_key",
+          "line": 17,
+          "async": false,
+          "parameters": [
+            "kind",
+            "row"
+          ],
+          "returns": "str"
+        },
+        {
+          "name": "provider_record_order",
+          "line": 33,
+          "async": false,
+          "parameters": [
+            "kind",
+            "row"
+          ],
+          "returns": "int"
+        },
+        {
+          "name": "transaction_digest",
+          "line": 46,
+          "async": false,
+          "parameters": [
+            "transactions"
+          ],
+          "returns": "str"
+        },
+        {
+          "name": "record_kind",
+          "line": 51,
+          "async": false,
+          "parameters": [
+            "tx"
+          ],
+          "returns": "str"
+        },
+        {
+          "name": "identity_counts",
+          "line": 68,
+          "async": false,
+          "parameters": [
+            "transactions"
+          ],
+          "returns": "dict[str, int]"
+        },
+        {
+          "name": "refresh_audit",
+          "line": 101,
+          "async": false,
+          "parameters": [
+            "report",
+            "stage",
+            "**details"
+          ],
+          "returns": "dict"
+        },
+        {
+          "name": "merge_audit",
+          "line": 120,
+          "async": false,
+          "parameters": [
+            "base",
+            "other"
+          ],
+          "returns": "None"
+        },
+        {
+          "name": "stream_state",
+          "line": 140,
+          "async": false,
+          "parameters": [
+            "report",
+            "source",
+            "stream",
+            "resume",
+            "record_type"
+          ],
+          "returns": "dict"
+        },
+        {
+          "name": "observe_page",
+          "line": 154,
+          "async": false,
+          "parameters": [
+            "state",
+            "rows",
+            "cursor",
+            "exhausted",
+            "stop_reason"
+          ],
+          "returns": "None"
+        }
+      ]
+    },
+    {
+      "path": "app/aggregator/financial_operations.py",
+      "classes": [],
+      "functions": [
+        {
+          "name": "project_financial_operations",
+          "line": 57,
+          "async": false,
+          "parameters": [
+            "report"
+          ],
+          "returns": "dict"
+        },
+        {
+          "name": "financial_transactions",
+          "line": 297,
+          "async": false,
+          "parameters": [
+            "report"
+          ],
+          "returns": null
+        },
+        {
+          "name": "project_activity_operations",
+          "line": 302,
+          "async": false,
+          "parameters": [
+            "report",
+            "financial_projection"
+          ],
+          "returns": null
+        }
+      ]
+    },
+    {
+      "path": "app/attribution/__init__.py",
+      "classes": [],
+      "functions": []
+    },
+    {
+      "path": "app/attribution/behavioral_profiles.py",
+      "classes": [],
+      "functions": [
+        {
+          "name": "analyze_behavioral_profiles",
+          "line": 324,
+          "async": false,
+          "parameters": [
+            "data",
+            "max_seconds",
+            "max_profiles",
+            "max_comparisons"
+          ],
+          "returns": null
+        }
+      ]
+    },
+    {
+      "path": "app/attribution/bridge_execution_evidence.py",
+      "classes": [
+        {
+          "name": "WormholeExecutionEvidenceSource",
+          "line": 183,
+          "methods": [
+            {
+              "name": "__init__",
+              "line": 187,
+              "async": false,
+              "parameters": [
+                "self",
+                "timeout_seconds",
+                "chain",
+                "source_manager"
+              ],
+              "returns": null
+            },
+            {
+              "name": "fetch",
+              "line": 192,
+              "async": true,
+              "parameters": [
+                "self",
+                "address"
+              ],
+              "returns": null
+            }
+          ],
+          "fields": []
+        }
+      ],
+      "functions": [
+        {
+          "name": "enrich_wormhole_executions",
+          "line": 31,
+          "async": true,
+          "parameters": [
+            "report",
+            "sources",
+            "source_manager",
+            "deadline",
+            "max_messages",
+            "max_seconds"
+          ],
+          "returns": null
+        }
+      ]
+    },
+    {
+      "path": "app/attribution/cross_chain.py",
+      "classes": [],
+      "functions": [
+        {
+          "name": "receipt_targets",
+          "line": 157,
+          "async": false,
+          "parameters": [
+            "chain"
+          ],
+          "returns": null
+        },
+        {
+          "name": "analyze_cross_chain",
+          "line": 255,
+          "async": false,
+          "parameters": [
+            "report",
+            "payload",
+            "max_records",
+            "max_seconds"
+          ],
+          "returns": null
+        }
+      ]
+    },
+    {
+      "path": "app/attribution/datasets.py",
+      "classes": [],
+      "functions": [
+        {
+          "name": "normalize_dataset",
+          "line": 85,
+          "async": false,
+          "parameters": [
+            "body",
+            "source",
+            "observed_at"
+          ],
+          "returns": "dict"
+        },
+        {
+          "name": "load_dataset_records",
+          "line": 204,
+          "async": false,
+          "parameters": [
+            "path"
+          ],
+          "returns": "list[dict]"
+        },
+        {
+          "name": "lookup_dataset_records",
+          "line": 223,
+          "async": false,
+          "parameters": [
+            "keys",
+            "path"
+          ],
+          "returns": "list[dict]"
+        },
+        {
+          "name": "write_snapshot",
+          "line": 236,
+          "async": false,
+          "parameters": [
+            "datasets",
+            "store_path"
+          ],
+          "returns": "dict"
+        },
+        {
+          "name": "update_datasets",
+          "line": 287,
+          "async": true,
+          "parameters": [
+            "store_path",
+            "sources_path",
+            "deadline",
+            "max_response_bytes",
+            "client",
+            "force"
+          ],
+          "returns": "dict"
+        }
+      ]
+    },
+    {
+      "path": "app/attribution/engine.py",
+      "classes": [],
+      "functions": [
+        {
+          "name": "correlate_attribution",
+          "line": 41,
+          "async": false,
+          "parameters": [
+            "report",
+            "dataset_records",
+            "max_transactions",
+            "max_addresses",
+            "max_seconds",
+            "session_observations",
+            "include_inference"
+          ],
+          "returns": null
+        }
+      ]
+    },
+    {
+      "path": "app/attribution/evm_receipt_enrichment.py",
+      "classes": [],
+      "functions": [
+        {
+          "name": "enrich_evm_receipts",
+          "line": 21,
+          "async": true,
+          "parameters": [
+            "report",
+            "sources",
+            "source_manager",
+            "deadline",
+            "max_transactions",
+            "max_seconds",
+            "concurrency"
+          ],
+          "returns": null
+        }
+      ]
+    },
+    {
+      "path": "app/attribution/evm_transaction_fingerprints.py",
+      "classes": [],
+      "functions": [
+        {
+          "name": "analyze_evm_transaction",
+          "line": 87,
+          "async": false,
+          "parameters": [
+            "tx",
+            "address_records"
+          ],
+          "returns": null
+        }
+      ]
+    },
+    {
+      "path": "app/attribution/fingerprints.py",
+      "classes": [],
+      "functions": [
+        {
+          "name": "evm_code_fingerprint",
+          "line": 6,
+          "async": false,
+          "parameters": [
+            "code"
+          ],
+          "returns": null
+        },
+        {
+          "name": "utxo_address_type",
+          "line": 19,
+          "async": false,
+          "parameters": [
+            "chain",
+            "address"
+          ],
+          "returns": null
+        },
+        {
+          "name": "evm_selector",
+          "line": 29,
+          "async": false,
+          "parameters": [
+            "raw"
+          ],
+          "returns": null
+        }
+      ]
+    },
+    {
+      "path": "app/attribution/graph_inference.py",
+      "classes": [],
+      "functions": [
+        {
+          "name": "analyze_graph_inference",
+          "line": 85,
+          "async": false,
+          "parameters": [
+            "data",
+            "max_seconds",
+            "max_clusters",
+            "max_paths"
+          ],
+          "returns": null
+        }
+      ]
+    },
+    {
+      "path": "app/attribution/inference.py",
+      "classes": [],
+      "functions": [
+        {
+          "name": "identifier",
+          "line": 30,
+          "async": false,
+          "parameters": [
+            "kind",
+            "value"
+          ],
+          "returns": null
+        },
+        {
+          "name": "context_for",
+          "line": 135,
+          "async": false,
+          "parameters": [
+            "report"
+          ],
+          "returns": null
+        },
+        {
+          "name": "journal",
+          "line": 142,
+          "async": false,
+          "parameters": [
+            "context",
+            "action",
+            "subject",
+            "evidence_ids",
+            "decision",
+            "result",
+            "cost",
+            "missing_data",
+            "timestamp",
+            "confidence_transition"
+          ],
+          "returns": null
+        },
+        {
+          "name": "build_inference_data",
+          "line": 227,
+          "async": false,
+          "parameters": [
+            "report",
+            "payload",
+            "max_transactions",
+            "max_seconds"
+          ],
+          "returns": null
+        },
+        {
+          "name": "attach_inferential_intelligence",
+          "line": 327,
+          "async": false,
+          "parameters": [
+            "report",
+            "payload",
+            "analysis_performed_at"
+          ],
+          "returns": null
+        }
+      ]
+    },
+    {
+      "path": "app/attribution/investigation_planner.py",
+      "classes": [],
+      "functions": [
+        {
+          "name": "run_investigation_planner",
+          "line": 280,
+          "async": true,
+          "parameters": [
+            "report",
+            "sources",
+            "source_manager",
+            "semaphore",
+            "deadline",
+            "on_checkpoint",
+            "context",
+            "max_http_requests",
+            "max_seconds",
+            "max_neighbors",
+            "incremental"
+          ],
+          "returns": null
+        }
+      ]
+    },
+    {
+      "path": "app/attribution/models.py",
+      "classes": [
+        {
+          "name": "AttributionClaim",
+          "line": 8,
+          "methods": [],
+          "fields": [
+            "attribution_id",
+            "blockchain",
+            "address",
+            "entity_name",
+            "entity_type",
+            "relationship",
+            "status",
+            "confidence_rationale",
+            "method",
+            "evidence_ids",
+            "source_urls",
+            "observation_timestamps",
+            "conflicting_evidence",
+            "alternative_explanations",
+            "coverage_limitations",
+            "icon_reference"
+          ]
+        },
+        {
+          "name": "Evidence",
+          "line": 26,
+          "methods": [],
+          "fields": [
+            "evidence_id",
+            "source",
+            "upstream",
+            "url",
+            "observed_at",
+            "relation",
+            "blockchain",
+            "address",
+            "transaction_hash",
+            "facts",
+            "source_independence"
+          ]
+        }
+      ],
+      "functions": []
+    },
+    {
+      "path": "app/attribution/network.py",
+      "classes": [
+        {
+          "name": "VerifiedContractSource",
+          "line": 14,
+          "methods": [
+            {
+              "name": "__init__",
+              "line": 16,
+              "async": false,
+              "parameters": [
+                "self",
+                "chain",
+                "timeout_seconds"
+              ],
+              "returns": null
+            },
+            {
+              "name": "fetch",
+              "line": 21,
+              "async": true,
+              "parameters": [
+                "self",
+                "address"
+              ],
+              "returns": null
+            }
+          ],
+          "fields": []
+        },
+        {
+          "name": "TronContractEvidenceSource",
+          "line": 80,
+          "methods": [
+            {
+              "name": "__init__",
+              "line": 83,
+              "async": false,
+              "parameters": [
+                "self",
+                "timeout_seconds"
+              ],
+              "returns": null
+            },
+            {
+              "name": "fetch",
+              "line": 84,
+              "async": true,
+              "parameters": [
+                "self",
+                "address"
+              ],
+              "returns": null
+            }
+          ],
+          "fields": []
+        }
+      ],
+      "functions": []
+    },
+    {
+      "path": "app/attribution/normalize.py",
+      "classes": [],
+      "functions": [
+        {
+          "name": "normalize_chain",
+          "line": 11,
+          "async": false,
+          "parameters": [
+            "value"
+          ],
+          "returns": null
+        },
+        {
+          "name": "canonical_address",
+          "line": 15,
+          "async": false,
+          "parameters": [
+            "chain",
+            "value"
+          ],
+          "returns": null
+        },
+        {
+          "name": "address_id",
+          "line": 28,
+          "async": false,
+          "parameters": [
+            "chain",
+            "value"
+          ],
+          "returns": null
+        }
+      ]
+    },
+    {
+      "path": "app/attribution/program_transaction_fingerprints.py",
+      "classes": [],
+      "functions": [
+        {
+          "name": "analyze_solana_transaction",
+          "line": 48,
+          "async": false,
+          "parameters": [
+            "tx",
+            "address_records"
+          ],
+          "returns": null
+        },
+        {
+          "name": "tron_native_contracts",
+          "line": 133,
+          "async": false,
+          "parameters": [
+            "tx"
+          ],
+          "returns": null
+        },
+        {
+          "name": "is_tron_non_monetary",
+          "line": 141,
+          "async": false,
+          "parameters": [
+            "tx"
+          ],
+          "returns": null
+        },
+        {
+          "name": "analyze_tron_transaction",
+          "line": 145,
+          "async": false,
+          "parameters": [
+            "tx",
+            "address_records"
+          ],
+          "returns": null
+        }
+      ]
+    },
+    {
+      "path": "app/attribution/provenance.py",
+      "classes": [],
+      "functions": [
+        {
+          "name": "source_observation_id",
+          "line": 5,
+          "async": false,
+          "parameters": [
+            "value"
+          ],
+          "returns": null
+        },
+        {
+          "name": "compact_service_provenance",
+          "line": 10,
+          "async": false,
+          "parameters": [
+            "data"
+          ],
+          "returns": null
+        }
+      ]
+    },
+    {
+      "path": "app/attribution/service_infrastructure.py",
+      "classes": [],
+      "functions": [
+        {
+          "name": "exchange_receipt_targets",
+          "line": 72,
+          "async": false,
+          "parameters": [
+            "report",
+            "chain"
+          ],
+          "returns": null
+        },
+        {
+          "name": "source_bound_planning_data",
+          "line": 79,
+          "async": false,
+          "parameters": [
+            "report",
+            "data",
+            "max_seconds"
+          ],
+          "returns": null
+        },
+        {
+          "name": "attach_service_infrastructure",
+          "line": 267,
+          "async": false,
+          "parameters": [
+            "report",
+            "payload",
+            "data",
+            "valid",
+            "telegram_anchors"
+          ],
+          "returns": null
+        }
+      ]
+    },
+    {
+      "path": "app/attribution/service_operations.py",
+      "classes": [],
+      "functions": [
+        {
+          "name": "source_time_matches",
+          "line": 30,
+          "async": false,
+          "parameters": [
+            "operation",
+            "raw"
+          ],
+          "returns": null
+        },
+        {
+          "name": "raw_records",
+          "line": 53,
+          "async": false,
+          "parameters": [
+            "operation",
+            "data"
+          ],
+          "returns": null
+        },
+        {
+          "name": "validate_account_operation",
+          "line": 62,
+          "async": false,
+          "parameters": [
+            "operation",
+            "data"
+          ],
+          "returns": null
+        },
+        {
+          "name": "validate_utxo_observation",
+          "line": 139,
+          "async": false,
+          "parameters": [
+            "item",
+            "data"
+          ],
+          "returns": null
+        },
+        {
+          "name": "ton_native_execution",
+          "line": 159,
+          "async": false,
+          "parameters": [
+            "native"
+          ],
+          "returns": null
+        },
+        {
+          "name": "repair_ton_native_observations",
+          "line": 171,
+          "async": false,
+          "parameters": [
+            "report",
+            "payload",
+            "data",
+            "max_native_records",
+            "max_seconds"
+          ],
+          "returns": null
+        },
+        {
+          "name": "native_account_state",
+          "line": 232,
+          "async": false,
+          "parameters": [
+            "operation",
+            "address_key",
+            "data"
+          ],
+          "returns": null
+        }
+      ]
+    },
+    {
+      "path": "app/attribution/service_role_patterns.py",
+      "classes": [],
+      "functions": [
+        {
+          "name": "discover_roles",
+          "line": 30,
+          "async": false,
+          "parameters": [
+            "data",
+            "valid",
+            "anchors",
+            "existing_candidates",
+            "inference",
+            "target"
+          ],
+          "returns": null
+        }
+      ]
+    },
+    {
+      "path": "app/attribution/telegram_services.py",
+      "classes": [],
+      "functions": [
+        {
+          "name": "service_receipt_targets",
+          "line": 387,
+          "async": false,
+          "parameters": [
+            "chain"
+          ],
+          "returns": null
+        },
+        {
+          "name": "attribute_cryptobot_xrocket",
+          "line": 536,
+          "async": false,
+          "parameters": [
+            "report",
+            "payload"
+          ],
+          "returns": null
+        }
+      ]
+    },
+    {
+      "path": "app/attribution/transaction_origin.py",
+      "classes": [],
+      "functions": [
+        {
+          "name": "attach_transaction_origins",
+          "line": 72,
+          "async": false,
+          "parameters": [
+            "report",
+            "payload",
+            "max_operations",
+            "max_seconds",
+            "session_observations",
+            "analysis_performed_at"
+          ],
+          "returns": null
+        }
+      ]
+    },
+    {
+      "path": "app/attribution/utxo_transaction_fingerprints.py",
+      "classes": [],
+      "functions": [
+        {
+          "name": "analyze_utxo_transaction",
+          "line": 92,
+          "async": false,
+          "parameters": [
+            "tx",
+            "address_records"
+          ],
+          "returns": "dict[str, list]"
+        }
+      ]
+    },
+    {
+      "path": "app/attribution/wallet_application.py",
+      "classes": [],
+      "functions": [
+        {
+          "name": "application_catalogue",
+          "line": 50,
+          "async": false,
+          "parameters": [],
+          "returns": null
+        },
+        {
+          "name": "analyze_wallet_applications",
+          "line": 88,
+          "async": false,
+          "parameters": [
+            "report",
+            "payload",
+            "max_records",
+            "max_observations",
+            "max_seconds",
+            "user_verified_observations",
+            "indicator_catalogue"
+          ],
+          "returns": null
+        }
+      ]
+    },
+    {
+      "path": "app/attribution/wallet_extensions.py",
+      "classes": [],
+      "functions": [
+        {
+          "name": "extension_implementation",
+          "line": 63,
+          "async": false,
+          "parameters": [
+            "code_hash"
+          ],
+          "returns": null
+        },
+        {
+          "name": "extension_implementation_from_code",
+          "line": 106,
+          "async": false,
+          "parameters": [
+            "value"
+          ],
+          "returns": null
+        },
+        {
+          "name": "decode_extension_install",
+          "line": 177,
+          "async": false,
+          "parameters": [
+            "value"
+          ],
+          "returns": null
+        },
+        {
+          "name": "extension_wallet_from_data",
+          "line": 203,
+          "async": false,
+          "parameters": [
+            "value",
+            "implementation_id"
+          ],
+          "returns": null
+        }
+      ]
+    },
+    {
+      "path": "app/attribution/wallet_payload.py",
+      "classes": [
+        {
+          "name": "Bits",
+          "line": 16,
+          "methods": [
+            {
+              "name": "__init__",
+              "line": 17,
+              "async": false,
+              "parameters": [
+                "self",
+                "cell"
+              ],
+              "returns": null
+            },
+            {
+              "name": "uint",
+              "line": 18,
+              "async": false,
+              "parameters": [
+                "self",
+                "n"
+              ],
+              "returns": null
+            },
+            {
+              "name": "skip",
+              "line": 23,
+              "async": false,
+              "parameters": [
+                "self",
+                "n"
+              ],
+              "returns": null
+            }
+          ],
+          "fields": []
+        }
+      ],
+      "functions": [
+        {
+          "name": "body_boc",
+          "line": 25,
+          "async": false,
+          "parameters": [
+            "message"
+          ],
+          "returns": null
+        },
+        {
+          "name": "decode_token_header",
+          "line": 31,
+          "async": false,
+          "parameters": [
+            "value"
+          ],
+          "returns": null
+        },
+        {
+          "name": "decode_wallet_body",
+          "line": 51,
+          "async": false,
+          "parameters": [
+            "value",
+            "version"
+          ],
+          "returns": null
+        }
+      ]
+    },
+    {
+      "path": "app/attribution/wallet_service_payload.py",
+      "classes": [],
+      "functions": [
+        {
+          "name": "decode_battery_purchase",
+          "line": 11,
+          "async": false,
+          "parameters": [
+            "value"
+          ],
+          "returns": null
+        },
+        {
+          "name": "decode_subscription_deploy",
+          "line": 47,
+          "async": false,
+          "parameters": [
+            "value",
+            "state_init"
+          ],
+          "returns": null
+        },
+        {
+          "name": "decode_evm_application_swap",
+          "line": 194,
+          "async": false,
+          "parameters": [
+            "value",
+            "application_id"
+          ],
+          "returns": null
+        }
+      ]
+    },
+    {
+      "path": "app/exporters/__init__.py",
+      "classes": [],
+      "functions": []
+    },
+    {
+      "path": "app/exporters/html.py",
+      "classes": [],
+      "functions": [
+        {
+          "name": "export",
+          "line": 9,
+          "async": false,
+          "parameters": [
+            "report",
+            "graph",
+            "output_dir",
+            "language"
+          ],
+          "returns": "Path"
+        }
+      ]
+    },
+    {
+      "path": "app/exporters/html_exporter.py",
+      "classes": [
+        {
+          "name": "HtmlExportResult",
+          "line": 31,
+          "methods": [],
+          "fields": [
+            "output_path"
+          ]
+        }
+      ],
+      "functions": [
+        {
+          "name": "render_html_report",
+          "line": 5631,
+          "async": false,
+          "parameters": [
+            "report",
+            "graph",
+            "output_dir",
+            "language"
+          ],
+          "returns": "str"
+        },
+        {
+          "name": "export_html_report",
+          "line": 5645,
+          "async": false,
+          "parameters": [
+            "report",
+            "graph",
+            "output_dir",
+            "filename",
+            "language"
+          ],
+          "returns": "HtmlExportResult"
+        }
+      ]
+    },
+    {
+      "path": "app/exporters/nft_exporter.py",
+      "classes": [],
+      "functions": [
+        {
+          "name": "ownership_rows",
+          "line": 41,
+          "async": false,
+          "parameters": [
+            "result"
+          ],
+          "returns": "list[dict]"
+        },
+        {
+          "name": "render_nft_dossier",
+          "line": 64,
+          "async": false,
+          "parameters": [
+            "result",
+            "graph",
+            "language"
+          ],
+          "returns": "str"
+        },
+        {
+          "name": "export_nft_dossier",
+          "line": 77,
+          "async": false,
+          "parameters": [
+            "result",
+            "output_dir",
+            "language",
+            "graph",
+            "machine_exports"
+          ],
+          "returns": "dict[str, Path]"
+        },
+        {
+          "name": "export_nft_machine_data",
+          "line": 114,
+          "async": false,
+          "parameters": [
+            "result",
+            "output_dir",
+            "graph"
+          ],
+          "returns": "dict[str, Path]"
+        },
+        {
+          "name": "export_nft_pdf",
+          "line": 137,
+          "async": true,
+          "parameters": [
+            "html_path",
+            "pdf_path"
+          ],
+          "returns": "Path"
+        }
+      ]
+    },
+    {
+      "path": "app/exporters/payload_transport.py",
+      "classes": [],
+      "functions": [
+        {
+          "name": "pack_json",
+          "line": 52,
+          "async": false,
+          "parameters": [
+            "serialized",
+            "threshold"
+          ],
+          "returns": "str"
+        },
+        {
+          "name": "decoder_script",
+          "line": 86,
+          "async": false,
+          "parameters": [],
+          "returns": "str"
+        }
+      ]
+    },
+    {
+      "path": "app/exporters/pdf.py",
+      "classes": [],
+      "functions": [
+        {
+          "name": "export",
+          "line": 8,
+          "async": true,
+          "parameters": [
+            "html_path",
+            "output_dir"
+          ],
+          "returns": "Path"
+        }
+      ]
+    },
+    {
+      "path": "app/exporters/pdf_exporter.py",
+      "classes": [
+        {
+          "name": "PdfExportResult",
+          "line": 16,
+          "methods": [],
+          "fields": [
+            "output_path",
+            "rendered",
+            "renderer_status",
+            "error"
+          ]
+        }
+      ],
+      "functions": [
+        {
+          "name": "export_pdf_report_from_html",
+          "line": 69,
+          "async": true,
+          "parameters": [
+            "html_path",
+            "output_dir",
+            "filename"
+          ],
+          "returns": "PdfExportResult"
+        },
+        {
+          "name": "export_pdf_report_from_html_sync",
+          "line": 107,
+          "async": false,
+          "parameters": [
+            "html_path",
+            "output_dir",
+            "filename"
+          ],
+          "returns": "PdfExportResult"
+        }
+      ]
+    },
+    {
+      "path": "app/exporters/render_security.py",
+      "classes": [],
+      "functions": [
+        {
+          "name": "safe_href",
+          "line": 17,
+          "async": false,
+          "parameters": [
+            "value"
+          ],
+          "returns": "str"
+        },
+        {
+          "name": "safe_image_url",
+          "line": 27,
+          "async": false,
+          "parameters": [
+            "value",
+            "allow_local"
+          ],
+          "returns": "str"
+        },
+        {
+          "name": "safe_graph_payload",
+          "line": 59,
+          "async": false,
+          "parameters": [
+            "value"
+          ],
+          "returns": "object"
+        },
+        {
+          "name": "guard_rendered_html",
+          "line": 119,
+          "async": false,
+          "parameters": [
+            "html"
+          ],
+          "returns": "str"
+        },
+        {
+          "name": "guard_rendered_chunks",
+          "line": 126,
+          "async": false,
+          "parameters": [
+            "chunks"
+          ],
+          "returns": "Iterator[str]"
+        }
+      ]
+    },
+    {
+      "path": "app/exporters/source_transport.py",
+      "classes": [],
+      "functions": [
+        {
+          "name": "prepare_source_observations",
+          "line": 40,
+          "async": false,
+          "parameters": [
+            "pool"
+          ],
+          "returns": "tuple[dict, dict | None, list[dict]]"
+        }
+      ]
+    },
+    {
+      "path": "app/exporters/ton_presentation.py",
+      "classes": [
+        {
+          "name": "TonPresentation",
+          "line": 37,
+          "methods": [
+            {
+              "name": "__init__",
+              "line": 38,
+              "async": false,
+              "parameters": [
+                "self",
+                "report",
+                "graph"
+              ],
+              "returns": null
+            },
+            {
+              "name": "address",
+              "line": 109,
+              "async": false,
+              "parameters": [
+                "self",
+                "value"
+              ],
+              "returns": null
+            },
+            {
+              "name": "text",
+              "line": 115,
+              "async": false,
+              "parameters": [
+                "self",
+                "value"
+              ],
+              "returns": null
+            },
+            {
+              "name": "short",
+              "line": 123,
+              "async": false,
+              "parameters": [
+                "self",
+                "value",
+                "head",
+                "tail"
+              ],
+              "returns": null
+            },
+            {
+              "name": "label",
+              "line": 127,
+              "async": false,
+              "parameters": [
+                "self",
+                "value",
+                "prior"
+              ],
+              "returns": null
+            },
+            {
+              "name": "href",
+              "line": 130,
+              "async": false,
+              "parameters": [
+                "self",
+                "value"
+              ],
+              "returns": null
+            }
+          ],
+          "fields": []
+        }
+      ],
+      "functions": [
+        {
+          "name": "friendly_address",
+          "line": 25,
+          "async": false,
+          "parameters": [
+            "value",
+            "bounceable",
+            "test_only"
+          ],
+          "returns": null
+        }
+      ]
+    },
+    {
+      "path": "app/graph/__init__.py",
+      "classes": [],
+      "functions": []
+    },
+    {
+      "path": "app/graph/builder.py",
+      "classes": [],
+      "functions": [
+        {
+          "name": "build_graph_payload",
+          "line": 384,
+          "async": false,
+          "parameters": [
+            "report"
+          ],
+          "returns": "dict"
+        }
+      ]
+    },
+    {
+      "path": "app/graph/nft_builder.py",
+      "classes": [],
+      "functions": [
+        {
+          "name": "record",
+          "line": 16,
+          "async": false,
+          "parameters": [
+            "value"
+          ],
+          "returns": "dict"
+        },
+        {
+          "name": "records",
+          "line": 22,
+          "async": false,
+          "parameters": [
+            "value"
+          ],
+          "returns": "list[dict]"
+        },
+        {
+          "name": "build_nft_graph",
+          "line": 65,
+          "async": false,
+          "parameters": [
+            "report"
+          ],
+          "returns": "dict"
+        }
+      ]
+    },
+    {
+      "path": "app/main.py",
+      "classes": [
+        {
+          "name": "SourceMeta",
+          "line": 225,
+          "methods": [],
+          "fields": [
+            "name",
+            "chain",
+            "mode",
+            "cls"
+          ]
+        },
+        {
+          "name": "SourceRunState",
+          "line": 233,
+          "methods": [],
+          "fields": [
+            "name",
+            "chain",
+            "mode",
+            "status",
+            "response_time",
+            "tx_count",
+            "details"
+          ]
+        },
+        {
+          "name": "InvestigationState",
+          "line": 244,
+          "methods": [],
+          "fields": [
+            "address",
+            "source_states",
+            "stage",
+            "current_source",
+            "feed",
+            "errors",
+            "started",
+            "last_progress",
+            "diagnostics",
+            "initial_html",
+            "initial_seconds",
+            "deep_running"
+          ]
+        },
+        {
+          "name": "BatchItemState",
+          "line": 1102,
+          "methods": [],
+          "fields": [
+            "address",
+            "status",
+            "stage",
+            "started",
+            "last_progress",
+            "timestamp",
+            "details"
+          ]
+        },
+        {
+          "name": "BatchState",
+          "line": 1113,
+          "methods": [],
+          "fields": [
+            "total",
+            "current",
+            "completed",
+            "failed",
+            "last_error",
+            "items"
+          ]
+        }
+      ],
+      "functions": [
+        {
+          "name": "tr",
+          "line": 204,
+          "async": false,
+          "parameters": [
+            "key"
+          ],
+          "returns": "str"
+        },
+        {
+          "name": "chain_label",
+          "line": 208,
+          "async": false,
+          "parameters": [
+            "chain"
+          ],
+          "returns": "str"
+        },
+        {
+          "name": "source_label",
+          "line": 220,
+          "async": false,
+          "parameters": [
+            "name"
+          ],
+          "returns": "str"
+        },
+        {
+          "name": "startup_screen",
+          "line": 336,
+          "async": false,
+          "parameters": [],
+          "returns": "None"
+        },
+        {
+          "name": "main_menu",
+          "line": 354,
+          "async": false,
+          "parameters": [],
+          "returns": "str"
+        },
+        {
+          "name": "final_summary",
+          "line": 1018,
+          "async": false,
+          "parameters": [
+            "address",
+            "report",
+            "html_path",
+            "pdf_path"
+          ],
+          "returns": "None"
+        },
+        {
+          "name": "error_panel",
+          "line": 1044,
+          "async": false,
+          "parameters": [
+            "title",
+            "message"
+          ],
+          "returns": "None"
+        },
+        {
+          "name": "analyze_flow",
+          "line": 1049,
+          "async": false,
+          "parameters": [
+            "title"
+          ],
+          "returns": "None"
+        },
+        {
+          "name": "help_screen",
+          "line": 1067,
+          "async": false,
+          "parameters": [],
+          "returns": "None"
+        },
+        {
+          "name": "batch_flow",
+          "line": 1165,
+          "async": true,
+          "parameters": [
+            "supervised"
+          ],
+          "returns": "None"
+        },
+        {
+          "name": "toggle_language",
+          "line": 1267,
+          "async": false,
+          "parameters": [],
+          "returns": "None"
+        },
+        {
+          "name": "open_about_page",
+          "line": 1273,
+          "async": false,
+          "parameters": [],
+          "returns": "bool"
+        },
+        {
+          "name": "run",
+          "line": 1294,
+          "async": false,
+          "parameters": [],
+          "returns": "None"
+        },
+        {
+          "name": "main",
+          "line": 1317,
+          "async": false,
+          "parameters": [],
+          "returns": "None"
+        }
+      ]
+    },
+    {
+      "path": "app/models/__init__.py",
+      "classes": [],
+      "functions": []
+    },
+    {
+      "path": "app/models/report.py",
+      "classes": [
+        {
+          "name": "ObservationModel",
+          "line": 14,
+          "methods": [
+            {
+              "name": "protect_secrets",
+              "line": 17,
+              "async": false,
+              "parameters": [
+                "cls",
+                "value",
+                "info"
+              ],
+              "returns": "Any"
+            }
+          ],
+          "fields": []
+        },
+        {
+          "name": "Balance",
+          "line": 62,
+          "methods": [],
+          "fields": [
+            "amount_decimal",
+            "amount_base_units",
+            "decimals",
+            "chain",
+            "address",
+            "asset",
+            "amount",
+            "source",
+            "url",
+            "raw"
+          ]
+        },
+        {
+          "name": "Transaction",
+          "line": 75,
+          "methods": [
+            {
+              "name": "exact_amount_when_available",
+              "line": 99,
+              "async": false,
+              "parameters": [
+                "self"
+              ],
+              "returns": null
+            }
+          ],
+          "fields": [
+            "event_id",
+            "amount_decimal",
+            "amount_base_units",
+            "decimals",
+            "success",
+            "provenance",
+            "tx_hash",
+            "chain",
+            "timestamp",
+            "from_address",
+            "to_address",
+            "amount",
+            "asset",
+            "direction",
+            "fee",
+            "confirmations",
+            "inputs",
+            "outputs",
+            "source",
+            "url",
+            "raw"
+          ]
+        },
+        {
+          "name": "TokenHolding",
+          "line": 107,
+          "methods": [],
+          "fields": [
+            "holding_status",
+            "amount_decimal",
+            "provenance",
+            "chain",
+            "address",
+            "contract",
+            "symbol",
+            "name",
+            "amount",
+            "source",
+            "url",
+            "raw"
+          ]
+        },
+        {
+          "name": "TonAssetEvent",
+          "line": 122,
+          "methods": [],
+          "fields": [
+            "event_id",
+            "logical_time",
+            "action_index",
+            "success",
+            "amount_decimal",
+            "price_decimal",
+            "provenance",
+            "event_type",
+            "timestamp",
+            "direction",
+            "title",
+            "username",
+            "nft_address",
+            "from_address",
+            "to_address",
+            "counterparty",
+            "counterparty_label",
+            "amount",
+            "currency",
+            "price",
+            "asset",
+            "tx_hash",
+            "marketplace",
+            "suspicious_label",
+            "source",
+            "evidence_url",
+            "confidence",
+            "raw"
+          ]
+        },
+        {
+          "name": "TonAsset",
+          "line": 153,
+          "methods": [],
+          "fields": [
+            "ownership_status",
+            "ownership_verified",
+            "ownership_observed_at",
+            "provenance",
+            "asset_id",
+            "type",
+            "name",
+            "title",
+            "collection",
+            "image_url",
+            "animation_url",
+            "owner_address",
+            "previous_owners",
+            "first_seen",
+            "last_seen",
+            "acquisition_tx",
+            "history_events",
+            "history_status",
+            "history_evidence_url",
+            "transfer_history",
+            "sale_history",
+            "floor_price",
+            "last_sale_price",
+            "marketplace",
+            "source",
+            "external_url",
+            "related_addresses",
+            "confidence",
+            "evidence_url",
+            "evidence_tx",
+            "collected_at",
+            "raw"
+          ]
+        },
+        {
+          "name": "TonActivitySignal",
+          "line": 188,
+          "methods": [],
+          "fields": [
+            "title",
+            "activity",
+            "observation",
+            "facts",
+            "evidence",
+            "confidence",
+            "source",
+            "status",
+            "raw"
+          ]
+        },
+        {
+          "name": "TronActivitySignal",
+          "line": 200,
+          "methods": [],
+          "fields": [
+            "title",
+            "activity",
+            "observation",
+            "facts",
+            "evidence",
+            "confidence",
+            "source",
+            "status",
+            "raw"
+          ]
+        },
+        {
+          "name": "DogecoinActivitySignal",
+          "line": 212,
+          "methods": [],
+          "fields": [
+            "title",
+            "activity",
+            "observation",
+            "facts",
+            "evidence",
+            "confidence",
+            "source",
+            "status",
+            "raw"
+          ]
+        },
+        {
+          "name": "WalletMigrationSignal",
+          "line": 224,
+          "methods": [],
+          "fields": [
+            "title",
+            "activity",
+            "observation",
+            "facts",
+            "evidence",
+            "confidence",
+            "source",
+            "status",
+            "raw"
+          ]
+        },
+        {
+          "name": "BehavioralFingerprint",
+          "line": 236,
+          "methods": [],
+          "fields": [
+            "status",
+            "first_activity",
+            "last_activity",
+            "active_weekdays",
+            "active_hours",
+            "peak_activity_window",
+            "average_transfer_amount",
+            "median_transfer_amount",
+            "dominant_asset",
+            "tx_per_day",
+            "active_days",
+            "unique_counterparties",
+            "asset_count",
+            "nft_count",
+            "gift_count",
+            "marketplace_interactions",
+            "defi_interactions",
+            "heatmap",
+            "fingerprint_hash",
+            "source",
+            "raw"
+          ]
+        },
+        {
+          "name": "TelegramEvidence",
+          "line": 260,
+          "methods": [
+            {
+              "name": "confidence_matches_claim",
+              "line": 274,
+              "async": false,
+              "parameters": [
+                "self"
+              ],
+              "returns": null
+            }
+          ],
+          "fields": [
+            "claim_type",
+            "upstream",
+            "source",
+            "evidence_url",
+            "evidence_tx",
+            "nft_contract",
+            "parser_source",
+            "details",
+            "collected_at",
+            "confidence",
+            "raw"
+          ]
+        },
+        {
+          "name": "TelegramIdentity",
+          "line": 280,
+          "methods": [
+            {
+              "name": "avoid_person_attribution",
+              "line": 297,
+              "async": false,
+              "parameters": [
+                "self"
+              ],
+              "returns": null
+            }
+          ],
+          "fields": [
+            "association_type",
+            "identity_verified",
+            "wallet_address",
+            "username",
+            "telegram_user_id",
+            "confidence",
+            "domains",
+            "asset_ids",
+            "gifts",
+            "evidence",
+            "source",
+            "evidence_url",
+            "collected_at",
+            "raw"
+          ]
+        },
+        {
+          "name": "Label",
+          "line": 303,
+          "methods": [],
+          "fields": [
+            "chain",
+            "address",
+            "label",
+            "source",
+            "confidence",
+            "raw"
+          ]
+        },
+        {
+          "name": "RiskFlag",
+          "line": 312,
+          "methods": [],
+          "fields": [
+            "chain",
+            "address",
+            "flag",
+            "severity",
+            "source",
+            "details",
+            "raw"
+          ]
+        },
+        {
+          "name": "Counterparty",
+          "line": 322,
+          "methods": [],
+          "fields": [
+            "address",
+            "chain",
+            "total_in",
+            "total_out",
+            "amounts_by_asset",
+            "aggregate_amount_valid",
+            "tx_count",
+            "first_seen",
+            "last_seen",
+            "labels",
+            "risk_flags"
+          ]
+        },
+        {
+          "name": "ActivityChain",
+          "line": 336,
+          "methods": [],
+          "fields": [
+            "chain_type",
+            "title",
+            "summary",
+            "addresses",
+            "asset",
+            "tx_hashes",
+            "first_seen",
+            "last_seen",
+            "source",
+            "evidence_url",
+            "confidence",
+            "raw"
+          ]
+        },
+        {
+          "name": "SourceHealth",
+          "line": 351,
+          "methods": [],
+          "fields": [
+            "source",
+            "status",
+            "timeout_seconds",
+            "retry_strategy",
+            "details",
+            "partial"
+          ]
+        },
+        {
+          "name": "InactivityPeriod",
+          "line": 360,
+          "methods": [],
+          "fields": [
+            "from_time",
+            "to_time",
+            "days"
+          ]
+        },
+        {
+          "name": "ActivityBurst",
+          "line": 366,
+          "methods": [],
+          "fields": [
+            "chain",
+            "start_time",
+            "end_time",
+            "tx_count"
+          ]
+        },
+        {
+          "name": "WalletTimeline",
+          "line": 373,
+          "methods": [],
+          "fields": [
+            "first_activity",
+            "last_activity",
+            "active_days",
+            "inactivity_periods",
+            "bursts"
+          ]
+        },
+        {
+          "name": "AssetPath",
+          "line": 381,
+          "methods": [],
+          "fields": [
+            "asset_id",
+            "asset_type",
+            "title",
+            "current_owner",
+            "previous_owners",
+            "tx_chain",
+            "marketplace_links",
+            "source"
+          ]
+        },
+        {
+          "name": "CounterpartyRankingEntry",
+          "line": 392,
+          "methods": [],
+          "fields": [
+            "address",
+            "chain",
+            "tx_count",
+            "total_in",
+            "total_out",
+            "last_seen",
+            "labels"
+          ]
+        },
+        {
+          "name": "CounterpartyRanking",
+          "line": 402,
+          "methods": [],
+          "fields": [
+            "most_frequent",
+            "biggest_transfers",
+            "latest_interactions"
+          ]
+        },
+        {
+          "name": "ServiceDetection",
+          "line": 408,
+          "methods": [],
+          "fields": [
+            "address",
+            "chain",
+            "category",
+            "name",
+            "confidence",
+            "source",
+            "evidence"
+          ]
+        },
+        {
+          "name": "AddressReport",
+          "line": 418,
+          "methods": [],
+          "fields": [
+            "input_resolution",
+            "nft_intelligence",
+            "ton_service_intelligence",
+            "attribution_intelligence",
+            "contract_observations",
+            "collection_audit",
+            "schema_version",
+            "financial_summary",
+            "coverage",
+            "target_address",
+            "detected_chains",
+            "balances",
+            "transactions",
+            "tokens",
+            "ton_assets",
+            "ton_activity_intelligence",
+            "tron_activity_intelligence",
+            "dogecoin_activity_intelligence",
+            "wallet_migration",
+            "behavioral_fingerprint",
+            "telegram_identities",
+            "labels",
+            "counterparties",
+            "activity_chains",
+            "wallet_timeline",
+            "asset_paths",
+            "counterparty_ranking",
+            "service_detections",
+            "bitcoin",
+            "dogecoin",
+            "bsc",
+            "tron",
+            "solana",
+            "ens_name",
+            "reverse_ens",
+            "resolver",
+            "ens_reverse_resolver",
+            "ens_owner",
+            "ens_resolved_address",
+            "ens_reverse_valid",
+            "avatar",
+            "text_records",
+            "ens_profile",
+            "public_address_context",
+            "ens_warnings",
+            "source_health",
+            "risk_score",
+            "risk_flags",
+            "sources_used",
+            "warnings",
+            "errors"
+          ]
+        }
+      ],
+      "functions": [
+        {
+          "name": "validated_report_copy",
+          "line": 38,
+          "async": false,
+          "parameters": [
+            "report",
+            "exclude"
+          ],
+          "returns": null
+        }
+      ]
+    },
+    {
+      "path": "app/nft_cli.py",
+      "classes": [],
+      "functions": [
+        {
+          "name": "looks_like_nft_input",
+          "line": 32,
+          "async": false,
+          "parameters": [
+            "query"
+          ],
+          "returns": "bool"
+        },
+        {
+          "name": "analyze_search_input",
+          "line": 127,
+          "async": true,
+          "parameters": [
+            "query",
+            "timeout",
+            "max_txs",
+            "selected_chains",
+            "nft_options",
+            "address_analyzer",
+            "progress",
+            "on_report_ready",
+            "on_model_ready",
+            "deadline",
+            "continuous"
+          ],
+          "returns": "tuple[Any, dict]"
+        },
+        {
+          "name": "print_nft_summary",
+          "line": 821,
+          "async": false,
+          "parameters": [
+            "result",
+            "paths",
+            "console",
+            "language"
+          ],
+          "returns": "None"
+        },
+        {
+          "name": "analyze_and_export_ton_nft",
+          "line": 862,
+          "async": true,
+          "parameters": [
+            "query",
+            "output_dir",
+            "mode",
+            "scope",
+            "budget",
+            "investigation_id",
+            "resume",
+            "incremental",
+            "store_path",
+            "language",
+            "pdf",
+            "providers",
+            "machine_exports"
+          ],
+          "returns": "tuple[Any, dict[str, Path]]"
+        },
+        {
+          "name": "enrich_ton_address_report",
+          "line": 927,
+          "async": true,
+          "parameters": [
+            "report",
+            "store_path",
+            "budget",
+            "mode",
+            "scope",
+            "investigation_id",
+            "resume",
+            "incremental"
+          ],
+          "returns": "Any"
+        },
+        {
+          "name": "command_parser",
+          "line": 952,
+          "async": false,
+          "parameters": [],
+          "returns": "argparse.ArgumentParser"
+        },
+        {
+          "name": "budget_from_args",
+          "line": 986,
+          "async": false,
+          "parameters": [
+            "args"
+          ],
+          "returns": "Any"
+        },
+        {
+          "name": "run_nft_command",
+          "line": 1000,
+          "async": true,
+          "parameters": [
+            "args"
+          ],
+          "returns": "tuple[Any, dict[str, Path]]"
+        }
+      ]
+    },
+    {
+      "path": "app/parsers/__init__.py",
+      "classes": [],
+      "functions": []
+    },
+    {
+      "path": "app/parsers/html_extract.py",
+      "classes": [],
+      "functions": [
+        {
+          "name": "normalize_html",
+          "line": 9,
+          "async": false,
+          "parameters": [
+            "html"
+          ],
+          "returns": "str"
+        },
+        {
+          "name": "text",
+          "line": 18,
+          "async": false,
+          "parameters": [
+            "node"
+          ],
+          "returns": "str"
+        },
+        {
+          "name": "parse_html",
+          "line": 27,
+          "async": false,
+          "parameters": [
+            "html"
+          ],
+          "returns": "HTMLParser"
+        },
+        {
+          "name": "first",
+          "line": 31,
+          "async": false,
+          "parameters": [
+            "doc",
+            "selectors"
+          ],
+          "returns": null
+        },
+        {
+          "name": "first_text",
+          "line": 42,
+          "async": false,
+          "parameters": [
+            "doc",
+            "selectors"
+          ],
+          "returns": "str"
+        },
+        {
+          "name": "attr",
+          "line": 50,
+          "async": false,
+          "parameters": [
+            "node",
+            "name"
+          ],
+          "returns": "str"
+        },
+        {
+          "name": "meta_content",
+          "line": 59,
+          "async": false,
+          "parameters": [
+            "doc",
+            "names"
+          ],
+          "returns": "str"
+        },
+        {
+          "name": "all_texts",
+          "line": 73,
+          "async": false,
+          "parameters": [
+            "doc",
+            "selectors",
+            "limit"
+          ],
+          "returns": "list[str]"
+        },
+        {
+          "name": "hrefs",
+          "line": 87,
+          "async": false,
+          "parameters": [
+            "doc",
+            "selectors",
+            "limit"
+          ],
+          "returns": "list[str]"
+        }
+      ]
+    },
+    {
+      "path": "app/risk/__init__.py",
+      "classes": [],
+      "functions": []
+    },
+    {
+      "path": "app/risk/scoring.py",
+      "classes": [],
+      "functions": [
+        {
+          "name": "score_risk",
+          "line": 9,
+          "async": false,
+          "parameters": [
+            "report"
+          ],
+          "returns": "tuple[int, list[RiskFlag]]"
+        }
+      ]
+    },
+    {
+      "path": "app/search_runtime.py",
+      "classes": [],
+      "functions": [
+        {
+          "name": "atomic_pickle",
+          "line": 152,
+          "async": false,
+          "parameters": [
+            "path",
+            "value"
+          ],
+          "returns": "None"
+        },
+        {
+          "name": "load_result",
+          "line": 159,
+          "async": false,
+          "parameters": [
+            "path"
+          ],
+          "returns": null
+        },
+        {
+          "name": "run_bounded_jobs",
+          "line": 215,
+          "async": true,
+          "parameters": [
+            "jobs",
+            "language",
+            "progress",
+            "deadline",
+            "cancel_event",
+            "return_on_cancel"
+          ],
+          "returns": "list[dict]"
+        },
+        {
+          "name": "run_bounded_search",
+          "line": 441,
+          "async": true,
+          "parameters": [
+            "query",
+            "output",
+            "progress",
+            "language",
+            "**options"
+          ],
+          "returns": null
+        }
+      ]
+    },
+    {
+      "path": "app/search_worker.py",
+      "classes": [],
+      "functions": [
+        {
+          "name": "execute",
+          "line": 35,
+          "async": true,
+          "parameters": [
+            "request"
+          ],
+          "returns": null
+        }
+      ]
+    },
+    {
+      "path": "app/services/__init__.py",
+      "classes": [],
+      "functions": []
+    },
+    {
+      "path": "app/sources/__init__.py",
+      "classes": [],
+      "functions": []
+    },
+    {
+      "path": "app/sources/base.py",
+      "classes": [
+        {
+          "name": "Source",
+          "line": 10,
+          "methods": [
+            {
+              "name": "fetch",
+              "line": 15,
+              "async": true,
+              "parameters": [
+                "self",
+                "address"
+              ],
+              "returns": "AddressReport"
+            }
+          ],
+          "fields": [
+            "name",
+            "chain"
+          ]
+        }
+      ],
+      "functions": []
+    },
+    {
+      "path": "app/sources/basenames.py",
+      "classes": [
+        {
+          "name": "BaseNamesSource",
+          "line": 27,
+          "methods": [
+            {
+              "name": "resolve_name",
+              "line": 97,
+              "async": true,
+              "parameters": [
+                "self",
+                "name"
+              ],
+              "returns": null
+            },
+            {
+              "name": "fetch",
+              "line": 99,
+              "async": true,
+              "parameters": [
+                "self",
+                "address"
+              ],
+              "returns": null
+            }
+          ],
+          "fields": []
+        }
+      ],
+      "functions": []
+    },
+    {
+      "path": "app/sources/bitcoin_blockstream.py",
+      "classes": [
+        {
+          "name": "BitcoinBlockstreamSource",
+          "line": 6,
+          "methods": [],
+          "fields": []
+        }
+      ],
+      "functions": []
+    },
+    {
+      "path": "app/sources/bitcoin_mempool.py",
+      "classes": [
+        {
+          "name": "BitcoinEsploraSource",
+          "line": 219,
+          "methods": [
+            {
+              "name": "__init__",
+              "line": 224,
+              "async": false,
+              "parameters": [
+                "self",
+                "timeout_seconds"
+              ],
+              "returns": null
+            },
+            {
+              "name": "fetch",
+              "line": 270,
+              "async": true,
+              "parameters": [
+                "self",
+                "address"
+              ],
+              "returns": "AddressReport"
+            }
+          ],
+          "fields": []
+        },
+        {
+          "name": "BitcoinMempoolSource",
+          "line": 367,
+          "methods": [],
+          "fields": []
+        }
+      ],
+      "functions": []
+    },
+    {
+      "path": "app/sources/blockcypher.py",
+      "classes": [
+        {
+          "name": "BlockCypherPublicSource",
+          "line": 67,
+          "methods": [
+            {
+              "name": "__init__",
+              "line": 75,
+              "async": false,
+              "parameters": [
+                "self",
+                "timeout_seconds",
+                "chain"
+              ],
+              "returns": null
+            },
+            {
+              "name": "fetch",
+              "line": 344,
+              "async": true,
+              "parameters": [
+                "self",
+                "address"
+              ],
+              "returns": null
+            }
+          ],
+          "fields": []
+        },
+        {
+          "name": "BitcoinBlockCypherSource",
+          "line": 385,
+          "methods": [
+            {
+              "name": "__init__",
+              "line": 386,
+              "async": false,
+              "parameters": [
+                "self",
+                "timeout_seconds"
+              ],
+              "returns": null
+            }
+          ],
+          "fields": []
+        },
+        {
+          "name": "DogecoinBlockCypherSource",
+          "line": 390,
+          "methods": [
+            {
+              "name": "__init__",
+              "line": 391,
+              "async": false,
+              "parameters": [
+                "self",
+                "timeout_seconds"
+              ],
+              "returns": null
+            }
+          ],
+          "fields": []
+        }
+      ],
+      "functions": [
+        {
+          "name": "tx_hash",
+          "line": 28,
+          "async": false,
+          "parameters": [
+            "value"
+          ],
+          "returns": null
+        },
+        {
+          "name": "digest",
+          "line": 31,
+          "async": false,
+          "parameters": [
+            "value"
+          ],
+          "returns": null
+        },
+        {
+          "name": "integer",
+          "line": 34,
+          "async": false,
+          "parameters": [
+            "x"
+          ],
+          "returns": null
+        },
+        {
+          "name": "single_address",
+          "line": 37,
+          "async": false,
+          "parameters": [
+            "row"
+          ],
+          "returns": null
+        },
+        {
+          "name": "as_esplora",
+          "line": 41,
+          "async": false,
+          "parameters": [
+            "tx"
+          ],
+          "returns": null
+        },
+        {
+          "name": "as_blockchair",
+          "line": 56,
+          "async": false,
+          "parameters": [
+            "tx"
+          ],
+          "returns": null
+        }
+      ]
+    },
+    {
+      "path": "app/sources/bsc.py",
+      "classes": [
+        {
+          "name": "BscScanApiSource",
+          "line": 115,
+          "methods": [
+            {
+              "name": "__init__",
+              "line": 119,
+              "async": false,
+              "parameters": [
+                "self",
+                "timeout_seconds"
+              ],
+              "returns": null
+            },
+            {
+              "name": "fetch",
+              "line": 123,
+              "async": true,
+              "parameters": [
+                "self",
+                "address"
+              ],
+              "returns": "AddressReport"
+            }
+          ],
+          "fields": []
+        },
+        {
+          "name": "BscIntelSource",
+          "line": 356,
+          "methods": [
+            {
+              "name": "__init__",
+              "line": 360,
+              "async": false,
+              "parameters": [
+                "self",
+                "timeout_seconds"
+              ],
+              "returns": null
+            },
+            {
+              "name": "fetch",
+              "line": 366,
+              "async": true,
+              "parameters": [
+                "self",
+                "address"
+              ],
+              "returns": "AddressReport"
+            }
+          ],
+          "fields": []
+        }
+      ],
+      "functions": []
+    },
+    {
+      "path": "app/sources/btc.py",
+      "classes": [],
+      "functions": []
+    },
+    {
+      "path": "app/sources/dogecoin.py",
+      "classes": [
+        {
+          "name": "DogecoinBlockchairSource",
+          "line": 260,
+          "methods": [
+            {
+              "name": "__init__",
+              "line": 264,
+              "async": false,
+              "parameters": [
+                "self",
+                "timeout_seconds"
+              ],
+              "returns": null
+            },
+            {
+              "name": "fetch",
+              "line": 313,
+              "async": true,
+              "parameters": [
+                "self",
+                "address"
+              ],
+              "returns": "AddressReport"
+            }
+          ],
+          "fields": []
+        },
+        {
+          "name": "DogecoinSoChainSource",
+          "line": 561,
+          "methods": [
+            {
+              "name": "__init__",
+              "line": 565,
+              "async": false,
+              "parameters": [
+                "self",
+                "timeout_seconds"
+              ],
+              "returns": null
+            },
+            {
+              "name": "fetch",
+              "line": 568,
+              "async": true,
+              "parameters": [
+                "self",
+                "address"
+              ],
+              "returns": "AddressReport"
+            }
+          ],
+          "fields": []
+        },
+        {
+          "name": "DogecoinOklinkSource",
+          "line": 603,
+          "methods": [
+            {
+              "name": "__init__",
+              "line": 607,
+              "async": false,
+              "parameters": [
+                "self",
+                "timeout_seconds"
+              ],
+              "returns": null
+            },
+            {
+              "name": "fetch",
+              "line": 610,
+              "async": true,
+              "parameters": [
+                "self",
+                "address"
+              ],
+              "returns": "AddressReport"
+            }
+          ],
+          "fields": []
+        },
+        {
+          "name": "DogechainExplorerSource",
+          "line": 644,
+          "methods": [
+            {
+              "name": "__init__",
+              "line": 648,
+              "async": false,
+              "parameters": [
+                "self",
+                "timeout_seconds"
+              ],
+              "returns": null
+            },
+            {
+              "name": "fetch",
+              "line": 651,
+              "async": true,
+              "parameters": [
+                "self",
+                "address"
+              ],
+              "returns": "AddressReport"
+            }
+          ],
+          "fields": []
+        },
+        {
+          "name": "DogecoinCoreRpcSource",
+          "line": 668,
+          "methods": [
+            {
+              "name": "__init__",
+              "line": 672,
+              "async": false,
+              "parameters": [
+                "self",
+                "timeout_seconds"
+              ],
+              "returns": null
+            },
+            {
+              "name": "fetch",
+              "line": 675,
+              "async": true,
+              "parameters": [
+                "self",
+                "address"
+              ],
+              "returns": "AddressReport"
+            }
+          ],
+          "fields": []
+        },
+        {
+          "name": "DogecoinBitquerySource",
+          "line": 697,
+          "methods": [
+            {
+              "name": "__init__",
+              "line": 701,
+              "async": false,
+              "parameters": [
+                "self",
+                "timeout_seconds"
+              ],
+              "returns": null
+            },
+            {
+              "name": "fetch",
+              "line": 704,
+              "async": true,
+              "parameters": [
+                "self",
+                "address"
+              ],
+              "returns": "AddressReport"
+            }
+          ],
+          "fields": []
+        },
+        {
+          "name": "DogecoinGetBlockSource",
+          "line": 713,
+          "methods": [
+            {
+              "name": "__init__",
+              "line": 717,
+              "async": false,
+              "parameters": [
+                "self",
+                "timeout_seconds"
+              ],
+              "returns": null
+            },
+            {
+              "name": "fetch",
+              "line": 720,
+              "async": true,
+              "parameters": [
+                "self",
+                "address"
+              ],
+              "returns": "AddressReport"
+            }
+          ],
+          "fields": []
+        }
+      ],
+      "functions": []
+    },
+    {
+      "path": "app/sources/eas_public.py",
+      "classes": [
+        {
+          "name": "EasAttestationSource",
+          "line": 58,
+          "methods": [
+            {
+              "name": "__init__",
+              "line": 62,
+              "async": false,
+              "parameters": [
+                "self",
+                "timeout_seconds",
+                "chain"
+              ],
+              "returns": null
+            },
+            {
+              "name": "fetch",
+              "line": 76,
+              "async": true,
+              "parameters": [
+                "self",
+                "address"
+              ],
+              "returns": "AddressReport"
+            }
+          ],
+          "fields": []
+        }
+      ],
+      "functions": []
+    },
+    {
+      "path": "app/sources/eth.py",
+      "classes": [],
+      "functions": []
+    },
+    {
+      "path": "app/sources/ethereum_blockchair.py",
+      "classes": [
+        {
+          "name": "EthereumBlockchairSource",
+          "line": 15,
+          "methods": [
+            {
+              "name": "__init__",
+              "line": 19,
+              "async": false,
+              "parameters": [
+                "self",
+                "timeout_seconds"
+              ],
+              "returns": null
+            },
+            {
+              "name": "fetch",
+              "line": 22,
+              "async": true,
+              "parameters": [
+                "self",
+                "address"
+              ],
+              "returns": "AddressReport"
+            }
+          ],
+          "fields": []
+        }
+      ],
+      "functions": []
+    },
+    {
+      "path": "app/sources/ethereum_ens.py",
+      "classes": [
+        {
+          "name": "EthereumEnsSource",
+          "line": 70,
+          "methods": [
+            {
+              "name": "__init__",
+              "line": 79,
+              "async": false,
+              "parameters": [
+                "self",
+                "timeout_seconds"
+              ],
+              "returns": null
+            },
+            {
+              "name": "resolve_name",
+              "line": 86,
+              "async": true,
+              "parameters": [
+                "self",
+                "name"
+              ],
+              "returns": "AddressReport"
+            },
+            {
+              "name": "fetch",
+              "line": 89,
+              "async": true,
+              "parameters": [
+                "self",
+                "address"
+              ],
+              "returns": "AddressReport"
+            }
+          ],
+          "fields": []
+        }
+      ],
+      "functions": [
+        {
+          "name": "normalize_name",
+          "line": 521,
+          "async": false,
+          "parameters": [
+            "name"
+          ],
+          "returns": "str"
+        },
+        {
+          "name": "namehash",
+          "line": 534,
+          "async": false,
+          "parameters": [
+            "name"
+          ],
+          "returns": "str"
+        },
+        {
+          "name": "media_url",
+          "line": 602,
+          "async": false,
+          "parameters": [
+            "value",
+            "allow_data"
+          ],
+          "returns": "str | None"
+        }
+      ]
+    },
+    {
+      "path": "app/sources/ethereum_etherscan_api.py",
+      "classes": [
+        {
+          "name": "EthereumEtherscanApiSource",
+          "line": 16,
+          "methods": [
+            {
+              "name": "__init__",
+              "line": 20,
+              "async": false,
+              "parameters": [
+                "self",
+                "timeout_seconds",
+                "chain"
+              ],
+              "returns": null
+            },
+            {
+              "name": "fetch",
+              "line": 37,
+              "async": true,
+              "parameters": [
+                "self",
+                "address"
+              ],
+              "returns": "AddressReport"
+            }
+          ],
+          "fields": []
+        }
+      ],
+      "functions": []
+    },
+    {
+      "path": "app/sources/ethereum_etherscan_html.py",
+      "classes": [
+        {
+          "name": "EthereumEtherscanHtmlSource",
+          "line": 17,
+          "methods": [
+            {
+              "name": "__init__",
+              "line": 21,
+              "async": false,
+              "parameters": [
+                "self",
+                "timeout_seconds"
+              ],
+              "returns": null
+            },
+            {
+              "name": "fetch",
+              "line": 24,
+              "async": true,
+              "parameters": [
+                "self",
+                "address"
+              ],
+              "returns": "AddressReport"
+            }
+          ],
+          "fields": []
+        }
+      ],
+      "functions": []
+    },
+    {
+      "path": "app/sources/ethereum_ethplorer.py",
+      "classes": [
+        {
+          "name": "EthereumEthplorerSource",
+          "line": 18,
+          "methods": [
+            {
+              "name": "__init__",
+              "line": 22,
+              "async": false,
+              "parameters": [
+                "self",
+                "timeout_seconds"
+              ],
+              "returns": null
+            },
+            {
+              "name": "fetch",
+              "line": 28,
+              "async": true,
+              "parameters": [
+                "self",
+                "address"
+              ],
+              "returns": "AddressReport"
+            }
+          ],
+          "fields": []
+        }
+      ],
+      "functions": []
+    },
+    {
+      "path": "app/sources/ethereum_labels.py",
+      "classes": [
+        {
+          "name": "EthereumLabelsSource",
+          "line": 13,
+          "methods": [
+            {
+              "name": "__init__",
+              "line": 17,
+              "async": false,
+              "parameters": [
+                "self",
+                "timeout_seconds"
+              ],
+              "returns": null
+            },
+            {
+              "name": "fetch",
+              "line": 28,
+              "async": true,
+              "parameters": [
+                "self",
+                "address"
+              ],
+              "returns": "AddressReport"
+            }
+          ],
+          "fields": []
+        }
+      ],
+      "functions": []
+    },
+    {
+      "path": "app/sources/evm_blockscout.py",
+      "classes": [
+        {
+          "name": "EvmBlockscoutSource",
+          "line": 89,
+          "methods": [
+            {
+              "name": "__init__",
+              "line": 90,
+              "async": false,
+              "parameters": [
+                "self",
+                "timeout_seconds",
+                "chain"
+              ],
+              "returns": null
+            },
+            {
+              "name": "fetch",
+              "line": 99,
+              "async": true,
+              "parameters": [
+                "self",
+                "address"
+              ],
+              "returns": "AddressReport"
+            }
+          ],
+          "fields": []
+        }
+      ],
+      "functions": [
+        {
+          "name": "reconcile_blockscout_observations",
+          "line": 503,
+          "async": false,
+          "parameters": [
+            "report"
+          ],
+          "returns": null
+        }
+      ]
+    },
+    {
+      "path": "app/sources/evm_rpc.py",
+      "classes": [
+        {
+          "name": "EvmRpcBalanceSource",
+          "line": 12,
+          "methods": [
+            {
+              "name": "__init__",
+              "line": 19,
+              "async": false,
+              "parameters": [
+                "self",
+                "timeout_seconds"
+              ],
+              "returns": null
+            },
+            {
+              "name": "fetch",
+              "line": 22,
+              "async": true,
+              "parameters": [
+                "self",
+                "address"
+              ],
+              "returns": "AddressReport"
+            }
+          ],
+          "fields": [
+            "name",
+            "chain",
+            "asset",
+            "rpc_url",
+            "explorer_url"
+          ]
+        },
+        {
+          "name": "EthereumRpcSource",
+          "line": 100,
+          "methods": [],
+          "fields": []
+        },
+        {
+          "name": "BscRpcSource",
+          "line": 108,
+          "methods": [],
+          "fields": []
+        },
+        {
+          "name": "PolygonRpcSource",
+          "line": 116,
+          "methods": [],
+          "fields": []
+        },
+        {
+          "name": "ArbitrumRpcSource",
+          "line": 124,
+          "methods": [],
+          "fields": []
+        },
+        {
+          "name": "OptimismRpcSource",
+          "line": 132,
+          "methods": [],
+          "fields": []
+        },
+        {
+          "name": "AvalancheRpcSource",
+          "line": 140,
+          "methods": [],
+          "fields": []
+        }
+      ],
+      "functions": []
+    },
+    {
+      "path": "app/sources/evm_scans_html.py",
+      "classes": [
+        {
+          "name": "BscScanHtmlSource",
+          "line": 62,
+          "methods": [],
+          "fields": []
+        },
+        {
+          "name": "PolygonScanHtmlSource",
+          "line": 69,
+          "methods": [],
+          "fields": []
+        },
+        {
+          "name": "ArbiscanHtmlSource",
+          "line": 76,
+          "methods": [],
+          "fields": []
+        },
+        {
+          "name": "OptimisticEtherscanHtmlSource",
+          "line": 83,
+          "methods": [],
+          "fields": []
+        },
+        {
+          "name": "SnowtraceHtmlSource",
+          "line": 90,
+          "methods": [],
+          "fields": []
+        }
+      ],
+      "functions": []
+    },
+    {
+      "path": "app/sources/fragment.py",
+      "classes": [
+        {
+          "name": "FragmentPublicSource",
+          "line": 16,
+          "methods": [
+            {
+              "name": "__init__",
+              "line": 20,
+              "async": false,
+              "parameters": [
+                "self",
+                "timeout_seconds"
+              ],
+              "returns": null
+            },
+            {
+              "name": "fetch",
+              "line": 23,
+              "async": true,
+              "parameters": [
+                "self",
+                "address"
+              ],
+              "returns": "AddressReport"
+            }
+          ],
+          "fields": []
+        }
+      ],
+      "functions": []
+    },
+    {
+      "path": "app/sources/manager.py",
+      "classes": [
+        {
+          "name": "SourcePlan",
+          "line": 8,
+          "methods": [],
+          "fields": [
+            "name",
+            "priority",
+            "timeout",
+            "retries",
+            "health_score",
+            "parsing_confidence",
+            "fallback_role",
+            "last_success",
+            "last_fail",
+            "fail_count",
+            "enabled",
+            "recovery_seconds",
+            "half_open"
+          ]
+        },
+        {
+          "name": "SourceManager",
+          "line": 24,
+          "methods": [
+            {
+              "name": "__init__",
+              "line": 25,
+              "async": false,
+              "parameters": [
+                "self",
+                "plans"
+              ],
+              "returns": null
+            },
+            {
+              "name": "plan",
+              "line": 28,
+              "async": false,
+              "parameters": [
+                "self",
+                "name",
+                "default_timeout"
+              ],
+              "returns": "SourcePlan"
+            },
+            {
+              "name": "timeout",
+              "line": 35,
+              "async": false,
+              "parameters": [
+                "self",
+                "name",
+                "default_timeout"
+              ],
+              "returns": "float"
+            },
+            {
+              "name": "retries",
+              "line": 38,
+              "async": false,
+              "parameters": [
+                "self",
+                "name",
+                "default_timeout"
+              ],
+              "returns": "int"
+            },
+            {
+              "name": "priority",
+              "line": 41,
+              "async": false,
+              "parameters": [
+                "self",
+                "name"
+              ],
+              "returns": "int"
+            },
+            {
+              "name": "should_run",
+              "line": 44,
+              "async": false,
+              "parameters": [
+                "self",
+                "name",
+                "default_timeout"
+              ],
+              "returns": "bool"
+            },
+            {
+              "name": "record_success",
+              "line": 54,
+              "async": false,
+              "parameters": [
+                "self",
+                "name",
+                "parsing_confidence"
+              ],
+              "returns": "None"
+            },
+            {
+              "name": "record_fail",
+              "line": 64,
+              "async": false,
+              "parameters": [
+                "self",
+                "name"
+              ],
+              "returns": "None"
+            },
+            {
+              "name": "details",
+              "line": 73,
+              "async": false,
+              "parameters": [
+                "self",
+                "name",
+                "default_timeout"
+              ],
+              "returns": "str"
+            }
+          ],
+          "fields": []
+        }
+      ],
+      "functions": [
+        {
+          "name": "build_default_source_manager",
+          "line": 83,
+          "async": false,
+          "parameters": [],
+          "returns": "SourceManager"
+        }
+      ]
+    },
+    {
+      "path": "app/sources/pagination.py",
+      "classes": [],
+      "functions": [
+        {
+          "name": "row_hash",
+          "line": 11,
+          "async": false,
+          "parameters": [
+            "row"
+          ],
+          "returns": null
+        },
+        {
+          "name": "operation_key",
+          "line": 21,
+          "async": false,
+          "parameters": [
+            "stream",
+            "row"
+          ],
+          "returns": null
+        },
+        {
+          "name": "pages",
+          "line": 40,
+          "async": true,
+          "parameters": [
+            "source",
+            "out",
+            "stream",
+            "fetch",
+            "rows",
+            "advance",
+            "page_size",
+            "adjust_offset",
+            "legacy_pages"
+          ],
+          "returns": null
+        }
+      ]
+    },
+    {
+      "path": "app/sources/public_context_http.py",
+      "classes": [],
+      "functions": [
+        {
+          "name": "public_json",
+          "line": 36,
+          "async": true,
+          "parameters": [
+            "client",
+            "method",
+            "url",
+            "json",
+            "params",
+            "max_bytes",
+            "cache_ttl",
+            "with_metadata",
+            "allow_list",
+            "user_agent"
+          ],
+          "returns": null
+        }
+      ]
+    },
+    {
+      "path": "app/sources/registry.py",
+      "classes": [
+        {
+          "name": "SourceInfo",
+          "line": 7,
+          "methods": [],
+          "fields": [
+            "name",
+            "chains",
+            "source_type",
+            "reliability",
+            "rate_limit",
+            "capabilities"
+          ]
+        }
+      ],
+      "functions": []
+    },
+    {
+      "path": "app/sources/risk_cryptoscamdb.py",
+      "classes": [
+        {
+          "name": "CryptoScamDbSource",
+          "line": 10,
+          "methods": [
+            {
+              "name": "__init__",
+              "line": 14,
+              "async": false,
+              "parameters": [
+                "self",
+                "timeout_seconds"
+              ],
+              "returns": null
+            },
+            {
+              "name": "fetch",
+              "line": 17,
+              "async": true,
+              "parameters": [
+                "self",
+                "address"
+              ],
+              "returns": "AddressReport"
+            }
+          ],
+          "fields": []
+        }
+      ],
+      "functions": []
+    },
+    {
+      "path": "app/sources/solana.py",
+      "classes": [
+        {
+          "name": "SolscanPublicApiSource",
+          "line": 203,
+          "methods": [
+            {
+              "name": "__init__",
+              "line": 207,
+              "async": false,
+              "parameters": [
+                "self",
+                "timeout_seconds"
+              ],
+              "returns": null
+            },
+            {
+              "name": "fetch",
+              "line": 210,
+              "async": true,
+              "parameters": [
+                "self",
+                "address"
+              ],
+              "returns": "AddressReport"
+            }
+          ],
+          "fields": []
+        },
+        {
+          "name": "SolanaRpcSource",
+          "line": 234,
+          "methods": [
+            {
+              "name": "__init__",
+              "line": 238,
+              "async": false,
+              "parameters": [
+                "self",
+                "timeout_seconds",
+                "rpc_url"
+              ],
+              "returns": null
+            },
+            {
+              "name": "fetch",
+              "line": 242,
+              "async": true,
+              "parameters": [
+                "self",
+                "address"
+              ],
+              "returns": "AddressReport"
+            }
+          ],
+          "fields": []
+        }
+      ],
+      "functions": []
+    },
+    {
+      "path": "app/sources/telegram_identity.py",
+      "classes": [
+        {
+          "name": "TelegramIdentitySource",
+          "line": 23,
+          "methods": [
+            {
+              "name": "__init__",
+              "line": 27,
+              "async": false,
+              "parameters": [
+                "self",
+                "timeout_seconds"
+              ],
+              "returns": null
+            },
+            {
+              "name": "fetch",
+              "line": 30,
+              "async": true,
+              "parameters": [
+                "self",
+                "address"
+              ],
+              "returns": "AddressReport"
+            }
+          ],
+          "fields": []
+        }
+      ],
+      "functions": []
+    },
+    {
+      "path": "app/sources/ton.py",
+      "classes": [],
+      "functions": []
+    },
+    {
+      "path": "app/sources/ton_public_pages.py",
+      "classes": [
+        {
+          "name": "TonPublicPageSource",
+          "line": 30,
+          "methods": [
+            {
+              "name": "__init__",
+              "line": 35,
+              "async": false,
+              "parameters": [
+                "self",
+                "timeout_seconds"
+              ],
+              "returns": null
+            },
+            {
+              "name": "fetch",
+              "line": 38,
+              "async": true,
+              "parameters": [
+                "self",
+                "address"
+              ],
+              "returns": "AddressReport"
+            }
+          ],
+          "fields": [
+            "base_url",
+            "page_kind"
+          ]
+        },
+        {
+          "name": "TonviewerPublicSource",
+          "line": 139,
+          "methods": [
+            {
+              "name": "__init__",
+              "line": 144,
+              "async": false,
+              "parameters": [
+                "self",
+                "timeout_seconds"
+              ],
+              "returns": null
+            },
+            {
+              "name": "fetch",
+              "line": 151,
+              "async": true,
+              "parameters": [
+                "self",
+                "address"
+              ],
+              "returns": "AddressReport"
+            }
+          ],
+          "fields": []
+        },
+        {
+          "name": "TonscanPublicSource",
+          "line": 992,
+          "methods": [],
+          "fields": []
+        },
+        {
+          "name": "DtonPublicSource",
+          "line": 998,
+          "methods": [],
+          "fields": []
+        },
+        {
+          "name": "GetgemsPublicSource",
+          "line": 1004,
+          "methods": [
+            {
+              "name": "__init__",
+              "line": 1008,
+              "async": false,
+              "parameters": [
+                "self",
+                "timeout_seconds"
+              ],
+              "returns": null
+            },
+            {
+              "name": "fetch",
+              "line": 1011,
+              "async": true,
+              "parameters": [
+                "self",
+                "address"
+              ],
+              "returns": "AddressReport"
+            }
+          ],
+          "fields": []
+        }
+      ],
+      "functions": []
+    },
+    {
+      "path": "app/sources/ton_tonapi.py",
+      "classes": [
+        {
+          "name": "TonApiSource",
+          "line": 22,
+          "methods": [
+            {
+              "name": "__init__",
+              "line": 26,
+              "async": false,
+              "parameters": [
+                "self",
+                "timeout_seconds"
+              ],
+              "returns": null
+            },
+            {
+              "name": "fetch",
+              "line": 154,
+              "async": true,
+              "parameters": [
+                "self",
+                "address"
+              ],
+              "returns": "AddressReport"
+            }
+          ],
+          "fields": []
+        }
+      ],
+      "functions": []
+    },
+    {
+      "path": "app/sources/ton_toncenter.py",
+      "classes": [
+        {
+          "name": "TonCenterSource",
+          "line": 20,
+          "methods": [
+            {
+              "name": "__init__",
+              "line": 24,
+              "async": false,
+              "parameters": [
+                "self",
+                "timeout_seconds"
+              ],
+              "returns": null
+            },
+            {
+              "name": "fetch",
+              "line": 118,
+              "async": true,
+              "parameters": [
+                "self",
+                "address"
+              ],
+              "returns": "AddressReport"
+            }
+          ],
+          "fields": []
+        }
+      ],
+      "functions": []
+    },
+    {
+      "path": "app/sources/ton_toncenter_v3.py",
+      "classes": [
+        {
+          "name": "TonCenterV3Source",
+          "line": 17,
+          "methods": [
+            {
+              "name": "__init__",
+              "line": 21,
+              "async": false,
+              "parameters": [
+                "self",
+                "timeout_seconds"
+              ],
+              "returns": null
+            },
+            {
+              "name": "fetch",
+              "line": 28,
+              "async": true,
+              "parameters": [
+                "self",
+                "address"
+              ],
+              "returns": "AddressReport"
+            }
+          ],
+          "fields": []
+        }
+      ],
+      "functions": []
+    },
+    {
+      "path": "app/sources/ton_tonconsole.py",
+      "classes": [
+        {
+          "name": "TonConsoleSource",
+          "line": 9,
+          "methods": [
+            {
+              "name": "fetch",
+              "line": 15,
+              "async": true,
+              "parameters": [
+                "self",
+                "address"
+              ],
+              "returns": "AddressReport"
+            }
+          ],
+          "fields": []
+        }
+      ],
+      "functions": []
+    },
+    {
+      "path": "app/sources/tron.py",
+      "classes": [],
+      "functions": []
+    },
+    {
+      "path": "app/sources/tron_trongrid.py",
+      "classes": [
+        {
+          "name": "TronGridSource",
+          "line": 81,
+          "methods": [
+            {
+              "name": "__init__",
+              "line": 85,
+              "async": false,
+              "parameters": [
+                "self",
+                "timeout_seconds"
+              ],
+              "returns": null
+            },
+            {
+              "name": "fetch",
+              "line": 93,
+              "async": true,
+              "parameters": [
+                "self",
+                "address"
+              ],
+              "returns": "AddressReport"
+            }
+          ],
+          "fields": []
+        }
+      ],
+      "functions": []
+    },
+    {
+      "path": "app/sources/tron_tronscan.py",
+      "classes": [
+        {
+          "name": "TronScanSource",
+          "line": 93,
+          "methods": [
+            {
+              "name": "__init__",
+              "line": 98,
+              "async": false,
+              "parameters": [
+                "self",
+                "timeout_seconds"
+              ],
+              "returns": null
+            },
+            {
+              "name": "fetch",
+              "line": 101,
+              "async": true,
+              "parameters": [
+                "self",
+                "address"
+              ],
+              "returns": "AddressReport"
+            }
+          ],
+          "fields": []
+        }
+      ],
+      "functions": []
+    },
+    {
+      "path": "app/sources/web3_identity.py",
+      "classes": [
+        {
+          "name": "LensPublicSource",
+          "line": 59,
+          "methods": [
+            {
+              "name": "__init__",
+              "line": 70,
+              "async": false,
+              "parameters": [
+                "self",
+                "timeout_seconds"
+              ],
+              "returns": null
+            },
+            {
+              "name": "fetch",
+              "line": 72,
+              "async": true,
+              "parameters": [
+                "self",
+                "address"
+              ],
+              "returns": "AddressReport"
+            }
+          ],
+          "fields": []
+        }
+      ],
+      "functions": []
+    },
+    {
+      "path": "app/ton_attribution/__init__.py",
+      "classes": [],
+      "functions": []
+    },
+    {
+      "path": "app/ton_attribution/fingerprints.py",
+      "classes": [],
+      "functions": [
+        {
+          "name": "ordinary_code_hash",
+          "line": 28,
+          "async": false,
+          "parameters": [
+            "boc"
+          ],
+          "returns": "str"
+        }
+      ]
+    },
+    {
+      "path": "app/ton_attribution/models.py",
+      "classes": [
+        {
+          "name": "AttributionStatus",
+          "line": 12,
+          "methods": [],
+          "fields": []
+        },
+        {
+          "name": "ContractDescriptor",
+          "line": 19,
+          "methods": [],
+          "fields": [
+            "kind",
+            "code_hash",
+            "code_hashes",
+            "wallet_version",
+            "interfaces",
+            "status",
+            "evidence_ids"
+          ]
+        },
+        {
+          "name": "ServiceAttribution",
+          "line": 29,
+          "methods": [],
+          "fields": [
+            "attribution_id",
+            "service_id",
+            "name",
+            "category",
+            "status",
+            "method",
+            "reason",
+            "evidence_ids",
+            "source_url",
+            "observed_at",
+            "conflicts"
+          ]
+        },
+        {
+          "name": "AddressAttribution",
+          "line": 43,
+          "methods": [],
+          "fields": [
+            "address",
+            "account_status",
+            "account_type",
+            "contract",
+            "attributions",
+            "client_attribution",
+            "evidence_ids",
+            "conflicts",
+            "observed_at"
+          ]
+        },
+        {
+          "name": "AttributionEvidence",
+          "line": 56,
+          "methods": [],
+          "fields": [
+            "evidence_id",
+            "source",
+            "upstream",
+            "url",
+            "observed_at",
+            "relation",
+            "address",
+            "transaction_hash",
+            "observation_id",
+            "facts"
+          ]
+        }
+      ],
+      "functions": []
+    },
+    {
+      "path": "app/ton_attribution/registry.py",
+      "classes": [],
+      "functions": [
+        {
+          "name": "service_identity",
+          "line": 11,
+          "async": false,
+          "parameters": [
+            "name"
+          ],
+          "returns": "tuple[str, str]"
+        },
+        {
+          "name": "registry_by_address",
+          "line": 43,
+          "async": false,
+          "parameters": [],
+          "returns": "dict[str, list[dict[str, str]]]"
+        },
+        {
+          "name": "exact_registry_labels",
+          "line": 52,
+          "async": false,
+          "parameters": [
+            "address"
+          ],
+          "returns": "list[dict[str, str]]"
+        }
+      ]
+    },
+    {
+      "path": "app/ton_attribution/registry_snapshot.py",
+      "classes": [],
+      "functions": []
+    },
+    {
+      "path": "app/ton_attribution/relationships.py",
+      "classes": [],
+      "functions": [
+        {
+          "name": "analyze_ton_relationships",
+          "line": 111,
+          "async": false,
+          "parameters": [
+            "report",
+            "intelligence",
+            "max_records",
+            "deadline"
+          ],
+          "returns": "dict"
+        }
+      ]
+    },
+    {
+      "path": "app/ton_attribution/service.py",
+      "classes": [],
+      "functions": [
+        {
+          "name": "probe_ton_account",
+          "line": 357,
+          "async": true,
+          "parameters": [
+            "address",
+            "deadline",
+            "progress",
+            "providers",
+            "max_requests"
+          ],
+          "returns": "dict"
+        },
+        {
+          "name": "enrich_ton_service_intelligence",
+          "line": 430,
+          "async": true,
+          "parameters": [
+            "report",
+            "deadline",
+            "max_counterparties",
+            "max_requests",
+            "progress",
+            "providers",
+            "initial_account"
+          ],
+          "returns": "dict"
+        }
+      ]
+    },
+    {
+      "path": "app/ton_nft/__init__.py",
+      "classes": [],
+      "functions": []
+    },
+    {
+      "path": "app/ton_nft/analytics.py",
+      "classes": [],
+      "functions": [
+        {
+          "name": "canonical_hash",
+          "line": 16,
+          "async": false,
+          "parameters": [
+            "value"
+          ],
+          "returns": "str | None"
+        },
+        {
+          "name": "event_identity",
+          "line": 36,
+          "async": false,
+          "parameters": [
+            "source",
+            "asset",
+            "kind",
+            "transaction_hash",
+            "trace_id",
+            "logical_time",
+            "action_index",
+            "message_hash",
+            "query_id",
+            "raw",
+            "occurrence"
+          ],
+          "returns": "str"
+        },
+        {
+          "name": "money_from_price",
+          "line": 62,
+          "async": false,
+          "parameters": [
+            "value",
+            "default_currency",
+            "default_decimals"
+          ],
+          "returns": "Money | None"
+        },
+        {
+          "name": "event_sort_key",
+          "line": 91,
+          "async": false,
+          "parameters": [
+            "event"
+          ],
+          "returns": "tuple"
+        },
+        {
+          "name": "merge_event",
+          "line": 99,
+          "async": false,
+          "parameters": [
+            "existing",
+            "incoming"
+          ],
+          "returns": "NFTEvent"
+        },
+        {
+          "name": "analyze_report",
+          "line": 112,
+          "async": false,
+          "parameters": [
+            "report",
+            "wallet"
+          ],
+          "returns": "None"
+        },
+        {
+          "name": "build_portfolio",
+          "line": 214,
+          "async": false,
+          "parameters": [
+            "report",
+            "wallet"
+          ],
+          "returns": "NFTPortfolio"
+        },
+        {
+          "name": "corroborate_events",
+          "line": 276,
+          "async": false,
+          "parameters": [
+            "events",
+            "assets"
+          ],
+          "returns": "list[NFTEvent]"
+        }
+      ]
+    },
+    {
+      "path": "app/ton_nft/discovery.py",
+      "classes": [
+        {
+          "name": "NormalizedQuery",
+          "line": 32,
+          "methods": [],
+          "fields": [
+            "original",
+            "value",
+            "kind",
+            "scope",
+            "public_url",
+            "gift_slug",
+            "gift_number"
+          ]
+        }
+      ],
+      "functions": [
+        {
+          "name": "normalize_nft_query",
+          "line": 42,
+          "async": false,
+          "parameters": [
+            "query"
+          ],
+          "returns": "NormalizedQuery"
+        },
+        {
+          "name": "is_nft_query",
+          "line": 100,
+          "async": false,
+          "parameters": [
+            "query"
+          ],
+          "returns": "bool"
+        },
+        {
+          "name": "registry_entry",
+          "line": 107,
+          "async": false,
+          "parameters": [
+            "address",
+            "registry"
+          ],
+          "returns": "tuple[str, dict] | None"
+        },
+        {
+          "name": "discover_named_asset",
+          "line": 117,
+          "async": true,
+          "parameters": [
+            "query",
+            "toncenter",
+            "tonapi",
+            "evidence",
+            "registry",
+            "max_pages",
+            "page_size",
+            "get_method"
+          ],
+          "returns": "DiscoveryResult"
+        }
+      ]
+    },
+    {
+      "path": "app/ton_nft/models.py",
+      "classes": [
+        {
+          "name": "Record",
+          "line": 15,
+          "methods": [],
+          "fields": []
+        },
+        {
+          "name": "VerificationStatus",
+          "line": 19,
+          "methods": [],
+          "fields": []
+        },
+        {
+          "name": "CoverageStatus",
+          "line": 27,
+          "methods": [],
+          "fields": []
+        },
+        {
+          "name": "InvestigationBudget",
+          "line": 36,
+          "methods": [
+            {
+              "name": "for_mode",
+              "line": 52,
+              "async": false,
+              "parameters": [
+                "cls",
+                "mode"
+              ],
+              "returns": "'InvestigationBudget'"
+            }
+          ],
+          "fields": [
+            "max_requests",
+            "max_pages",
+            "max_items",
+            "max_events",
+            "max_seconds",
+            "request_timeout",
+            "page_size",
+            "concurrency",
+            "requests_per_second",
+            "trace_depth",
+            "max_wallets",
+            "max_transaction_details",
+            "retries"
+          ]
+        },
+        {
+          "name": "IntelligenceEvidence",
+          "line": 62,
+          "methods": [],
+          "fields": [
+            "evidence_id",
+            "source",
+            "upstream",
+            "observation_id",
+            "relation",
+            "status",
+            "explanation",
+            "url",
+            "transaction_hash",
+            "logical_time",
+            "collected_at",
+            "confidence"
+          ]
+        },
+        {
+          "name": "SourceObservation",
+          "line": 77,
+          "methods": [],
+          "fields": [
+            "observation_id",
+            "source",
+            "upstream",
+            "endpoint",
+            "request_method",
+            "request_parameters",
+            "request_body",
+            "requested_at",
+            "collected_at",
+            "content_hash",
+            "status",
+            "raw",
+            "raw_ref",
+            "error"
+          ]
+        },
+        {
+          "name": "CollectionCoverage",
+          "line": 94,
+          "methods": [],
+          "fields": [
+            "scope",
+            "source",
+            "upstream",
+            "status",
+            "coverage_status",
+            "pages",
+            "records",
+            "unique_events",
+            "duplicate_records",
+            "oldest_timestamp",
+            "newest_timestamp",
+            "oldest_lt",
+            "newest_lt",
+            "next_cursor",
+            "limit",
+            "gap_reason",
+            "missing_ranges",
+            "complete",
+            "observation_ids",
+            "notes"
+          ]
+        },
+        {
+          "name": "NFTMetadataSnapshot",
+          "line": 117,
+          "methods": [],
+          "fields": [
+            "observed_at",
+            "source",
+            "observation_ids",
+            "uri",
+            "raw",
+            "normalized",
+            "content_boc",
+            "content_hash"
+          ]
+        },
+        {
+          "name": "NFTOwnershipAssertion",
+          "line": 128,
+          "methods": [],
+          "fields": [
+            "asset_address",
+            "owner_address",
+            "status",
+            "observed_at",
+            "logical_time",
+            "block_reference",
+            "evidence_ids",
+            "method",
+            "custodial",
+            "beneficial_owner",
+            "source",
+            "upstream",
+            "observation_ids"
+          ]
+        },
+        {
+          "name": "Money",
+          "line": 144,
+          "methods": [],
+          "fields": [
+            "currency",
+            "token_contract",
+            "base_units",
+            "decimals",
+            "amount"
+          ]
+        },
+        {
+          "name": "NFTEvent",
+          "line": 152,
+          "methods": [],
+          "fields": [
+            "event_id",
+            "asset_address",
+            "event_type",
+            "status",
+            "from_address",
+            "to_address",
+            "timestamp",
+            "transaction_hash",
+            "trace_id",
+            "logical_time",
+            "action_index",
+            "message_hash",
+            "query_id",
+            "money",
+            "fee",
+            "marketplace",
+            "marketplace_address",
+            "evidence_ids",
+            "observation_ids",
+            "provider_event_ids",
+            "verification",
+            "raw"
+          ]
+        },
+        {
+          "name": "NFTListing",
+          "line": 178,
+          "methods": [],
+          "fields": [
+            "asset_address",
+            "listing_id",
+            "status",
+            "price",
+            "seller_address",
+            "marketplace",
+            "marketplace_address",
+            "sale_contract",
+            "observed_at",
+            "evidence_ids",
+            "raw"
+          ]
+        },
+        {
+          "name": "NFTMarketObservation",
+          "line": 192,
+          "methods": [],
+          "fields": [
+            "kind",
+            "value",
+            "source",
+            "evidence_ids",
+            "raw"
+          ]
+        },
+        {
+          "name": "TelegramCollectible",
+          "line": 200,
+          "methods": [],
+          "fields": [
+            "asset_address",
+            "kind",
+            "username",
+            "public_url",
+            "collectible_id",
+            "gift_number",
+            "collection_verified",
+            "ownership_evidence_ids",
+            "assignment_status",
+            "assigned_entity",
+            "assignment_evidence_ids",
+            "identity_status",
+            "metadata_associations",
+            "gift_attributes",
+            "rarity",
+            "notes"
+          ]
+        },
+        {
+          "name": "NFTAsset",
+          "line": 219,
+          "methods": [],
+          "fields": [
+            "asset_id",
+            "address",
+            "collection_address",
+            "index",
+            "kind",
+            "name",
+            "description",
+            "image_url",
+            "thumbnail_url",
+            "animation_url",
+            "image_sources",
+            "dns",
+            "category_provenance",
+            "metadata_uri",
+            "attributes",
+            "metadata",
+            "contract_state",
+            "code_hash",
+            "data_hash",
+            "initialized",
+            "standard",
+            "standard_status",
+            "collection_status",
+            "ownership",
+            "current_owner",
+            "current_owner_status",
+            "owner_corroboration",
+            "owner_account",
+            "event_ids",
+            "historical_owners",
+            "ownership_summary",
+            "listings",
+            "market_observations",
+            "last_confirmed_sale",
+            "telegram",
+            "evidence_ids",
+            "warnings",
+            "raw"
+          ]
+        },
+        {
+          "name": "NFTCollection",
+          "line": 260,
+          "methods": [],
+          "fields": [
+            "address",
+            "name",
+            "owner_address",
+            "next_item_index",
+            "verification",
+            "known_registry_kind",
+            "registry_source",
+            "metadata",
+            "content_boc",
+            "code_hash",
+            "evidence_ids",
+            "raw"
+          ]
+        },
+        {
+          "name": "NFTPortfolio",
+          "line": 275,
+          "methods": [],
+          "fields": [
+            "wallet_address",
+            "current_holdings",
+            "reported_holdings",
+            "historical_holdings",
+            "received_assets",
+            "sent_assets",
+            "by_collection",
+            "by_kind",
+            "counterparties",
+            "financial_totals",
+            "timeline",
+            "intersections",
+            "coverage_status",
+            "notes"
+          ]
+        },
+        {
+          "name": "DiscoveryCandidate",
+          "line": 292,
+          "methods": [],
+          "fields": [
+            "address",
+            "collection_address",
+            "index",
+            "reason",
+            "evidence_ids",
+            "verification"
+          ]
+        },
+        {
+          "name": "DiscoveryResult",
+          "line": 301,
+          "methods": [],
+          "fields": [
+            "normalized_query",
+            "query_kind",
+            "status",
+            "candidates",
+            "warnings"
+          ]
+        },
+        {
+          "name": "NFTIntelligenceReport",
+          "line": 309,
+          "methods": [],
+          "fields": [
+            "schema_version",
+            "investigation_id",
+            "query",
+            "mode",
+            "scope",
+            "created_at",
+            "updated_at",
+            "status",
+            "budget",
+            "discovery",
+            "input_resolution",
+            "assets",
+            "collections",
+            "events",
+            "evidence",
+            "observations",
+            "coverage",
+            "portfolio",
+            "signals",
+            "related_wallets",
+            "public_collectibles",
+            "errors",
+            "warnings",
+            "stats",
+            "checkpoints"
+          ]
+        }
+      ],
+      "functions": [
+        {
+          "name": "utcnow",
+          "line": 11,
+          "async": false,
+          "parameters": [],
+          "returns": "datetime"
+        }
+      ]
+    },
+    {
+      "path": "app/ton_nft/protocol.py",
+      "classes": [
+        {
+          "name": "Cell",
+          "line": 17,
+          "methods": [],
+          "fields": [
+            "data",
+            "bit_length",
+            "refs"
+          ]
+        }
+      ],
+      "functions": [
+        {
+          "name": "decode_boc",
+          "line": 23,
+          "async": false,
+          "parameters": [
+            "value"
+          ],
+          "returns": "Cell"
+        },
+        {
+          "name": "stack_int",
+          "line": 80,
+          "async": false,
+          "parameters": [
+            "entry"
+          ],
+          "returns": "int"
+        },
+        {
+          "name": "stack_boc",
+          "line": 88,
+          "async": false,
+          "parameters": [
+            "entry"
+          ],
+          "returns": "str"
+        },
+        {
+          "name": "stack_address",
+          "line": 104,
+          "async": false,
+          "parameters": [
+            "entry"
+          ],
+          "returns": "str | None"
+        },
+        {
+          "name": "content_uri",
+          "line": 119,
+          "async": false,
+          "parameters": [
+            "boc"
+          ],
+          "returns": "str | None"
+        },
+        {
+          "name": "nft_data",
+          "line": 139,
+          "async": false,
+          "parameters": [
+            "result"
+          ],
+          "returns": "dict[str, Any]"
+        },
+        {
+          "name": "collection_data",
+          "line": 148,
+          "async": false,
+          "parameters": [
+            "result"
+          ],
+          "returns": "dict[str, Any]"
+        },
+        {
+          "name": "ton_dns_item_index",
+          "line": 156,
+          "async": false,
+          "parameters": [
+            "domain"
+          ],
+          "returns": "int"
+        }
+      ]
+    },
+    {
+      "path": "app/ton_nft/providers.py",
+      "classes": [
+        {
+          "name": "BudgetExceeded",
+          "line": 34,
+          "methods": [],
+          "fields": []
+        },
+        {
+          "name": "ProviderError",
+          "line": 38,
+          "methods": [
+            {
+              "name": "__init__",
+              "line": 39,
+              "async": false,
+              "parameters": [
+                "self",
+                "source",
+                "message",
+                "status",
+                "observation_id",
+                "retry_after"
+              ],
+              "returns": null
+            }
+          ],
+          "fields": []
+        },
+        {
+          "name": "Payload",
+          "line": 47,
+          "methods": [],
+          "fields": [
+            "data",
+            "observation_id",
+            "source",
+            "upstream",
+            "endpoint"
+          ]
+        },
+        {
+          "name": "RequestController",
+          "line": 55,
+          "methods": [
+            {
+              "name": "__init__",
+              "line": 56,
+              "async": false,
+              "parameters": [
+                "self",
+                "budget",
+                "observe",
+                "progress"
+              ],
+              "returns": null
+            },
+            {
+              "name": "remaining",
+              "line": 66,
+              "async": false,
+              "parameters": [
+                "self"
+              ],
+              "returns": "float"
+            },
+            {
+              "name": "emit_progress",
+              "line": 69,
+              "async": false,
+              "parameters": [
+                "self",
+                "stage",
+                "**details"
+              ],
+              "returns": "None"
+            },
+            {
+              "name": "call",
+              "line": 75,
+              "async": true,
+              "parameters": [
+                "self",
+                "provider",
+                "path",
+                "params",
+                "body",
+                "fresh"
+              ],
+              "returns": "Payload"
+            }
+          ],
+          "fields": []
+        },
+        {
+          "name": "NFTProvider",
+          "line": 181,
+          "methods": [
+            {
+              "name": "__init__",
+              "line": 187,
+              "async": false,
+              "parameters": [
+                "self",
+                "controller",
+                "use_api_keys"
+              ],
+              "returns": null
+            },
+            {
+              "name": "request",
+              "line": 191,
+              "async": true,
+              "parameters": [
+                "self",
+                "path",
+                "params",
+                "body",
+                "timeout",
+                "retries",
+                "fresh"
+              ],
+              "returns": "dict"
+            },
+            {
+              "name": "headers",
+              "line": 201,
+              "async": false,
+              "parameters": [
+                "self"
+              ],
+              "returns": "dict[str, str]"
+            },
+            {
+              "name": "call",
+              "line": 204,
+              "async": true,
+              "parameters": [
+                "self",
+                "path",
+                "params",
+                "body",
+                "fresh"
+              ],
+              "returns": "Payload"
+            }
+          ],
+          "fields": [
+            "name",
+            "upstream",
+            "base_url",
+            "public_rate_limit"
+          ]
+        },
+        {
+          "name": "TonAPIProvider",
+          "line": 211,
+          "methods": [
+            {
+              "name": "headers",
+              "line": 216,
+              "async": false,
+              "parameters": [
+                "self"
+              ],
+              "returns": "dict[str, str]"
+            },
+            {
+              "name": "item",
+              "line": 222,
+              "async": true,
+              "parameters": [
+                "self",
+                "address",
+                "fresh"
+              ],
+              "returns": "Payload"
+            },
+            {
+              "name": "account",
+              "line": 225,
+              "async": true,
+              "parameters": [
+                "self",
+                "address",
+                "fresh"
+              ],
+              "returns": "Payload"
+            },
+            {
+              "name": "get_method",
+              "line": 229,
+              "async": true,
+              "parameters": [
+                "self",
+                "address",
+                "method",
+                "stack"
+              ],
+              "returns": "Payload"
+            },
+            {
+              "name": "collection",
+              "line": 247,
+              "async": true,
+              "parameters": [
+                "self",
+                "address"
+              ],
+              "returns": "Payload"
+            },
+            {
+              "name": "domain",
+              "line": 250,
+              "async": true,
+              "parameters": [
+                "self",
+                "domain"
+              ],
+              "returns": "Payload"
+            },
+            {
+              "name": "resolve_domain",
+              "line": 253,
+              "async": true,
+              "parameters": [
+                "self",
+                "domain"
+              ],
+              "returns": "Payload"
+            },
+            {
+              "name": "items",
+              "line": 256,
+              "async": true,
+              "parameters": [
+                "self",
+                "address",
+                "scope",
+                "offset",
+                "limit"
+              ],
+              "returns": "Payload"
+            },
+            {
+              "name": "operations",
+              "line": 260,
+              "async": true,
+              "parameters": [
+                "self",
+                "address",
+                "before_lt",
+                "limit"
+              ],
+              "returns": "Payload"
+            },
+            {
+              "name": "events",
+              "line": 266,
+              "async": true,
+              "parameters": [
+                "self",
+                "address",
+                "before_lt",
+                "limit"
+              ],
+              "returns": "Payload"
+            }
+          ],
+          "fields": []
+        },
+        {
+          "name": "ToncenterProvider",
+          "line": 273,
+          "methods": [
+            {
+              "name": "headers",
+              "line": 278,
+              "async": false,
+              "parameters": [
+                "self"
+              ],
+              "returns": "dict[str, str]"
+            },
+            {
+              "name": "domain",
+              "line": 284,
+              "async": true,
+              "parameters": [
+                "self",
+                "domain"
+              ],
+              "returns": "Payload"
+            },
+            {
+              "name": "item",
+              "line": 287,
+              "async": true,
+              "parameters": [
+                "self",
+                "address",
+                "fresh"
+              ],
+              "returns": "Payload"
+            },
+            {
+              "name": "collection",
+              "line": 290,
+              "async": true,
+              "parameters": [
+                "self",
+                "address"
+              ],
+              "returns": "Payload"
+            },
+            {
+              "name": "items",
+              "line": 293,
+              "async": true,
+              "parameters": [
+                "self",
+                "address",
+                "scope",
+                "offset",
+                "limit"
+              ],
+              "returns": "Payload"
+            },
+            {
+              "name": "transfers",
+              "line": 298,
+              "async": true,
+              "parameters": [
+                "self",
+                "address",
+                "scope",
+                "offset",
+                "limit"
+              ],
+              "returns": "Payload"
+            },
+            {
+              "name": "transaction",
+              "line": 302,
+              "async": true,
+              "parameters": [
+                "self",
+                "transaction_hash"
+              ],
+              "returns": "Payload"
+            },
+            {
+              "name": "sale_contract",
+              "line": 305,
+              "async": true,
+              "parameters": [
+                "self",
+                "address"
+              ],
+              "returns": "Payload"
+            },
+            {
+              "name": "get_method",
+              "line": 308,
+              "async": true,
+              "parameters": [
+                "self",
+                "address",
+                "method",
+                "stack"
+              ],
+              "returns": "Payload"
+            }
+          ],
+          "fields": []
+        },
+        {
+          "name": "TelegramPublicProvider",
+          "line": 321,
+          "methods": [
+            {
+              "name": "request",
+              "line": 326,
+              "async": true,
+              "parameters": [
+                "self",
+                "path",
+                "params",
+                "body",
+                "timeout",
+                "retries",
+                "fresh"
+              ],
+              "returns": "dict"
+            },
+            {
+              "name": "gift",
+              "line": 344,
+              "async": true,
+              "parameters": [
+                "self",
+                "slug",
+                "number"
+              ],
+              "returns": "Payload"
+            }
+          ],
+          "fields": []
+        }
+      ],
+      "functions": [
+        {
+          "name": "redact",
+          "line": 30,
+          "async": false,
+          "parameters": [
+            "value"
+          ],
+          "returns": "Any"
+        }
+      ]
+    },
+    {
+      "path": "app/ton_nft/service.py",
+      "classes": [
+        {
+          "name": "NFTInvestigator",
+          "line": 44,
+          "methods": [
+            {
+              "name": "__init__",
+              "line": 45,
+              "async": false,
+              "parameters": [
+                "self",
+                "report",
+                "store",
+                "providers",
+                "incremental",
+                "use_api_keys",
+                "registry",
+                "on_target_resolved",
+                "on_progress",
+                "priority_scheduling",
+                "checkpoint_interval_seconds",
+                "continuous",
+                "on_checkpoint"
+              ],
+              "returns": null
+            },
+            {
+              "name": "provider_progress",
+              "line": 105,
+              "async": false,
+              "parameters": [
+                "self",
+                "event"
+              ],
+              "returns": "None"
+            },
+            {
+              "name": "progress",
+              "line": 114,
+              "async": false,
+              "parameters": [
+                "self",
+                "phase",
+                "status",
+                "**details"
+              ],
+              "returns": "None"
+            },
+            {
+              "name": "notify_target_resolved",
+              "line": 122,
+              "async": true,
+              "parameters": [
+                "self",
+                "wallet"
+              ],
+              "returns": "None"
+            },
+            {
+              "name": "observe",
+              "line": 148,
+              "async": false,
+              "parameters": [
+                "self",
+                "observation"
+              ],
+              "returns": "None"
+            },
+            {
+              "name": "evidence",
+              "line": 155,
+              "async": false,
+              "parameters": [
+                "self",
+                "payload",
+                "relation",
+                "explanation",
+                "status",
+                "transaction_hash",
+                "logical_time"
+              ],
+              "returns": "str"
+            },
+            {
+              "name": "optional",
+              "line": 169,
+              "async": true,
+              "parameters": [
+                "self",
+                "awaitable",
+                "purpose"
+              ],
+              "returns": "Payload | None"
+            },
+            {
+              "name": "get_method",
+              "line": 184,
+              "async": true,
+              "parameters": [
+                "self",
+                "address",
+                "method",
+                "stack"
+              ],
+              "returns": "Payload | None"
+            },
+            {
+              "name": "snapshot",
+              "line": 192,
+              "async": false,
+              "parameters": [
+                "self",
+                "force"
+              ],
+              "returns": "None"
+            },
+            {
+              "name": "notify_checkpoint",
+              "line": 210,
+              "async": true,
+              "parameters": [
+                "self",
+                "force"
+              ],
+              "returns": null
+            },
+            {
+              "name": "drain_priority_streams",
+              "line": 217,
+              "async": true,
+              "parameters": [
+                "self"
+              ],
+              "returns": null
+            },
+            {
+              "name": "defer_asset_enrichment",
+              "line": 245,
+              "async": false,
+              "parameters": [
+                "self",
+                "address",
+                "payload"
+              ],
+              "returns": "None"
+            },
+            {
+              "name": "upsert_item",
+              "line": 266,
+              "async": false,
+              "parameters": [
+                "self",
+                "row",
+                "payload",
+                "current"
+              ],
+              "returns": "NFTAsset | None"
+            },
+            {
+              "name": "inspect_item",
+              "line": 378,
+              "async": true,
+              "parameters": [
+                "self",
+                "address",
+                "row",
+                "payload"
+              ],
+              "returns": "NFTAsset | None"
+            },
+            {
+              "name": "corroborate_owner",
+              "line": 464,
+              "async": false,
+              "parameters": [
+                "self",
+                "asset"
+              ],
+              "returns": "None"
+            },
+            {
+              "name": "inspect_owner_account",
+              "line": 482,
+              "async": true,
+              "parameters": [
+                "self",
+                "asset"
+              ],
+              "returns": "None"
+            },
+            {
+              "name": "enrich_market_contracts",
+              "line": 503,
+              "async": true,
+              "parameters": [
+                "self",
+                "asset"
+              ],
+              "returns": "None"
+            },
+            {
+              "name": "inspect_collection",
+              "line": 523,
+              "async": true,
+              "parameters": [
+                "self",
+                "address"
+              ],
+              "returns": "NFTCollection"
+            },
+            {
+              "name": "enrich_domain_metadata",
+              "line": 563,
+              "async": true,
+              "parameters": [
+                "self",
+                "asset"
+              ],
+              "returns": "None"
+            },
+            {
+              "name": "classify_collectible",
+              "line": 581,
+              "async": false,
+              "parameters": [
+                "self",
+                "asset"
+              ],
+              "returns": "None"
+            },
+            {
+              "name": "add_event",
+              "line": 630,
+              "async": false,
+              "parameters": [
+                "self",
+                "event"
+              ],
+              "returns": "None"
+            },
+            {
+              "name": "parse_transfer",
+              "line": 640,
+              "async": false,
+              "parameters": [
+                "self",
+                "row",
+                "payload",
+                "occurrence"
+              ],
+              "returns": "None"
+            },
+            {
+              "name": "parse_operation",
+              "line": 663,
+              "async": false,
+              "parameters": [
+                "self",
+                "row",
+                "payload",
+                "occurrence"
+              ],
+              "returns": "None"
+            },
+            {
+              "name": "parse_action_event",
+              "line": 682,
+              "async": false,
+              "parameters": [
+                "self",
+                "row",
+                "payload",
+                "occurrence",
+                "item_context"
+              ],
+              "returns": "None"
+            },
+            {
+              "name": "coverage",
+              "line": 743,
+              "async": false,
+              "parameters": [
+                "self",
+                "stream",
+                "provider"
+              ],
+              "returns": "CollectionCoverage"
+            },
+            {
+              "name": "page_stream",
+              "line": 754,
+              "async": true,
+              "parameters": [
+                "self",
+                "stream",
+                "provider",
+                "fetch",
+                "row_key",
+                "parser",
+                "cursor_kind"
+              ],
+              "returns": "None"
+            },
+            {
+              "name": "history",
+              "line": 895,
+              "async": true,
+              "parameters": [
+                "self",
+                "address",
+                "scope"
+              ],
+              "returns": "None"
+            },
+            {
+              "name": "inventory",
+              "line": 910,
+              "async": true,
+              "parameters": [
+                "self",
+                "address",
+                "scope"
+              ],
+              "returns": "None"
+            },
+            {
+              "name": "resolve_address_scope",
+              "line": 916,
+              "async": true,
+              "parameters": [
+                "self",
+                "query",
+                "forced"
+              ],
+              "returns": "str"
+            },
+            {
+              "name": "run",
+              "line": 945,
+              "async": true,
+              "parameters": [
+                "self",
+                "query",
+                "scope"
+              ],
+              "returns": "None"
+            },
+            {
+              "name": "primary_owner_inventory",
+              "line": 1100,
+              "async": true,
+              "parameters": [
+                "self"
+              ],
+              "returns": "str | None"
+            },
+            {
+              "name": "public_gift",
+              "line": 1112,
+              "async": true,
+              "parameters": [
+                "self",
+                "query"
+              ],
+              "returns": "list[DiscoveryCandidate]"
+            },
+            {
+              "name": "trace_related_wallets",
+              "line": 1159,
+              "async": true,
+              "parameters": [
+                "self"
+              ],
+              "returns": "None"
+            },
+            {
+              "name": "enrich_transactions",
+              "line": 1182,
+              "async": true,
+              "parameters": [
+                "self",
+                "max_per_turn"
+              ],
+              "returns": "None"
+            }
+          ],
+          "fields": []
+        }
+      ],
+      "functions": [
+        {
+          "name": "investigate_ton_nft",
+          "line": 1262,
+          "async": true,
+          "parameters": [
+            "query",
+            "mode",
+            "scope",
+            "budget",
+            "investigation_id",
+            "resume",
+            "store_path",
+            "providers",
+            "incremental",
+            "use_api_keys",
+            "registry",
+            "on_target_resolved",
+            "on_progress",
+            "priority_scheduling",
+            "checkpoint_interval_seconds",
+            "continuous",
+            "on_checkpoint",
+            "_resume_report"
+          ],
+          "returns": "NFTIntelligenceReport"
+        },
+        {
+          "name": "resolve_verified_nft_owner",
+          "line": 1352,
+          "async": false,
+          "parameters": [
+            "report"
+          ],
+          "returns": "dict[str, Any] | None"
+        },
+        {
+          "name": "report_to_address_report",
+          "line": 1397,
+          "async": false,
+          "parameters": [
+            "report",
+            "include_owner_snapshot"
+          ],
+          "returns": null
+        },
+        {
+          "name": "attach_nft_intelligence",
+          "line": 1660,
+          "async": false,
+          "parameters": [
+            "existing",
+            "report"
+          ],
+          "returns": null
+        }
+      ]
+    },
+    {
+      "path": "app/ton_nft/storage.py",
+      "classes": [
+        {
+          "name": "InvestigationStore",
+          "line": 139,
+          "methods": [
+            {
+              "name": "__init__",
+              "line": 146,
+              "async": false,
+              "parameters": [
+                "self",
+                "path"
+              ],
+              "returns": null
+            },
+            {
+              "name": "close",
+              "line": 172,
+              "async": false,
+              "parameters": [
+                "self"
+              ],
+              "returns": "None"
+            },
+            {
+              "name": "save_observation",
+              "line": 175,
+              "async": false,
+              "parameters": [
+                "self",
+                "investigation_id",
+                "observation"
+              ],
+              "returns": "str"
+            },
+            {
+              "name": "observation",
+              "line": 183,
+              "async": false,
+              "parameters": [
+                "self",
+                "investigation_id",
+                "observation_id"
+              ],
+              "returns": "SourceObservation"
+            },
+            {
+              "name": "save_snapshot",
+              "line": 226,
+              "async": false,
+              "parameters": [
+                "self",
+                "report"
+              ],
+              "returns": "None"
+            },
+            {
+              "name": "load_snapshot",
+              "line": 256,
+              "async": false,
+              "parameters": [
+                "self",
+                "investigation_id",
+                "include_owner",
+                "owner_exclude",
+                "detach_owner"
+              ],
+              "returns": "NFTIntelligenceReport"
+            },
+            {
+              "name": "find_intersections",
+              "line": 289,
+              "async": false,
+              "parameters": [
+                "self",
+                "wallet",
+                "asset_addresses",
+                "exclude_id"
+              ],
+              "returns": "list[dict[str, Any]]"
+            }
+          ],
+          "fields": []
+        }
+      ],
+      "functions": [
+        {
+          "name": "decode_owner_snapshot",
+          "line": 79,
+          "async": false,
+          "parameters": [
+            "owner_json",
+            "expected_sha256",
+            "include_owner"
+          ],
+          "returns": "dict | None"
+        },
+        {
+          "name": "validate_investigation_id",
+          "line": 130,
+          "async": false,
+          "parameters": [
+            "value"
+          ],
+          "returns": "str"
+        },
+        {
+          "name": "load_investigation",
+          "line": 305,
+          "async": false,
+          "parameters": [
+            "investigation_id",
+            "store_path"
+          ],
+          "returns": "NFTIntelligenceReport"
+        },
+        {
+          "name": "content_hash",
+          "line": 313,
+          "async": false,
+          "parameters": [
+            "value"
+          ],
+          "returns": "str"
+        }
+      ]
+    },
+    {
+      "path": "app/utils/__init__.py",
+      "classes": [],
+      "functions": []
+    },
+    {
+      "path": "app/utils/async_tasks.py",
+      "classes": [],
+      "functions": [
+        {
+          "name": "owned_thread_call",
+          "line": 6,
+          "async": true,
+          "parameters": [
+            "function",
+            "*args",
+            "**kwargs"
+          ],
+          "returns": null
+        }
+      ]
+    },
+    {
+      "path": "app/utils/detect.py",
+      "classes": [],
+      "functions": [
+        {
+          "name": "is_bitcoin_address",
+          "line": 116,
+          "async": false,
+          "parameters": [
+            "address"
+          ],
+          "returns": "bool"
+        },
+        {
+          "name": "looks_like_bitcoin_address",
+          "line": 139,
+          "async": false,
+          "parameters": [
+            "address"
+          ],
+          "returns": "bool"
+        },
+        {
+          "name": "looks_like_dogecoin_address",
+          "line": 144,
+          "async": false,
+          "parameters": [
+            "address"
+          ],
+          "returns": "bool"
+        },
+        {
+          "name": "is_dogecoin_address",
+          "line": 148,
+          "async": false,
+          "parameters": [
+            "address"
+          ],
+          "returns": "bool"
+        },
+        {
+          "name": "looks_like_tron_address",
+          "line": 153,
+          "async": false,
+          "parameters": [
+            "address"
+          ],
+          "returns": "bool"
+        },
+        {
+          "name": "is_tron_address",
+          "line": 157,
+          "async": false,
+          "parameters": [
+            "address"
+          ],
+          "returns": "bool"
+        },
+        {
+          "name": "looks_like_solana_address",
+          "line": 161,
+          "async": false,
+          "parameters": [
+            "address"
+          ],
+          "returns": "bool"
+        },
+        {
+          "name": "is_solana_address",
+          "line": 172,
+          "async": false,
+          "parameters": [
+            "address"
+          ],
+          "returns": "bool"
+        },
+        {
+          "name": "detect_candidates",
+          "line": 178,
+          "async": false,
+          "parameters": [
+            "address"
+          ],
+          "returns": "list[Chain]"
+        }
+      ]
+    },
+    {
+      "path": "app/utils/event_identity.py",
+      "classes": [],
+      "functions": [
+        {
+          "name": "canonical_hash",
+          "line": 16,
+          "async": false,
+          "parameters": [
+            "value"
+          ],
+          "returns": "str"
+        },
+        {
+          "name": "address_key",
+          "line": 32,
+          "async": false,
+          "parameters": [
+            "chain",
+            "address"
+          ],
+          "returns": "str"
+        },
+        {
+          "name": "event_identity",
+          "line": 39,
+          "async": false,
+          "parameters": [
+            "item"
+          ],
+          "returns": "str"
+        },
+        {
+          "name": "observation",
+          "line": 85,
+          "async": false,
+          "parameters": [
+            "item"
+          ],
+          "returns": "dict"
+        },
+        {
+          "name": "merge_provenance",
+          "line": 177,
+          "async": false,
+          "parameters": [
+            "current",
+            "other"
+          ],
+          "returns": "None"
+        },
+        {
+          "name": "decimal_amount",
+          "line": 197,
+          "async": false,
+          "parameters": [
+            "item"
+          ],
+          "returns": "Decimal | None"
+        },
+        {
+          "name": "transaction_success",
+          "line": 208,
+          "async": false,
+          "parameters": [
+            "item"
+          ],
+          "returns": "bool | None"
+        }
+      ]
+    },
+    {
+      "path": "app/utils/http.py",
+      "classes": [
+        {
+          "name": "RequestBudgetExceeded",
+          "line": 76,
+          "methods": [],
+          "fields": []
+        }
+      ],
+      "functions": [
+        {
+          "name": "request_diagnostics",
+          "line": 50,
+          "async": false,
+          "parameters": [
+            "ledger"
+          ],
+          "returns": null
+        },
+        {
+          "name": "bounded_request_scope",
+          "line": 81,
+          "async": false,
+          "parameters": [
+            "max_requests"
+          ],
+          "returns": null
+        },
+        {
+          "name": "ton_public_rate_metrics",
+          "line": 164,
+          "async": false,
+          "parameters": [],
+          "returns": "dict"
+        },
+        {
+          "name": "retry_delay",
+          "line": 194,
+          "async": false,
+          "parameters": [
+            "response",
+            "attempt",
+            "retry_backoff",
+            "cap"
+          ],
+          "returns": "float"
+        },
+        {
+          "name": "http_error_message",
+          "line": 203,
+          "async": false,
+          "parameters": [
+            "exc"
+          ],
+          "returns": "str"
+        },
+        {
+          "name": "build_headers",
+          "line": 211,
+          "async": false,
+          "parameters": [],
+          "returns": "dict[str, str]"
+        },
+        {
+          "name": "create_async_client",
+          "line": 225,
+          "async": false,
+          "parameters": [
+            "timeout_seconds"
+          ],
+          "returns": "httpx.AsyncClient"
+        },
+        {
+          "name": "get_shared_client",
+          "line": 243,
+          "async": false,
+          "parameters": [
+            "timeout_seconds"
+          ],
+          "returns": "httpx.AsyncClient"
+        },
+        {
+          "name": "shared_async_client",
+          "line": 255,
+          "async": true,
+          "parameters": [
+            "timeout_seconds"
+          ],
+          "returns": null
+        },
+        {
+          "name": "close_shared_clients",
+          "line": 275,
+          "async": true,
+          "parameters": [],
+          "returns": "None"
+        },
+        {
+          "name": "request_json",
+          "line": 369,
+          "async": true,
+          "parameters": [
+            "client",
+            "method",
+            "url",
+            "params",
+            "json",
+            "data",
+            "headers",
+            "retries",
+            "retry_backoff",
+            "cache_ttl"
+          ],
+          "returns": "Any"
+        },
+        {
+          "name": "request_text",
+          "line": 438,
+          "async": true,
+          "parameters": [
+            "client",
+            "method",
+            "url",
+            "params",
+            "data",
+            "headers",
+            "retries",
+            "retry_backoff",
+            "cache_ttl"
+          ],
+          "returns": "str"
+        },
+        {
+          "name": "request_public_json",
+          "line": 490,
+          "async": true,
+          "parameters": [
+            "client",
+            "url",
+            "max_bytes",
+            "max_redirects",
+            "https_only"
+          ],
+          "returns": "Any"
+        },
+        {
+          "name": "fetch_json",
+          "line": 521,
+          "async": true,
+          "parameters": [
+            "timeout_seconds",
+            "url",
+            "params",
+            "retries"
+          ],
+          "returns": "Any"
+        },
+        {
+          "name": "fetch_text",
+          "line": 525,
+          "async": true,
+          "parameters": [
+            "timeout_seconds",
+            "url",
+            "params",
+            "retries"
+          ],
+          "returns": "str"
+        },
+        {
+          "name": "json_object",
+          "line": 529,
+          "async": false,
+          "parameters": [
+            "value"
+          ],
+          "returns": "dict"
+        },
+        {
+          "name": "json_list",
+          "line": 533,
+          "async": false,
+          "parameters": [
+            "value"
+          ],
+          "returns": "list"
+        }
+      ]
+    },
+    {
+      "path": "app/utils/keccak.py",
+      "classes": [],
+      "functions": [
+        {
+          "name": "keccak_256",
+          "line": 66,
+          "async": false,
+          "parameters": [
+            "data"
+          ],
+          "returns": "bytes"
+        }
+      ]
+    },
+    {
+      "path": "app/utils/logging_utils.py",
+      "classes": [],
+      "functions": [
+        {
+          "name": "setup_logging",
+          "line": 6,
+          "async": false,
+          "parameters": [
+            "level"
+          ],
+          "returns": "None"
+        }
+      ]
+    },
+    {
+      "path": "app/utils/public_context.py",
+      "classes": [],
+      "functions": [
+        {
+          "name": "scoped_public_context",
+          "line": 8,
+          "async": false,
+          "parameters": [
+            "context",
+            "source",
+            "chain",
+            "address"
+          ],
+          "returns": "dict"
+        },
+        {
+          "name": "merge_public_context",
+          "line": 19,
+          "async": false,
+          "parameters": [
+            "previous",
+            "fresh"
+          ],
+          "returns": "dict"
+        },
+        {
+          "name": "failed_public_context",
+          "line": 41,
+          "async": false,
+          "parameters": [
+            "source",
+            "chain",
+            "address",
+            "status"
+          ],
+          "returns": "dict"
+        },
+        {
+          "name": "has_public_claims",
+          "line": 49,
+          "async": false,
+          "parameters": [
+            "report",
+            "source"
+          ],
+          "returns": "bool"
+        }
+      ]
+    },
+    {
+      "path": "app/utils/public_history_cache.py",
+      "classes": [],
+      "functions": [
+        {
+          "name": "history_cache",
+          "line": 15,
+          "async": false,
+          "parameters": [
+            "path",
+            "progress"
+          ],
+          "returns": null
+        },
+        {
+          "name": "key_for",
+          "line": 24,
+          "async": false,
+          "parameters": [
+            "method",
+            "url",
+            "params",
+            "body",
+            "headers"
+          ],
+          "returns": null
+        },
+        {
+          "name": "connection",
+          "line": 37,
+          "async": false,
+          "parameters": [],
+          "returns": null
+        },
+        {
+          "name": "get",
+          "line": 44,
+          "async": false,
+          "parameters": [
+            "key",
+            "ttl"
+          ],
+          "returns": null
+        },
+        {
+          "name": "put",
+          "line": 60,
+          "async": false,
+          "parameters": [
+            "key",
+            "payload"
+          ],
+          "returns": null
+        }
+      ]
+    },
+    {
+      "path": "app/utils/security.py",
+      "classes": [],
+      "functions": [
+        {
+          "name": "sanitize_url",
+          "line": 71,
+          "async": false,
+          "parameters": [
+            "value"
+          ],
+          "returns": "str"
+        },
+        {
+          "name": "sanitize_observation",
+          "line": 88,
+          "async": false,
+          "parameters": [
+            "value"
+          ],
+          "returns": "Any"
+        },
+        {
+          "name": "portable_observation",
+          "line": 201,
+          "async": false,
+          "parameters": [
+            "value",
+            "max_depth"
+          ],
+          "returns": "Any"
+        },
+        {
+          "name": "safe_public_url",
+          "line": 234,
+          "async": false,
+          "parameters": [
+            "value",
+            "allow_ipfs"
+          ],
+          "returns": "str | None"
+        },
+        {
+          "name": "validate_public_url",
+          "line": 266,
+          "async": true,
+          "parameters": [
+            "value"
+          ],
+          "returns": "str"
+        }
+      ]
+    },
+    {
+      "path": "app/utils/telegram_identity.py",
+      "classes": [],
+      "functions": [
+        {
+          "name": "now_utc",
+          "line": 11,
+          "async": false,
+          "parameters": [],
+          "returns": "datetime"
+        },
+        {
+          "name": "merge_identity",
+          "line": 15,
+          "async": false,
+          "parameters": [
+            "report",
+            "identity"
+          ],
+          "returns": "TelegramIdentity"
+        },
+        {
+          "name": "add_evidence",
+          "line": 37,
+          "async": false,
+          "parameters": [
+            "identity",
+            "evidence"
+          ],
+          "returns": "None"
+        }
+      ]
+    },
+    {
+      "path": "app/utils/ton_assets.py",
+      "classes": [],
+      "functions": [
+        {
+          "name": "now_utc",
+          "line": 13,
+          "async": false,
+          "parameters": [],
+          "returns": "datetime"
+        },
+        {
+          "name": "classify_asset",
+          "line": 17,
+          "async": false,
+          "parameters": [
+            "name",
+            "collection",
+            "raw_type"
+          ],
+          "returns": "str"
+        },
+        {
+          "name": "image_url_from",
+          "line": 32,
+          "async": false,
+          "parameters": [
+            "value"
+          ],
+          "returns": "str | None"
+        },
+        {
+          "name": "animation_url_from",
+          "line": 57,
+          "async": false,
+          "parameters": [
+            "value"
+          ],
+          "returns": "str | None"
+        },
+        {
+          "name": "related_addresses",
+          "line": 68,
+          "async": false,
+          "parameters": [
+            "*values"
+          ],
+          "returns": "list[str]"
+        },
+        {
+          "name": "merge_asset",
+          "line": 83,
+          "async": false,
+          "parameters": [
+            "report",
+            "asset"
+          ],
+          "returns": "TonAsset"
+        },
+        {
+          "name": "add_asset_event",
+          "line": 143,
+          "async": false,
+          "parameters": [
+            "asset",
+            "event"
+          ],
+          "returns": "None"
+        },
+        {
+          "name": "asset_title",
+          "line": 174,
+          "async": false,
+          "parameters": [
+            "value",
+            "fallback"
+          ],
+          "returns": "str | None"
+        }
+      ]
+    },
+    {
+      "path": "app/utils/ton_normalize.py",
+      "classes": [],
+      "functions": [
+        {
+          "name": "parse_ton_address",
+          "line": 14,
+          "async": false,
+          "parameters": [
+            "value"
+          ],
+          "returns": "dict[str, Any] | None"
+        },
+        {
+          "name": "ton_address",
+          "line": 37,
+          "async": false,
+          "parameters": [
+            "value"
+          ],
+          "returns": "str | None"
+        },
+        {
+          "name": "ton_address_text",
+          "line": 62,
+          "async": false,
+          "parameters": [
+            "value"
+          ],
+          "returns": "str"
+        },
+        {
+          "name": "ton_text",
+          "line": 66,
+          "async": false,
+          "parameters": [
+            "value"
+          ],
+          "returns": "str | None"
+        },
+        {
+          "name": "ton_canonical_address",
+          "line": 79,
+          "async": false,
+          "parameters": [
+            "value"
+          ],
+          "returns": "str | None"
+        },
+        {
+          "name": "ton_amount_decimal",
+          "line": 87,
+          "async": false,
+          "parameters": [
+            "value",
+            "decimals"
+          ],
+          "returns": "Decimal | None"
+        },
+        {
+          "name": "ton_amount",
+          "line": 106,
+          "async": false,
+          "parameters": [
+            "value",
+            "decimals"
+          ],
+          "returns": "float | None"
+        },
+        {
+          "name": "ton_datetime",
+          "line": 119,
+          "async": false,
+          "parameters": [
+            "value"
+          ],
+          "returns": "datetime | None"
+        },
+        {
+          "name": "ton_direction",
+          "line": 126,
+          "async": false,
+          "parameters": [
+            "source",
+            "destination",
+            "target"
+          ],
+          "returns": "str"
+        }
+      ]
+    }
+  ]
+}
