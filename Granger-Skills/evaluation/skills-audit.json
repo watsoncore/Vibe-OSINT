@@ -1,0 +1,551 @@
+[
+  {
+    "id": "granger-telegram-export-analysis",
+    "category": "socmint",
+    "before": 3576,
+    "after": 877,
+    "method": "Сведи точный ключ чат+ID, сравни пересечения страниц и манифесты. Для ответа проверь родителя в том же чате. Пересылку связывай по forward_origin; ищи копии одной редакции до подсчётов. Для FunStat зафиксируй фактические колонки и фильтр.",
+    "sha256_v1.0": "2b411ad5dc0cf03073af57fe5b8f749df306dc838cca23323a2da14151fa1420",
+    "sha256_v1.1": "65a6398d6ce5942907fdbcea65f0f0d8ba13393c3410115001df020cb58d013b"
+  },
+  {
+    "id": "granger-conversation-structure-analysis",
+    "category": "socmint",
+    "before": 3280,
+    "after": 748,
+    "method": "Проверь, что у рёбер ответов есть родитель в namespace исходного чата. Храни явную кросс-ссылку и совпадение темы отдельными признаками; ищи корни, глубину и разрывы программно.",
+    "sha256_v1.0": "5a66b3e6aecf2f41d44b586d85485101382d995e8848816f11d7d6aed45f6364",
+    "sha256_v1.1": "b4db4b1dfe29e5d0eef23a4b32763ec7157df0aa7265cae57e721f53c1bdfd5e"
+  },
+  {
+    "id": "granger-community-interaction-analysis",
+    "category": "socmint",
+    "before": 3275,
+    "after": 690,
+    "method": "Сравни направленные частоты на число наблюдаемых публикаций; контроль — пересчёт без крупнейшего события и при равном охвате каналов.",
+    "sha256_v1.0": "90ab5c0d5e94be39e2f410886f2ad47ff6fbec2145cd826d3219f990a6fd63c4",
+    "sha256_v1.1": "15386adcfc1ec43cf778086153b64b7edb49091f49e6f188031821a3442b6029"
+  },
+  {
+    "id": "granger-temporal-activity-analysis",
+    "category": "socmint",
+    "before": 3242,
+    "after": 698,
+    "method": "Приведи время к UTC и локальным часам отдельно, раздели день недели и DST. Неполные дни исключи или учти экспозицию до теста смены режима.",
+    "sha256_v1.0": "6fffaae6ae049798fba456ee1164dd6d2ceff103eae5b1b47babc2dc6c23202c",
+    "sha256_v1.1": "8d284474b295a4626f57b77163fe19c726d3a68fde2cbf2d7675a096c03e77bb"
+  },
+  {
+    "id": "granger-topic-evolution",
+    "category": "socmint",
+    "before": 3273,
+    "after": 731,
+    "method": "Сравни доли на одной единице анализа и одном кодбуке. Перепроверь с объединёнными синонимами и на отложенных размеченных записях, измерь влияние перепечаток.",
+    "sha256_v1.0": "bfed4f3ad606f4d498da1d908c41f088ab69a3d5c6281cce0c9ac20f091230b1",
+    "sha256_v1.1": "c578229f9ba2a5f032df74e75d8fc3a15e0c37d2e8ba467bdee6781d02d544ff"
+  },
+  {
+    "id": "granger-communication-pattern-analysis",
+    "category": "socmint",
+    "before": 3263,
+    "after": 727,
+    "method": "Сгруппируй переходы по типу ветки и роли. Сравни задержки только для разрешённых reply ID и известных окон.",
+    "sha256_v1.0": "d36d0983f37077fd43ed4ced8069bb776211f461d449b65156e5bf22f8d63780",
+    "sha256_v1.1": "a55b08ff3b2e59f40b8718d1360e2f2ea91f1027ede9509c8fa2b7ba0914f0bf"
+  },
+  {
+    "id": "granger-public-narrative-correlation",
+    "category": "socmint",
+    "before": 3311,
+    "after": 810,
+    "method": "Построй цепь первоисточник → цитата → пересказ по URL и точной формулировке. Сведи копии в один корень. Сопоставь предикат, числовое ограничение, период и независимый способ получения данных.",
+    "sha256_v1.0": "7dc8d5ee0c8fb3b3cf3bb3845fa495534d738658949f731f01f2ad44adcb8727",
+    "sha256_v1.1": "deecf2b5d07e17247f647f16b0c09c39fec3f428e22fb83091801b6c5630b6ba"
+  },
+  {
+    "id": "granger-coordinated-activity-detection",
+    "category": "socmint",
+    "before": 3389,
+    "after": 762,
+    "method": "До подсчёта задай допустимый лаг, группы времени и контрольные дни. Считай эпизоды, вычти один общий первоисточник, сравни с контрольной синхронностью и отложенным событием.",
+    "sha256_v1.0": "ce366fd84ac0b1eb71c1b409c6941de9a8f44f8038d7aa7abed316a5eff4c4c6",
+    "sha256_v1.1": "f43faac3b4070bc5ab31945968885088d8831256c3c9700933a116903d1f27b5"
+  },
+  {
+    "id": "granger-cross-source-content-comparison",
+    "category": "socmint",
+    "before": 3275,
+    "after": 685,
+    "method": "Выровняй версии по абзацам и локаторам. Сверь числа, отрицания, единицы и атрибуцию; маркируй перемещение отдельно от новой редакции.",
+    "sha256_v1.0": "eac82f30afb4046ec9474949d9b20b109ee12a087e3c82d83001a659f90875e2",
+    "sha256_v1.1": "83102724bf2cbe5dc710d99ea968557bd25c5e0b7a3002f5ab436c0a296c65c6"
+  },
+  {
+    "id": "granger-socmint-contradiction-detection",
+    "category": "socmint",
+    "before": 3284,
+    "after": 728,
+    "method": "Разложи цитаты на объект, предикат, полярность, период, область и единицу. Сначала проверь, могут ли обе быть истинны при одинаковых определениях.",
+    "sha256_v1.0": "c1a579a67f69619a2f86b1a9ac511f1a2b3c4a00538b5f73e559a635f584a470",
+    "sha256_v1.1": "d4e428e9230576e766a0478196388d9f67de080e48880c4544e1bb732ab446ce"
+  },
+  {
+    "id": "granger-historical-content-comparison",
+    "category": "socmint",
+    "before": 3249,
+    "after": 725,
+    "method": "Сравни основной контент по якорям. Исключи несовместимые локали, редиректы и сломанные захваты. Выбери последний полный снимок до и первый пригодный после.",
+    "sha256_v1.0": "eb79c20e7cb47d1d4cfab0e902131341af2c4447b144e76d547f5f2e957b60cf",
+    "sha256_v1.1": "5f35765f4f1ca8eb8bdf3031ebc8a99995eb092d5a9672dae747fc1de6e9d32c"
+  },
+  {
+    "id": "granger-socmint-large-dataset-anomaly",
+    "category": "socmint",
+    "before": 3327,
+    "after": 782,
+    "method": "Индексируй по чату, ключу и UTC, затем сравни календарно сопоставимые страты после дедупликации. Отдельно измеряй доли пересылок, ответов, повторных URL и покрытие.",
+    "sha256_v1.0": "4c10688d854f7e5c345e918c7a38bf0c5a4d44539cd5236eee0d538351afd39c",
+    "sha256_v1.1": "6d4582584c6b0a660b594ed3cb2ecdbbc0a9ac4321eb6cfdcf5bffe574bd50f0"
+  },
+  {
+    "id": "granger-visual-landmark-analysis",
+    "category": "geoint",
+    "before": 3267,
+    "after": 733,
+    "method": "Выбери две устойчивые опоры с разным происхождением. Сравни угловой порядок, число опор, ориентацию и перекрытия на двух ракурсах.",
+    "sha256_v1.0": "5964ba52113f8518226a796c923226e293063839d77deaedfd04c8012e375087",
+    "sha256_v1.1": "5819d8461c2e19a5455cb707f6f6610e16d0b291e724e746de786a95eccad27c"
+  },
+  {
+    "id": "granger-mountain-terrain-analysis",
+    "category": "geoint",
+    "before": 3383,
+    "after": 788,
+    "method": "Разметь вершины, седловины и их порядок. Для нескольких наблюдательных зон сравни DEM-профили видимости на общей системе высот, вариации азимута и FOV. Проверь отложенную опору и зеркальное изображение.",
+    "sha256_v1.0": "083404e40c1e9a196ea6dbc3893dfde1c9dc7f4e15074632b0afd5f67ccd29f4",
+    "sha256_v1.1": "68d0e78e509faf3f3ee677335cbd520cf5b53c306b720bdfd55f903b6c78deac"
+  },
+  {
+    "id": "granger-architectural-feature-comparison",
+    "category": "geoint",
+    "before": 3225,
+    "after": 730,
+    "method": "Сравни топологию, отношение пролётов, положение торца и угловой детали в одном периоде. Затем проверь другой фасад и типовой проект.",
+    "sha256_v1.0": "9ef0f3c4a87008c7208ed41098d7b8ae18b2121ce818002bd73d6f6ee816a0db",
+    "sha256_v1.1": "761bea15a995d6fc5d174ee470359df2f7ef5f11c19fb9296e2228035c82a000"
+  },
+  {
+    "id": "granger-satellite-imagery-analysis",
+    "category": "geoint",
+    "before": 3331,
+    "after": 790,
+    "method": "Выровняй сцены по устойчивым опорам; сравни пригодное пересечение масок, одинаковые каналы, сезон и разрешение. Измерь остаточное смещение и повтори на альтернативной дате.",
+    "sha256_v1.0": "43df961d7a7ab4801640598e37e2186aa1cc7fff89e7844b6b7d2886bbeda517",
+    "sha256_v1.1": "d5ae5d869d2dfb6baabf7b5152db3cfb97d695bc5064ee7a7dcff235ebb8a807"
+  },
+  {
+    "id": "granger-panorama-comparison",
+    "category": "geoint",
+    "before": 3270,
+    "after": 855,
+    "method": "Сохрани идентичность кадра и систему bearing из street_get_metadata. После street_open сравни два угла через street_rotate, street_set_fov и street_observe; при доступном соседе проверь параллакс.",
+    "sha256_v1.0": "801e3c12e51eaa12c1c679217b1f5a6db5b9c32f84bb255119120c2000981009",
+    "sha256_v1.1": "52f283ac1e36cd511380c5625e9669600ed5cd16cc7681b839c5b18c6e20d905"
+  },
+  {
+    "id": "granger-geographic-hypothesis-generation",
+    "category": "geoint",
+    "before": 3300,
+    "after": 801,
+    "method": "Из независимых семейств признаков образуй несколько публичных районов/ориентиров. Для каждого заранее назови редкую геометрическую или историческую деталь, которая отличит его от ближайшего двойника.",
+    "sha256_v1.0": "395d14117c0a50e323b855c5237bc3f86d1bd0a5e7499fd5e2ae698281c8df39",
+    "sha256_v1.1": "0f7f9e04575b2193e1f9aa88c6c77b26c3460571417b469fe799ec3ab0fc6009"
+  },
+  {
+    "id": "granger-geographic-hypothesis-verification",
+    "category": "geoint",
+    "before": 3378,
+    "after": 803,
+    "method": "Начиная с сильнейшего конкурента, воспроизведи ориентир и порядок устойчивых деталей для нужной эпохи. Используй MapLibre и Panoramax для независимого ракурса только при достаточном покрытии.",
+    "sha256_v1.0": "d7e503021dc9d06c93e96003d27f9e6586f7173106d9b3f52c8c8451dffcc0d8",
+    "sha256_v1.1": "07ba373f2ab59c8793120816dae86751e10b168a741a8bc622943ae0093d6604"
+  },
+  {
+    "id": "granger-historical-landscape-comparison",
+    "category": "geoint",
+    "before": 3259,
+    "after": 736,
+    "method": "Совмести карты на неизменных опорах, оцени остаточную ошибку. Различай генерализацию, сезон и истинное изменение. Проверь крайние пригодные сцены до и после.",
+    "sha256_v1.0": "88ae20f82ec6faf32f2b4a5954274ed2448b57b0bdefa26f9a12c7d7b44c7763",
+    "sha256_v1.1": "abdeb1453ec6d82784f32d8143ee379b19d37eab55885a6df603b95c45c9cd35"
+  },
+  {
+    "id": "granger-environmental-feature-analysis",
+    "category": "geoint",
+    "before": 3237,
+    "after": 757,
+    "method": "Отдельно сравни устойчивый рельеф, водную границу и сезонный цвет. Возьми сопоставимые даты и контрольный участок; проверь снег, прилив, облачность и срок снимка.",
+    "sha256_v1.0": "e6af7a8306192221e630b484c0501bcdabd9c129dd1a80a010cc4c3d4660a7ef",
+    "sha256_v1.1": "77af9bc73a600fc3d1da45470a9e26850a4fb177bfe2608c05c469feb02fc9ef"
+  },
+  {
+    "id": "granger-public-landmark-evidence-fusion",
+    "category": "geoint",
+    "before": 3243,
+    "after": 925,
+    "method": "Для каждой записи назови роль геометрии, дату, метод и первоисточник. Сравни одну и ту же величину на сопоставимых точках, попарные различия пересчитай инструментом. Затем проверь, что каждая линия прямо проверяет заявленный вывод.",
+    "sha256_v1.0": "9c8fcfdb5ee35b56311728784edba46e2b7f5421aa2ac03289a3ef8b52ff11c9",
+    "sha256_v1.1": "1422a50f5d70fd45dad871732e0c47856bf930deaf0f1d75d933a525756f195c"
+  },
+  {
+    "id": "granger-spatial-contradiction-detection",
+    "category": "geoint",
+    "before": 3339,
+    "after": 788,
+    "method": "Приведи координаты к одной системе и явно запиши порядок осей. Проверь угловой порядок и видимость в разумном диапазоне погрешности; зеркальный кадр и относительный bearing проверяй отдельными вариантами.",
+    "sha256_v1.0": "554fd5e22eacb17016135bdc15e9221ac368750d5a3e6f412a82cd60d66107ad",
+    "sha256_v1.1": "dff4e5acc6089d4855226ea2733c49508d8de7202efaacf1eef664d3b59c622c"
+  },
+  {
+    "id": "granger-transaction-pattern-analysis",
+    "category": "blockchain",
+    "before": 3093,
+    "after": 771,
+    "method": "Собери подтверждённые операции по сети, хешу и индексу. Сгруппируй по роли аккаунта и типу события; удали повторы поставщиков и воспроизведи частоту в отдельном равном окне.",
+    "sha256_v1.0": "1c6b48a5b5396087711d392aebc4ba5ea52bf132f2a152b73baa79f6cee1b9c2",
+    "sha256_v1.1": "4b7f8ee23aaac158607aa4c6edf3a980ed1211afe518c8eaace7f05ba4d1e5c9"
+  },
+  {
+    "id": "granger-circular-fund-flow-detection",
+    "category": "blockchain",
+    "before": 3102,
+    "after": 780,
+    "method": "Построй возможный цикл только по успешным однотипным операциям. Проверь строгий порядок блоков и индексов, исходные суммы/комиссии и притоки в промежуточные узлы.",
+    "sha256_v1.0": "56bb23d9322a82a25abe7a497dc49782b15cf047088f00ad587bd32bf21a6fa0",
+    "sha256_v1.1": "404083893a2e55b5573f8c00a55805b6da1aeaaa25c18cb41b6cc8b211cb632e"
+  },
+  {
+    "id": "granger-multi-hop-transaction-analysis",
+    "category": "blockchain",
+    "before": 3334,
+    "after": 752,
+    "method": "Проверь транзит outpoint в UTXO; в account-based покажи все конкурирующие притоки и расход. Обрежь ветвление на потере идентификатора или покрытия.",
+    "sha256_v1.0": "977d7b71d368fb64b4c5935ecaa3720dbab8dfa036d4243ee8e3a79fe3740a35",
+    "sha256_v1.1": "615815dc8f51b10156f70c2ce8d4dc075fb4378670dc324eb94632e5f13b27ed"
+  },
+  {
+    "id": "granger-token-flow-correlation",
+    "category": "blockchain",
+    "before": 3347,
+    "after": 804,
+    "method": "Группируй по сети, контракту/master и индексу события. Пересчитай базовые единицы по версии decimals; отдельно mint, burn, wrap, комиссии и fee-on-transfer.",
+    "sha256_v1.0": "0505a93e8164fb83db2ff538b7aea020d8be41f354a718a475b748f9511ee8ce",
+    "sha256_v1.1": "4816dc42192eacd5708245c105d764be89dfb924d645790e384791e6c918b2cb"
+  },
+  {
+    "id": "granger-nft-lifecycle-analysis",
+    "category": "blockchain",
+    "before": 3274,
+    "after": 788,
+    "method": "Отдели NFT item/коллекцию и current owner на блоке от истории. Ищи наблюдаемую цепочку mint→transfer→burn и независимый settlement для продажи; проверь custody и возврат.",
+    "sha256_v1.0": "dd58de0a51c35286eeb10ecdc20025c163c7f5c73ecee46e75efbf3687ce84fc",
+    "sha256_v1.1": "0f43062a736bc753dee6baa0ee4a13def643192f46434fae51819bbb43f79642"
+  },
+  {
+    "id": "granger-contract-interaction-analysis",
+    "category": "blockchain",
+    "before": 3304,
+    "after": 786,
+    "method": "Привяжи ABI и реализацию proxy к блоку, затем сопоставь calldata, receipt, адрес эмитента и изменение состояния. Учитывай revert и fallback.",
+    "sha256_v1.0": "7f57bd1eb4b6eb3b466e1d5c6cea50514cdf816fc68aaa42196f68fd5d570b21",
+    "sha256_v1.1": "dd06c1448bb2eedd1f65ae6dac360626c700ec5de209e1e5dba459c090040e6c"
+  },
+  {
+    "id": "granger-cross-chain-evidence-analysis",
+    "category": "blockchain",
+    "before": 3325,
+    "after": 767,
+    "method": "Проверь канонический message ID/nonce с доменом, chain ID, успешный маршрут, finality и mapping актива. Проследи повтор relay или refund отдельно.",
+    "sha256_v1.0": "e5eb7a2d007d5b90df7ecc7ae2f8c8e70b749af8aef52bcb65ea045c180cc77f",
+    "sha256_v1.1": "995191ae1982c7838161fa50b36a3f4aef4551654539d5c6192a98ffe53acb10"
+  },
+  {
+    "id": "granger-wallet-activity-anomalies",
+    "category": "blockchain",
+    "before": 3336,
+    "after": 782,
+    "method": "Раздели интервалы на равные по provider health, пагинации и доступным высотам. Используй медиану, хвосты сумм и доли failed; вскрой аномалию до операций и контрольного окна.",
+    "sha256_v1.0": "7d581fbf6a2fff4f98dea0580c97e6eeef03e9d41b2340d240b087ab989c1cdd",
+    "sha256_v1.1": "ba3533b6eb2b2aee14215c0e4d99ef3423050dd5486144f98f12d84c2e862b2b"
+  },
+  {
+    "id": "granger-temporal-transaction-correlation",
+    "category": "blockchain",
+    "before": 3318,
+    "after": 769,
+    "method": "Упорядочь события по блокам/слотам и индексам. Для двух сетей сравни временные интервалы только после согласования протокольного ID, часов и финальности.",
+    "sha256_v1.0": "12a64e534acf63d64cd0423d264288b7dfe61bdfd571ccbe8212f6b52a61a0b9",
+    "sha256_v1.1": "5fda70a846b06a3571ea920b3918211f719edfb43a570e5e6e8a4c3982af106a"
+  },
+  {
+    "id": "granger-on-chain-evidence-verification",
+    "category": "blockchain",
+    "before": 3333,
+    "after": 777,
+    "method": "Сверь chain ID, block hash, txid и индекс нужного события с каноническим receipt/RPC. Затем сравни независимое происхождение индексатора, высоту и свежесть.",
+    "sha256_v1.0": "d20b6a05ae49d08ef055c08408df1a6e77fda8047eb46b258023fb66692e81c5",
+    "sha256_v1.1": "e3f644fe1b604e4a46d74f62790e9beece3b3202c8e48692607a75b7be521cb4"
+  },
+  {
+    "id": "granger-balance-reconciliation",
+    "category": "blockchain",
+    "before": 3793,
+    "after": 1097,
+    "method": "Сначала сравни сеть, актив (TON и jetton разделяй по master), блок и семантику поля. Вернись к amount_wei или другому точному raw integer. Передай десятичные ЦЕЛЫЕ СТРОКИ в calculate_public_analysis (integer_difference) или в Python int/BigInt. Используй результат инструмента. При расхождении одного блока укажи оба ID. Старые состояния сравнивай отдельно; не отправляй округлённые поля.",
+    "sha256_v1.0": "2ebc4c566d745aa74812cb37d7a25a09cc512a1949742f7198ce8dfa8706daf6",
+    "sha256_v1.1": "518ebb6a3b9fe93ec09e760a615a285bcb562d595346a7b9c0c7a614c03beaef"
+  },
+  {
+    "id": "granger-transaction-graph-analysis",
+    "category": "blockchain",
+    "before": 3231,
+    "after": 792,
+    "method": "Собери мультиграф chain+txid+index; адрес, UTXO и операция — разные сущности. Агрегируй только по одинаковому активу, направлению и периоду с целыми значениями.",
+    "sha256_v1.0": "8c603a7260de7dace75de3de055184c19588ab43814e8db6e26d8c4a23b6a068",
+    "sha256_v1.1": "36657a0c0bf1f53c9d309c417102f0c09409bd5514d2d9765529eade1724f27b"
+  },
+  {
+    "id": "granger-asset-movement-reconstruction",
+    "category": "blockchain",
+    "before": 3370,
+    "after": 769,
+    "method": "Посчитай opening + входы − выходы − комиссии ± корректировки программно в базовых единицах. Отдельно классифицируй mint/burn, wraps и пропущенные части истории.",
+    "sha256_v1.0": "d0addb99c1cee7f5e266e4bd8a9a55e04d41cbf1c3bf7ebc587df02b34d2062d",
+    "sha256_v1.1": "849d6864f391687a9fcc70866d7fffe2af0ce02b13ddcb64020ef8a33a4ec1b9"
+  },
+  {
+    "id": "granger-community-structure",
+    "category": "graph",
+    "before": 3286,
+    "after": 779,
+    "method": "Зафиксируй проекцию и семантику веса. Рассчитай сообщества с seed, проверь перекрытие при иных окнах и resolution, сравни внутригрупповые связи с нулевой моделью.",
+    "sha256_v1.0": "94c4e1beb7398005e19cc6c95a0a617da54b5a654bfd7dc2928f71353b73c5ac",
+    "sha256_v1.1": "9e029a2cfdfafdb24d082af1e23493136c05f92f8025d440105ca56e99ff63d7"
+  },
+  {
+    "id": "granger-centrality-analysis",
+    "category": "graph",
+    "before": 3186,
+    "after": 757,
+    "method": "Задай проекцию и смысл веса, затем рассчитай степень и betweenness отдельно. Проверь ранг после удаления одного слоя, служебных узлов или дублей.",
+    "sha256_v1.0": "83f7839168f51a72bc52396975a3b3973ad7a3b561f9e07d1f3fda470e82e7e0",
+    "sha256_v1.1": "2a7209a514aa33946262bc17a2c019f7af35a7f74ec19b72e8350af71562afbf"
+  },
+  {
+    "id": "granger-bridge-node-detection",
+    "category": "graph",
+    "before": 3334,
+    "after": 782,
+    "method": "При выбранном направлении удали узел в копии графа, сравни компоненты и достижимость пар. Проверь обходной путь на том же слое и в том же окне.",
+    "sha256_v1.0": "a848d77d2f53b795e52b599d5f92e39d747235c5e81af8c540f5fa62a8a27354",
+    "sha256_v1.1": "fb90bf0bd2f45e2001aebb455473e7831b48f19d2ce5fba763da4830757aec47"
+  },
+  {
+    "id": "granger-temporal-graph-analysis",
+    "category": "graph",
+    "before": 3165,
+    "after": 1002,
+    "method": "Для каждого перехода проверь направление и строго возрастающее время события. Используй только подтверждённые рёбра одного смыслового слоя; вычисленные связи разбери отдельно. Выполни temporal_paths (или эквивалентный программный обход) и сохрани порядок ID. Проверь, что у цикла последнее событие позже первого, а стартовая вершина совпадает с конечной.",
+    "sha256_v1.0": "e7f282de26a78719bfb66d7a7577d331f9d800aacffbfcb29cf4cfb820dfb732",
+    "sha256_v1.1": "29175c696ce1d6ff1e6be0ebeea9c8dac5b176d3ebce61d1032d731c93daf2b3"
+  },
+  {
+    "id": "granger-hidden-structural-patterns",
+    "category": "graph",
+    "before": 3263,
+    "after": 762,
+    "method": "Зафиксируй мотив, слой и критерий поиска. Сравни с рандомизированным графом с сохранением степеней и проверь на отложенном срезе, исключив крупнейший источник.",
+    "sha256_v1.0": "3ff33c75f98956fb57c5454cde5da1f6dc0277928d1c5d4d36daf56629050f6d",
+    "sha256_v1.1": "ff59e1218dd4b201fced3141801b27c0c3a026de754399c52063b2b16f47d0fa"
+  },
+  {
+    "id": "granger-circular-relationships",
+    "category": "graph",
+    "before": 3111,
+    "after": 785,
+    "method": "Требуй совместимости типов на всех направленных дугах цикла и общих интервалов. Рассчитай кратчайший цикл для каждого допустимого слоя, исключив искусственные обратные дуги.",
+    "sha256_v1.0": "d0a07e70ce7f0b33af60bbf4193f738eb6bde83021ce530dfb1193902eea4d09",
+    "sha256_v1.1": "36db35ae39d24ebce1ea28ba22e20646018e422a3be88c40920c72cc2c5a51c6"
+  },
+  {
+    "id": "granger-repeated-subgraph-detection",
+    "category": "graph",
+    "before": 3165,
+    "after": 765,
+    "method": "Канонизируй типизированный мотив по ролям и направлению; считай неперекрывающиеся экземпляры и сравни с нулевой моделью. Проверь общий сервис или отчёт-источник.",
+    "sha256_v1.0": "68dc74cba72a0062a7b47be4c8184494b51076a7a5236f9594d72bedfab92d72",
+    "sha256_v1.1": "e6dfd06e95883f8e2911e07789ad64a3ab25700515d5b7823bb28ba67f56108d"
+  },
+  {
+    "id": "granger-evidence-graph-validation",
+    "category": "graph",
+    "before": 3343,
+    "after": 822,
+    "method": "Выбери дуги, от которых зависит вывод. Через evidence_get проверь ID, направление, тип и время. Расчётные дуги разверни до входных рёбер и правила; неподтверждённые вынеси отдельно.",
+    "sha256_v1.0": "9c85ed72743820040937184326832234fea188e012715b952ca92c1699175a93",
+    "sha256_v1.1": "6900e717ffb08d401c4592bff027776702a676333c240c6d3137771c8d4116b4"
+  },
+  {
+    "id": "granger-graph-contradiction-analysis",
+    "category": "graph",
+    "before": 3271,
+    "after": 766,
+    "method": "Проверь взаимоисключающие типы, полярность, тождество и окна. Сначала исключи совместное владение, смену роли, общий псевдоним или множественные записи.",
+    "sha256_v1.0": "2354af4a72c5ab8c79814964396da65fa3ef480737bff57fbb4c4bee5ce3a37c",
+    "sha256_v1.1": "922a492e4a8cda569435b766d55075a0609eae3041930cebcecd3650d10744c9"
+  },
+  {
+    "id": "granger-relationship-confidence-assessment",
+    "category": "graph",
+    "before": 3301,
+    "after": 719,
+    "method": "Сверь точный ключ, прямоту утверждения, время и независимость первоисточника. Гипотезу проверь записью, не участвовавшей в построении ребра.",
+    "sha256_v1.0": "583c7f0046986a1bfccf2320fceba1faf11842a369773f5c1628383a03efc180",
+    "sha256_v1.1": "1b32f59a7e705b197d92680c1bb0d9c32193f1b86946ed89e87bc1aad62cf537"
+  },
+  {
+    "id": "granger-multi-layer-graph-analysis",
+    "category": "graph",
+    "before": 3136,
+    "after": 782,
+    "method": "Считай метрики по слоям отдельно. Склеивай только проверенные namespace-ключи; сравни эффект объединения и удаления проверяемого слоя.",
+    "sha256_v1.0": "2ebdc72a4735b1e1c55416582142b960c60fbb200a3ad86c659ddaa03eac633c",
+    "sha256_v1.1": "8420d8fd8d49154b91b1ee72b85358c97377e9f906b782c06c02d60c88c48a6f"
+  },
+  {
+    "id": "granger-dataset-profiling",
+    "category": "data",
+    "before": 3417,
+    "after": 709,
+    "method": "Потоково посчитай физические строки, уникальные ключи, типы и пропуски по партиям; задай seed для редких страт. Сверь число обработанных файлов с манифестом.",
+    "sha256_v1.0": "e9824e300954fd88bb3331b3246b9661bbd7675399ae1014c70bda7cf26dae7d",
+    "sha256_v1.1": "b8fb8569c42f88f3873ecdeec03f099cf083d30e7c038a80e95e61175d900848"
+  },
+  {
+    "id": "granger-schema-discovery",
+    "category": "data",
+    "before": 3257,
+    "after": 666,
+    "method": "Сохрани наблюдаемые исходные типы и лексемы по producer/version. Различай missing, null, массив и строку; проверь кандидата на отдельной партии.",
+    "sha256_v1.0": "3960b2eb6e44120c906b8c9382d8216b3075b1c07a93413c1f06f1613d85a993",
+    "sha256_v1.1": "3f114a59322006a68b92f32b9c3d7a775410459d6627d69de875107d1658d284"
+  },
+  {
+    "id": "granger-data-normalization",
+    "category": "data",
+    "before": 3366,
+    "after": 626,
+    "method": "Введи пары raw/canonical и версию правила. Проверь коллизии many-to-one программно по namespace, Unicode, зоне, масштабу и пустоте.",
+    "sha256_v1.0": "4e5a4befd3406823a45818527281a506c508d23b5ac51c6f2e5d48c48911d39c",
+    "sha256_v1.1": "66d175f5af6e8c8c7b006afd349fa5ae553ee93ca7f7e625e3a4dc88336f3bfc"
+  },
+  {
+    "id": "granger-duplicate-detection",
+    "category": "data",
+    "before": 3265,
+    "after": 666,
+    "method": "Определи namespace+ключ, отличи повтор версии от новой редакции. Для нестрогих совпадений отбери пограничные пары и проверь ложные слияния.",
+    "sha256_v1.0": "35aaed47a32f58f1e92979317f85362b04357cbdc17346a3d157de4c73a30c6f",
+    "sha256_v1.1": "560a5a4ef57fb819ffd8ff3ca6e546b75df40708972bd07b80247666223e5449"
+  },
+  {
+    "id": "granger-missing-data-analysis",
+    "category": "data",
+    "before": 3317,
+    "after": 805,
+    "method": "Раздели измеренный ноль, подавление, null и отсутствие строки по словарю версии. Сравни сопоставимые страты в пересечении покрытия, для пропусков рассчитай минимальный и максимальный допустимый итог. Сверь, меняется ли направление вывода.",
+    "sha256_v1.0": "06791fdbabdde55a457b8d3fa521846e54559899d43c656d7cedeea035b4ecb7",
+    "sha256_v1.1": "f19451dc3af75434fe3325df97b31b8f82f150a9a80edfb7bfaf95a385538510"
+  },
+  {
+    "id": "granger-temporal-correlation",
+    "category": "data",
+    "before": 3340,
+    "after": 629,
+    "method": "Выравняй частоту, зоны и покрытие. Сними сезонный слой и протестируй лаг на отложенном отрезке; контролируй календарь перестановкой по стратам.",
+    "sha256_v1.0": "7443eaf1d58e441831bc20bec72a5061ab145440cef914964d93d932e4e03b43",
+    "sha256_v1.1": "9426e89fc3c28304129af24bdebd3a89ca68886534d5007d2cbb0e961c14526a"
+  },
+  {
+    "id": "granger-statistical-anomaly-detection",
+    "category": "data",
+    "before": 3335,
+    "after": 674,
+    "method": "Задай сравнимые группы и порог. Вычисли медиану/MAD или квантили и покажи расчёт при нулевом MAD. Проверь единицы, малый знаменатель и число тестов.",
+    "sha256_v1.0": "5de569a1a71c676491ffe5a6b517e62f4334cd858fd275baba5ffc925c0b170e",
+    "sha256_v1.1": "f5fee834a2ae79ef9eaba9ef40df39f8560313009fed9c04cbc1b28769708397"
+  },
+  {
+    "id": "granger-cross-dataset-reconciliation",
+    "category": "data",
+    "before": 3385,
+    "after": 694,
+    "method": "Перед outer join уточни зерно, ключ и кратность с обеих сторон. Отдельно обработай повторные ключи и пропуски. Сравни контрольные суммы до и после и вычисли точный остаток.",
+    "sha256_v1.0": "9feaf784dbad9e74366066990dfa5e592ae67adc0c2d1e2b21e872d185921b98",
+    "sha256_v1.1": "00e7daa0e34c8e633be2431c65457eb14fa21730607544ae6db0833102b0bb0d"
+  },
+  {
+    "id": "granger-evidence-extraction",
+    "category": "data",
+    "before": 3266,
+    "after": 705,
+    "method": "Сохрани хеш, кодировку и точный локатор CSV, JSON Pointer, DOM, строки или страницу. Извлеки факт с заголовком, единицей и исходным фрагментом; проверь OCR по оригиналу.",
+    "sha256_v1.0": "33e040e5cd083c227673ef40c2938ce781f12bd6aa4a1d175a9627b3d76846d4",
+    "sha256_v1.1": "848a256399e36b10bd606dbc6418694e8e74b1b8bec7e868a3dcb8c70cb1e902"
+  },
+  {
+    "id": "granger-long-context-dataset-analysis",
+    "category": "data",
+    "before": 3448,
+    "after": 731,
+    "method": "Сначала создай потоковый индекс по ключу и дате, сохрани хеши и диапазоны чанков. Извлеки глобальные агрегаты, редкие записи и пары через границы. Модели передай своды и исходные строки по ID, не весь файл.",
+    "sha256_v1.0": "ff81289080fc88a25155a2fc26c48ed22be6dd9d7bce6dfe04b439fba43e8273",
+    "sha256_v1.1": "9c2842bb1c1834cae2141089a44672b5ca706608f4782ff200066a9f9ea1dd04"
+  },
+  {
+    "id": "granger-incremental-analysis",
+    "category": "data",
+    "before": 3379,
+    "after": 661,
+    "method": "Сравни манифесты и хеши строк; найди новые, исправленные и исчезнувшие ключи. Пересчитай затронутые исходные окна, включая поздние строки. Сверь с полным малым прогоном.",
+    "sha256_v1.0": "462655a34261b9c7bd36da5d68cf9afc38cfedf86d2791b080d58e2e2394bbd1",
+    "sha256_v1.1": "ed644863a8fd38cbfdd7c8920464bdbe9b0460c1070f97d4552f3c1efd9129b4"
+  },
+  {
+    "id": "granger-hierarchical-summarization",
+    "category": "data",
+    "before": 3374,
+    "after": 674,
+    "method": "Индексируй исключения отдельно. Для каждого уровня передай числа, точные ID и ограничения; объединяй знаменатели программно и раскрывай значимые выводы до источника.",
+    "sha256_v1.0": "059713ca650198c30c2a1b92b288df0aa53404a530ea21c5bc5c94fad7366dcb",
+    "sha256_v1.1": "a0a1138e8bd46957986830b54cf9b63220acbd7e4c8aca04cc249036756c3351"
+  },
+  {
+    "id": "granger-contradiction-mapping",
+    "category": "data",
+    "before": 3417,
+    "after": 683,
+    "method": "Сгруппируй атомарные утверждения по объекту, предикату и пересечению окон. Сверь единицы, область и линию происхождения. Проверь конфликт, который реально меняет вывод.",
+    "sha256_v1.0": "33b04e384a0b776cad58f1e17e8bbe18a2a48544a31c9d3f995ec3d438d472b5",
+    "sha256_v1.1": "06065dfa28b491667dd6f3ec95a1d2d8b7c1775b69378601f5b0b041cf558f4a"
+  },
+  {
+    "id": "granger-analytical-blind-spot-detection",
+    "category": "data",
+    "before": 3399,
+    "after": 681,
+    "method": "Построй карту источник×период×событие×страта. Для заявленного вывода проверь, могла ли система увидеть контрпример; пересчитай после удаления одной линии.",
+    "sha256_v1.0": "3fb29a59fb5812a9f51c6a3a0c4a681e9cbbb714e9a1f7e930dd7b33a47296a5",
+    "sha256_v1.1": "8266069180823110a25c386b9322dcbc3c28b89d1325c58b33303702cf0b8a61"
+  }
+]

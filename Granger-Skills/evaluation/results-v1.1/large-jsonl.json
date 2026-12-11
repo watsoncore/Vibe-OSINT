@@ -1,0 +1,12 @@
+{
+  "rows": 75000,
+  "bytes": 4841721,
+  "sha256": "1b5d772a771ab1a91c83f4f7aacd994a1007bfc05dc892c15d080c0fda063c87",
+  "repeat_lines": [
+    24,
+    74998
+  ],
+  "revision_line": 74999,
+  "exact_difference": "3",
+  "null_line": 75000
+}

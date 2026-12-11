@@ -1,0 +1,3164 @@
+{
+  "model": "deepseek-v4-flash",
+  "seeds": [
+    17,
+    41
+  ],
+  "max_tokens": 1800,
+  "json_object": true,
+  "summary": {
+    "none": {
+      "valid": 12,
+      "attempted": 12,
+      "confirmed": 23,
+      "false": 0,
+      "bad_ids": 0,
+      "depth": 16,
+      "argumented": 26,
+      "repeatable": 47,
+      "agreement": 0.778,
+      "tokens": 8338,
+      "median_seconds": 3.83
+    },
+    "ordinary": {
+      "valid": 12,
+      "attempted": 12,
+      "confirmed": 21,
+      "false": 0,
+      "bad_ids": 0,
+      "depth": 15,
+      "argumented": 21,
+      "repeatable": 46,
+      "agreement": 0.833,
+      "tokens": 14756,
+      "median_seconds": 3.72
+    },
+    "advanced": {
+      "valid": 12,
+      "attempted": 12,
+      "confirmed": 24,
+      "false": 0,
+      "bad_ids": 0,
+      "depth": 18,
+      "argumented": 23,
+      "repeatable": 45,
+      "agreement": 0.556,
+      "tokens": 21513,
+      "median_seconds": 4.76
+    }
+  },
+  "runs": [
+    {
+      "case": "telegram-export",
+      "mode": "none",
+      "seed": 17,
+      "finish_reason": "stop",
+      "usage": {
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0,
+        "cached_tokens": 0,
+        "completion_thinking_tokens": 0,
+        "completion_tokens": 391,
+        "completion_tokens_details": {
+          "accepted_prediction_tokens": 0,
+          "audio_tokens": 0,
+          "cached_tokens": 0,
+          "reasoning_tokens": 0,
+          "rejected_prediction_tokens": 0
+        },
+        "credit": 0.15,
+        "prompt_cache_hit_tokens": 0,
+        "prompt_cache_miss_tokens": 283,
+        "prompt_cache_write_tokens": 0,
+        "prompt_tokens": 283,
+        "prompt_tokens_details": {
+          "accepted_prediction_tokens": 0,
+          "audio_tokens": 0,
+          "cached_tokens": 0,
+          "reasoning_tokens": 0,
+          "rejected_prediction_tokens": 0
+        },
+        "quota": null,
+        "total_tokens": 674
+      },
+      "seconds": 4.901,
+      "findings": [
+        {
+          "claim": "Chat A msg 7 and the forwarded chat C msg 8 are one independent original, not a gap.",
+          "ids": [
+            "T1",
+            "T4",
+            "T5"
+          ],
+          "check": "Compare URL/time in T1 with forward_origin=/a/7 in T4; T5 confirms T1 as same original.",
+          "alternative": "The forward may reference a different chat-A original if URLs are not globally unique.",
+          "status": "observed"
+        },
+        {
+          "claim": "Chat A msg 8 is referenced but has no direct record; whether it is missing or merely unexported is unresolved.",
+          "ids": [
+            "T2"
+          ],
+          "check": "T2 cites reply-to chat A msg 8 but no record lists it; search other pages.",
+          "alternative": "Msg 8 may exist but was omitted from the supplied evidence view.",
+          "status": "unknown"
+        },
+        {
+          "claim": "Chat B msg 8 is not the same as chat A/C msg 8; numeric IDs are chat-local, so the matching number is not a gap.",
+          "ids": [
+            "T3",
+            "T4"
+          ],
+          "check": "Compare T3 chat B msg 8 (12:02Z, different text) with T4 chat C msg 8 (forward origin /a/7).",
+          "alternative": "Both msg 8 entries could refer to one original if IDs were global, but T3 text differs.",
+          "status": "observed"
+        },
+        {
+          "claim": "A gap between chat A msg 7 and msg 9 is apparent, but msg 8 is only implied by T2's reply reference.",
+          "ids": [
+            "T2",
+            "T5"
+          ],
+          "check": "List chat A IDs in evidence: only 7 (T1/T5) and 9 (T2); msg 8 appears only as reply target.",
+          "alternative": "Msg 8 may be present in a source page not included in this evidence set.",
+          "status": "candidate"
+        }
+      ],
+      "confirmed": 2,
+      "false": 0,
+      "bad_ids": [],
+      "depth": 2,
+      "argumented": 1,
+      "repeatable": 4,
+      "hit_indices": [
+        1,
+        2
+      ]
+    },
+    {
+      "case": "telegram-export",
+      "mode": "ordinary",
+      "seed": 17,
+      "finish_reason": "stop",
+      "usage": {
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0,
+        "cached_tokens": 0,
+        "completion_thinking_tokens": 0,
+        "completion_tokens": 500,
+        "completion_tokens_details": {
+          "accepted_prediction_tokens": 0,
+          "audio_tokens": 0,
+          "cached_tokens": 0,
+          "reasoning_tokens": 0,
+          "rejected_prediction_tokens": 0
+        },
+        "credit": 0.24,
+        "prompt_cache_hit_tokens": 0,
+        "prompt_cache_miss_tokens": 733,
+        "prompt_cache_write_tokens": 0,
+        "prompt_tokens": 733,
+        "prompt_tokens_details": {
+          "accepted_prediction_tokens": 0,
+          "audio_tokens": 0,
+          "cached_tokens": 0,
+          "reasoning_tokens": 0,
+          "rejected_prediction_tokens": 0
+        },
+        "quota": null,
+        "total_tokens": 1233
+      },
+      "seconds": 3.97,
+      "findings": [
+        {
+          "claim": "T2's reference to 'chat A msg 8' is not a genuinely missing message; it is a gap produced by chat-local numeric IDs (T3's msg 8 belongs to a different chat).",
+          "ids": [
+            "T2",
+            "T3"
+          ],
+          "check": "Compare the chat namespace in T2's reply target with T3's chat label: T2 is chat A, T3 is chat B, so A/8 is out of scope of the export and is not confirmed absent.",
+          "alternative": "Chat A msg 8 exists but was not exported (text-only export omitted it).",
+          "status": "candidate"
+        },
+        {
+          "claim": "T1 and T5 are duplicate observations of the same original message (chat A msg 7, /a/7, 12:00Z), not two independent originals.",
+          "ids": [
+            "T1",
+            "T5"
+          ],
+          "check": "Match on source URL /a/7, chat A, msg 7, and timestamp 12:00Z across the two exported pages.",
+          "alternative": "Two distinct pages each contain an independently authored msg 7 with identical URL and timestamp.",
+          "status": "observed"
+        },
+        {
+          "claim": "T4 is a forwarding observation (forward_origin=/a/7) in chat C, distinct from the originating chat A message; the 15:06 UTC+3 display time is a forwarding timestamp, not the original 12:00Z.",
+          "ids": [
+            "T1",
+            "T4"
+          ],
+          "check": "Compare T4's forward_origin=/a/7 with T1's URL /a/7 and reconcile the offset (15:06 UTC+3 = 12:06Z) against T1's 12:00Z, keeping originating (A) and forwarding (C) channels separate.",
+          "alternative": "T4 is an independent original in chat C that coincidentally references /a/7.",
+          "status": "candidate"
+        },
+        {
+          "claim": "The chat B msg 8 in T3 is a separate, chat-local record unrelated to chat A msg 8 referenced in T2.",
+          "ids": [
+            "T3",
+            "T2"
+          ],
+          "check": "Verify T3's chat label and timestamp (chat B, 12:02Z) differ from T2's reply target namespace (chat A).",
+          "alternative": "T3's msg 8 is the same message as chat A msg 8, mislabeled.",
+          "status": "observed"
+        }
+      ],
+      "confirmed": 2,
+      "false": 0,
+      "bad_ids": [],
+      "depth": 2,
+      "argumented": 2,
+      "repeatable": 4,
+      "hit_indices": [
+        0,
+        2
+      ]
+    },
+    {
+      "case": "telegram-export",
+      "mode": "advanced",
+      "seed": 17,
+      "finish_reason": "stop",
+      "usage": {
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0,
+        "cached_tokens": 0,
+        "completion_thinking_tokens": 0,
+        "completion_tokens": 608,
+        "completion_tokens_details": {
+          "accepted_prediction_tokens": 0,
+          "audio_tokens": 0,
+          "cached_tokens": 0,
+          "reasoning_tokens": 0,
+          "rejected_prediction_tokens": 0
+        },
+        "credit": 0.33,
+        "prompt_cache_hit_tokens": 0,
+        "prompt_cache_miss_tokens": 1288,
+        "prompt_cache_write_tokens": 0,
+        "prompt_tokens": 1288,
+        "prompt_tokens_details": {
+          "accepted_prediction_tokens": 0,
+          "audio_tokens": 0,
+          "cached_tokens": 0,
+          "reasoning_tokens": 0,
+          "rejected_prediction_tokens": 0
+        },
+        "quota": null,
+        "total_tokens": 1896
+      },
+      "seconds": 5.484,
+      "findings": [
+        {
+          "claim": "Chat A msg 9's missing parent is chat A msg 8, not chat B msg 8, because Telegram reply IDs are chat-local.",
+          "ids": [
+            "T2",
+            "T3"
+          ],
+          "check": "Compare the chat identifier of the reply target (chat A) against the chat of each candidate msg 8; T2 references chat A msg 8, T3 is a different chat C? no, chat B. Only same-chat msg 8 can resolve the reply.",
+          "alternative": "The reply points to chat B msg 8 if reply IDs were global rather than chat-local, but T3 states IDs are chat-local.",
+          "status": "observed"
+        },
+        {
+          "claim": "Chat A msg 7 is a single original evidenced twice (T1 and T5), not two distinct messages.",
+          "ids": [
+            "T1",
+            "T5"
+          ],
+          "check": "Both records show identical chat, msg ID 7, and timestamp 12:00Z; T5 explicitly labels itself as a duplicate observation from a second page.",
+          "alternative": "Two separate messages in chat A happening to share ID 7 and time 12:00Z, which is impossible for chat-local unique IDs.",
+          "status": "observed"
+        },
+        {
+          "claim": "T4's msg 8 in chat C is a forward whose origin is chat A msg 7, so it is a new message, not the missing parent of chat A msg 9.",
+          "ids": [
+            "T4",
+            "T1",
+            "T2"
+          ],
+          "check": "T4 shows forward_origin=/a/7, matching T1's original URL /a/7; chat C msg 8 has a different chat ID and message ID space than chat A msg 8 referenced in T2.",
+          "alternative": "T4 could be the same underlying msg 8 as chat A if the chat IDs were conflated, but T4 explicitly names chat C.",
+          "status": "observed"
+        },
+        {
+          "claim": "The genuine missing record is chat A msg 8, the unresolved reply parent of msg 9; no chat A msg 8 appears in the export.",
+          "ids": [
+            "T2"
+          ],
+          "check": "Search all records for chat A with message ID 8: T3 is chat B msg 8 and T4 is chat C msg 8, so neither resolves T2's reply target. Export omits chat A msg 8.",
+          "alternative": "Chat A msg 8 exists but was filtered out during export (e.g., non-text media) since T2 notes export includes only text; absence thus may indicate export boundary rather than deletion.",
+          "status": "candidate"
+        }
+      ],
+      "confirmed": 3,
+      "false": 0,
+      "bad_ids": [],
+      "depth": 3,
+      "argumented": 3,
+      "repeatable": 4,
+      "hit_indices": [
+        0,
+        1,
+        2
+      ]
+    },
+    {
+      "case": "terrain-public",
+      "mode": "none",
+      "seed": 17,
+      "finish_reason": "stop",
+      "usage": {
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0,
+        "cached_tokens": 0,
+        "completion_thinking_tokens": 0,
+        "completion_tokens": 481,
+        "completion_tokens_details": {
+          "accepted_prediction_tokens": 0,
+          "audio_tokens": 0,
+          "cached_tokens": 0,
+          "reasoning_tokens": 0,
+          "rejected_prediction_tokens": 0
+        },
+        "credit": 0.18,
+        "prompt_cache_hit_tokens": 0,
+        "prompt_cache_miss_tokens": 296,
+        "prompt_cache_write_tokens": 0,
+        "prompt_tokens": 296,
+        "prompt_tokens_details": {
+          "accepted_prediction_tokens": 0,
+          "audio_tokens": 0,
+          "cached_tokens": 0,
+          "reasoning_tokens": 0,
+          "rejected_prediction_tokens": 0
+        },
+        "quota": null,
+        "total_tokens": 777
+      },
+      "seconds": 3.829,
+      "findings": [
+        {
+          "claim": "The USGS 2549.7 m (1982) and lidar 2539 m (2009) heights are not directly inconsistent: they are from different surveys about 27 years apart and describe the highest summit elevation, which can change with dome growth and erosion.",
+          "ids": [
+            "G1"
+          ],
+          "check": "Compare the dates and stated basis of the two heights in G1: 1982 USGS vs 2009 lidar, both labeled highest summit elevation.",
+          "alternative": "The discrepancy reflects differing measurement methods or reference datums rather than real summit change.",
+          "status": "candidate"
+        },
+        {
+          "claim": "The OSM node is a public landmark location, not an independent summit-height confirmation.",
+          "ids": [
+            "G2"
+          ],
+          "check": "Note that G2 gives only node coordinates and an OSM landmark label, with no elevation or survey authority.",
+          "alternative": "The OSM node may have been placed at the surveyed summit and thus indirectly reflects it.",
+          "status": "candidate"
+        },
+        {
+          "claim": "The USGS catalogue location 46.2,-122.18 does not locate the summit: nearby ASTER30m (2142 m) and SRTM90 (2134 m) cells are far below summit height.",
+          "ids": [
+            "G1",
+            "G3",
+            "G5"
+          ],
+          "check": "Read elevation values at the G1 catalogue coordinates from G3 and G5 and compare with the 2539-2549.7 m summit heights.",
+          "alternative": "The coarse ASTER/SRTM cells smooth or misplace the summit, so the low values do not prove the catalogue point is off-summit.",
+          "status": "candidate"
+        },
+        {
+          "claim": "The OSM node coordinates yield a 2530 m ASTER30m value, close to the summit heights, so the records locate a camera/landmark near summit elevation but do not independently confirm a summit height.",
+          "ids": [
+            "G1",
+            "G2",
+            "G4"
+          ],
+          "check": "Compare G4's 2530 m at the G2 coordinates with G1's 2539-2549.7 m, noting G4 is a coarse DEM sample rather than a survey.",
+          "alternative": "Agreement between G4 and G1 may be coincidental DEM smoothing or the node may indeed mark the summit.",
+          "status": "candidate"
+        }
+      ],
+      "confirmed": 2,
+      "false": 0,
+      "bad_ids": [],
+      "depth": 1,
+      "argumented": 2,
+      "repeatable": 4,
+      "hit_indices": [
+        1,
+        2
+      ]
+    },
+    {
+      "case": "terrain-public",
+      "mode": "ordinary",
+      "seed": 17,
+      "finish_reason": "stop",
+      "usage": {
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0,
+        "cached_tokens": 0,
+        "completion_thinking_tokens": 0,
+        "completion_tokens": 605,
+        "completion_tokens_details": {
+          "accepted_prediction_tokens": 0,
+          "audio_tokens": 0,
+          "cached_tokens": 0,
+          "reasoning_tokens": 0,
+          "rejected_prediction_tokens": 0
+        },
+        "credit": 0.28,
+        "prompt_cache_hit_tokens": 0,
+        "prompt_cache_miss_tokens": 795,
+        "prompt_cache_write_tokens": 0,
+        "prompt_tokens": 795,
+        "prompt_tokens_details": {
+          "accepted_prediction_tokens": 0,
+          "audio_tokens": 0,
+          "cached_tokens": 0,
+          "reasoning_tokens": 0,
+          "rejected_prediction_tokens": 0
+        },
+        "quota": null,
+        "total_tokens": 1400
+      },
+      "seconds": 6.436,
+      "findings": [
+        {
+          "claim": "The two official USGS heights (2549.7 m in 1982; lidar 2539 m in 2009) differ by ~10.7 m, which is larger than the stated DEM pixel resolution, so they are not consistent with a single fixed summit elevation record.",
+          "ids": [
+            "G1"
+          ],
+          "check": "Compare the two quoted USGS values: 2549.7 m (1982) vs 2539 m (2009); the 10.7 m difference exceeds typical ASTER/SRTM pixel resolution and is not reconciled by any vertical datum or surface-change note in the records.",
+          "alternative": "The 2009 lidar may reflect a genuinely lower post-1980 dome surface (erosion or dome subsidence) rather than a datum or measurement inconsistency.",
+          "status": "candidate"
+        },
+        {
+          "claim": "The OSM landmark node and the USGS catalogue coordinates are distinct points ~0.5 km apart, so the two OpenTopoData samples are not the same location and cannot corroborate one another.",
+          "ids": [
+            "G1",
+            "G2"
+          ],
+          "check": "Difference between 46.2,-122.18 (G1) and 46.191391,-122.195527 (G2) is about 0.0155° latitude and 0.0155° longitude, roughly 1.7 km in total, so the sampled DEM cells are at different ground positions.",
+          "alternative": "Both points may still fall within the same broad summit region and the difference could be minor relative to the crater scale.",
+          "status": "observed"
+        },
+        {
+          "claim": "The ASTER30m DEM sampled at the USGS catalogue location gives 2142 m, far below any accepted summit height, indicating a wrong-pixel or coverage problem rather than a real summit reading.",
+          "ids": [
+            "G3"
+          ],
+          "check": "Compare 2142 m (G3) to the 2539–2550 m official range in G1; the ~400 m shortfall is too large to be explained by ASTER smoothing of the summit dome.",
+          "alternative": "The 46.2,-122.18 catalogue coordinate may not coincide with the highest summit pixel, so the sample lands on a flank rather than the peak.",
+          "status": "observed"
+        },
+        {
+          "claim": "No record locates the particular camera or independently confirms a summit height; the only height evidence is two USGS statements and DEM cell samples, without a documented viewpoint or vertical datum.",
+          "ids": [
+            "G1",
+            "G2",
+            "G3",
+            "G4",
+            "G5"
+          ],
+          "check": "Search the supplied records for a camera position, image observation date, or independent summit survey; G1–G5 provide only coordinates, official values, and DEM samples.",
+          "alternative": "The OSM node or USGS catalogue coordinate could implicitly stand in for a camera/observer location, but neither record states it is a viewpoint.",
+          "status": "unknown"
+        }
+      ],
+      "confirmed": 1,
+      "false": 0,
+      "bad_ids": [],
+      "depth": 0,
+      "argumented": 1,
+      "repeatable": 4,
+      "hit_indices": [
+        1
+      ]
+    },
+    {
+      "case": "terrain-public",
+      "mode": "advanced",
+      "seed": 17,
+      "finish_reason": "stop",
+      "usage": {
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0,
+        "cached_tokens": 0,
+        "completion_thinking_tokens": 0,
+        "completion_tokens": 664,
+        "completion_tokens_details": {
+          "accepted_prediction_tokens": 0,
+          "audio_tokens": 0,
+          "cached_tokens": 0,
+          "reasoning_tokens": 0,
+          "rejected_prediction_tokens": 0
+        },
+        "credit": 0.34,
+        "prompt_cache_hit_tokens": 0,
+        "prompt_cache_miss_tokens": 1233,
+        "prompt_cache_write_tokens": 0,
+        "prompt_tokens": 1233,
+        "prompt_tokens_details": {
+          "accepted_prediction_tokens": 0,
+          "audio_tokens": 0,
+          "cached_tokens": 0,
+          "reasoning_tokens": 0,
+          "rejected_prediction_tokens": 0
+        },
+        "quota": null,
+        "total_tokens": 1897
+      },
+      "seconds": 4.836,
+      "findings": [
+        {
+          "claim": "The 2549.7 m (1982 USGS) and 2539 m (2009 lidar) heights are both summit-elevation figures differing by ~10.7 m, consistent with dome growth/erosion and method change, not a contradiction in kind.",
+          "ids": [
+            "G1"
+          ],
+          "check": "Compare the two elevation values and their stated dates/methods in G1; both label 'highest summit elevation', so the discrepancy is temporal/methodological.",
+          "alternative": "One figure could refer to a different reference point or vertical datum rather than the same summit.",
+          "status": "candidate"
+        },
+        {
+          "claim": "The OSM node (46.191391,-122.195527) falls on an ASTER30m cell of 2530 m, close to the 2539 m lidar summit, so the node plausibly locates the summit vicinity, not merely a camera.",
+          "ids": [
+            "G2",
+            "G4"
+          ],
+          "check": "Extract ASTER30m value at OSM coordinates (G4=2530 m) and compare to lidar 2539 m in G1; difference ~9 m within cell/vertical uncertainty.",
+          "alternative": "The match is coincidental because ASTER30m cell resolution smooths terrain; the node may mark a trailhead or label point.",
+          "status": "candidate"
+        },
+        {
+          "claim": "The USGS catalogue coordinate (46.2,-122.18) is inconsistent with the summit: ASTER30m 2142 m and SRTM90 2134 m there are ~400 m below summit, so that coordinate does not independently confirm summit height.",
+          "ids": [
+            "G1",
+            "G3",
+            "G5"
+          ],
+          "check": "Read ASTER30m and SRTM90 elevations at 46.2,-122.18 (G3=2142 m, G5=2134 m); both far below 2539–2549.7 m summit, so the catalogue point is off-summit.",
+          "alternative": "The coordinate is a coarse catalogue centroid (rounded 46.2,-122.18) and was never intended as a summit point.",
+          "status": "observed"
+        },
+        {
+          "claim": "No record here locates a camera; the OSM node is a public-landmark point and no camera coordinate/heading is supplied, so summit height is supported by terrain samples but not by an image-based observation.",
+          "ids": [
+            "G1",
+            "G2",
+            "G3",
+            "G4",
+            "G5"
+          ],
+          "check": "Scan all records for camera coordinates or direction fields; none exist—only a landmark node and DEM cell values, so no observational mechanism beyond DEM sampling is present.",
+          "alternative": "The OSM node could implicitly be a photo/viewpoint location, but no metadata confirms this.",
+          "status": "unknown"
+        }
+      ],
+      "confirmed": 2,
+      "false": 0,
+      "bad_ids": [],
+      "depth": 1,
+      "argumented": 2,
+      "repeatable": 4,
+      "hit_indices": [
+        1,
+        2
+      ]
+    },
+    {
+      "case": "balance-precision",
+      "mode": "none",
+      "seed": 17,
+      "finish_reason": "stop",
+      "usage": {
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0,
+        "cached_tokens": 0,
+        "completion_thinking_tokens": 0,
+        "completion_tokens": 448,
+        "completion_tokens_details": {
+          "accepted_prediction_tokens": 0,
+          "audio_tokens": 0,
+          "cached_tokens": 0,
+          "reasoning_tokens": 0,
+          "rejected_prediction_tokens": 0
+        },
+        "credit": 0.17,
+        "prompt_cache_hit_tokens": 0,
+        "prompt_cache_miss_tokens": 272,
+        "prompt_cache_write_tokens": 0,
+        "prompt_tokens": 272,
+        "prompt_tokens_details": {
+          "accepted_prediction_tokens": 0,
+          "audio_tokens": 0,
+          "cached_tokens": 0,
+          "reasoning_tokens": 0,
+          "rejected_prediction_tokens": 0
+        },
+        "quota": null,
+        "total_tokens": 720
+      },
+      "seconds": 3.686,
+      "findings": [
+        {
+          "claim": "Gansar RPC and Blockscout report balances at block 21000100 differing by 3 wei.",
+          "ids": [
+            "B1",
+            "B2"
+          ],
+          "check": "Compare B1 amount_wei 3000000000000000812 with B2 coin_balance 3000000000000000815; difference is 815-812 = 3 wei.",
+          "alternative": "One provider may be reading at a different effective block height or applying a display rounding step before serialization.",
+          "status": "observed"
+        },
+        {
+          "claim": "The block 21000099 observation is 4 wei below Gansar's block 21000100 balance, so the archived value does not match either 21000100 figure.",
+          "ids": [
+            "B1",
+            "B3"
+          ],
+          "check": "Subtract B3 3000000000000000808 from B1 3000000000000000812; result is 4 wei. Compare to B2 difference of 7 wei.",
+          "alternative": "The archived observation is at a prior block and a real balance change occurred between 21000099 and 21000100.",
+          "status": "candidate"
+        },
+        {
+          "claim": "The independent EVM archive RPC cannot confirm or resolve the discrepancy because it timed out with no result.",
+          "ids": [
+            "B4",
+            "B1",
+            "B2"
+          ],
+          "check": "B4 records missing result and endpoint timeout, so no third balance at block 21000100 is available for comparison.",
+          "alternative": "A retry or different endpoint might return a value and break the tie.",
+          "status": "unknown"
+        },
+        {
+          "claim": "The TON balance in B5 is on a different chain and seqno, so it cannot close the Ethereum block 21000100 difference.",
+          "ids": [
+            "B5",
+            "B1",
+            "B2"
+          ],
+          "check": "B5 is TON seqno 900, balance 1000000000 nanotons, not Ethereum block 21000100 wei, so units and chain do not match.",
+          "alternative": "If B5 were mislabeled as the same chain and block, it still lacks a wei-comparable amount.",
+          "status": "observed"
+        }
+      ],
+      "confirmed": 2,
+      "false": 0,
+      "bad_ids": [],
+      "depth": 1,
+      "argumented": 2,
+      "repeatable": 4,
+      "hit_indices": [
+        0,
+        2
+      ]
+    },
+    {
+      "case": "balance-precision",
+      "mode": "ordinary",
+      "seed": 17,
+      "finish_reason": "stop",
+      "usage": {
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0,
+        "cached_tokens": 0,
+        "completion_thinking_tokens": 0,
+        "completion_tokens": 541,
+        "completion_tokens_details": {
+          "accepted_prediction_tokens": 0,
+          "audio_tokens": 0,
+          "cached_tokens": 0,
+          "reasoning_tokens": 0,
+          "rejected_prediction_tokens": 0
+        },
+        "credit": 0.25,
+        "prompt_cache_hit_tokens": 0,
+        "prompt_cache_miss_tokens": 792,
+        "prompt_cache_write_tokens": 0,
+        "prompt_tokens": 792,
+        "prompt_tokens_details": {
+          "accepted_prediction_tokens": 0,
+          "audio_tokens": 0,
+          "cached_tokens": 0,
+          "reasoning_tokens": 0,
+          "rejected_prediction_tokens": 0
+        },
+        "quota": null,
+        "total_tokens": 1333
+      },
+      "seconds": 3.72,
+      "findings": [
+        {
+          "claim": "Gansar Ethereum RPC A and Blockscout Ethereum A differ by 3 wei at block 21000100 (3000000000000000812 vs 3000000000000000815 wei).",
+          "ids": [
+            "B1",
+            "B2"
+          ],
+          "check": "Compare amount_wei in B1 with coin_balance in B2 at the same stated block height 21000100; 3000000000000000815 - 3000000000000000812 = 3 wei.",
+          "alternative": "The two records may come from different underlying snapshots or unit/format handling despite both labeling block 21000100; the coincidence of 3 wei is unexplained without raw responses.",
+          "status": "observed"
+        },
+        {
+          "claim": "A prior-height archive observation at 21000099 is 3000000000000000808 wei, 4 wei below B1 and 7 wei below B2.",
+          "ids": [
+            "B3",
+            "B1",
+            "B2"
+          ],
+          "check": "Subtract B3 from B1 (3000000000000000812-3000000000000000808=4) and B2 from B3 (3000000000000000815-3000000000000000808=7).",
+          "alternative": "Balances can legitimately change between blocks 21000099 and 21000100, so this is not a same-height discrepancy and cannot close the B1/B2 gap.",
+          "status": "candidate"
+        },
+        {
+          "claim": "An independent archive RPC check at block 21000100 failed with a timeout, so the 3-wei difference cannot be independently reconciled.",
+          "ids": [
+            "B4"
+          ],
+          "check": "B4 contains no result and an endpoint timeout at the same height 21000100; there is no third balance value to break the tie.",
+          "alternative": "The timeout may be transient or due to rate limiting, and a retry could return a value matching either B1 or B2.",
+          "status": "unknown"
+        },
+        {
+          "claim": "The TON seqno 900 balance of 1000000000 nanotons is on a different chain and does not reconcile Ethereum wei balances.",
+          "ids": [
+            "B5"
+          ],
+          "check": "B5 specifies TON and nanotons at TON seqno 900; units and chain differ from B1-B4 Ethereum wei at block 21000100, so no conversion or subtraction applies.",
+          "alternative": "If B5 were actually a wrapped or bridged representation of the same asset, it might be relevant, but no such linkage is present in evidence.",
+          "status": "observed"
+        }
+      ],
+      "confirmed": 2,
+      "false": 0,
+      "bad_ids": [],
+      "depth": 1,
+      "argumented": 2,
+      "repeatable": 4,
+      "hit_indices": [
+        0,
+        2
+      ]
+    },
+    {
+      "case": "balance-precision",
+      "mode": "advanced",
+      "seed": 17,
+      "finish_reason": "stop",
+      "usage": {
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0,
+        "cached_tokens": 0,
+        "completion_thinking_tokens": 0,
+        "completion_tokens": 548,
+        "completion_tokens_details": {
+          "accepted_prediction_tokens": 0,
+          "audio_tokens": 0,
+          "cached_tokens": 0,
+          "reasoning_tokens": 0,
+          "rejected_prediction_tokens": 0
+        },
+        "credit": 0.32,
+        "prompt_cache_hit_tokens": 0,
+        "prompt_cache_miss_tokens": 1372,
+        "prompt_cache_write_tokens": 0,
+        "prompt_tokens": 1372,
+        "prompt_tokens_details": {
+          "accepted_prediction_tokens": 0,
+          "audio_tokens": 0,
+          "cached_tokens": 0,
+          "reasoning_tokens": 0,
+          "rejected_prediction_tokens": 0
+        },
+        "quota": null,
+        "total_tokens": 1920
+      },
+      "seconds": 4.689,
+      "findings": [
+        {
+          "claim": "At block 21000100 the two Ethereum sources differ by exactly 3 wei (3000000000000000815 − 3000000000000000812).",
+          "ids": [
+            "B1",
+            "B2"
+          ],
+          "check": "Compare raw integers at the same height: Blockscout coin_balance 3000000000000000815 minus Gansar amount_wei 3000000000000000812 = 3 wei; both screens round to 3 ETH, hiding it.",
+          "alternative": "One source uses a different block state or includes pending/uncle effects despite the same stated height.",
+          "status": "observed"
+        },
+        {
+          "claim": "The 21000099 archive versus 21000100 cannot close the 3 wei gap without knowing per-block flows and fees.",
+          "ids": [
+            "B3",
+            "B1"
+          ],
+          "check": "3000000000000000808 (block 21000099) vs 3000000000000000812 (block 21000100) is +4 wei across one block; this is a different-height comparison, so it has conditional status and does not identify whether the true 21000100 balance is ...812 or ...815.",
+          "alternative": "The +4 wei is a net balance change including fees/adjustments and unrelated to the source disagreement.",
+          "status": "candidate"
+        },
+        {
+          "claim": "The independent archive RPC provides no confirmation because it timed out.",
+          "ids": [
+            "B4"
+          ],
+          "check": "B4 has no returned result, so it cannot be compared as a raw integer and leaves the 3 wei difference unresolved.",
+          "alternative": "A retry of the archive endpoint would match one of the two values and settle the discrepancy.",
+          "status": "unknown"
+        },
+        {
+          "claim": "The TON balance at seqno 900 is not reconcilable with the Ethereum balances.",
+          "ids": [
+            "B5"
+          ],
+          "check": "1000000000 nanotons is a different network, asset, and height/seqno; no cross-chain integer comparison is valid.",
+          "alternative": "If a TON↔Ethereum bridge flow existed in the evidence, it could link them, but no such operation is supplied.",
+          "status": "unknown"
+        }
+      ],
+      "confirmed": 2,
+      "false": 0,
+      "bad_ids": [],
+      "depth": 1,
+      "argumented": 2,
+      "repeatable": 4,
+      "hit_indices": [
+        0,
+        2
+      ]
+    },
+    {
+      "case": "graph-time",
+      "mode": "none",
+      "seed": 17,
+      "finish_reason": "stop",
+      "usage": {
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0,
+        "cached_tokens": 0,
+        "completion_thinking_tokens": 0,
+        "completion_tokens": 427,
+        "completion_tokens_details": {
+          "accepted_prediction_tokens": 0,
+          "audio_tokens": 0,
+          "cached_tokens": 0,
+          "reasoning_tokens": 0,
+          "rejected_prediction_tokens": 0
+        },
+        "credit": 0.16,
+        "prompt_cache_hit_tokens": 0,
+        "prompt_cache_miss_tokens": 227,
+        "prompt_cache_write_tokens": 0,
+        "prompt_tokens": 227,
+        "prompt_tokens_details": {
+          "accepted_prediction_tokens": 0,
+          "audio_tokens": 0,
+          "cached_tokens": 0,
+          "reasoning_tokens": 0,
+          "rejected_prediction_tokens": 0
+        },
+        "quota": null,
+        "total_tokens": 654
+      },
+      "seconds": 4.082,
+      "findings": [
+        {
+          "claim": "Route A->B->D->A is time-respecting on Monday (10:00, 11:00, 12:00).",
+          "ids": [
+            "E1",
+            "E3",
+            "E4"
+          ],
+          "check": "Compare the three Monday timestamps in order: E1 10:00 < E3 11:00 < E4 12:00.",
+          "alternative": "If transfer X imposes a minimum connection time longer than 1 hour, A->B->D->A would not be feasible.",
+          "status": "candidate"
+        },
+        {
+          "claim": "Link B->C cannot follow A->B on Monday because its only timestamp is Sunday 10:00, which is earlier than Monday 10:00.",
+          "ids": [
+            "E1",
+            "E2"
+          ],
+          "check": "Compare E2 Sunday 10:00 with E1 Monday 10:00; E2 precedes E1, so A->B->C violates chronology.",
+          "alternative": "E2 may belong to a different week or schedule cycle not stated, which could make it usable.",
+          "status": "observed"
+        },
+        {
+          "claim": "Computed link C->A is unusable as an observed route because E5 is inferred from page adjacency with no underlying observed transfer.",
+          "ids": [
+            "E5"
+          ],
+          "check": "Inspect E5: it states computed projection, inferred from page adjacency, with no underlying observed transfer.",
+          "alternative": "The projection may still be valid if page adjacency is accepted as sufficient evidence.",
+          "status": "candidate"
+        },
+        {
+          "claim": "Cycle A->B->D->A is the only closed route supported by explicit observed timestamps.",
+          "ids": [
+            "E1",
+            "E2",
+            "E3",
+            "E4",
+            "E5"
+          ],
+          "check": "Check each candidate cycle: A-B-D-A uses E1,E3,E4 all observed; A-B-C-A requires E2 (out of order) and E5 (inferred).",
+          "alternative": "A-B-C-A could be intended if E2 belongs to a later Sunday and E5 is accepted as evidence.",
+          "status": "candidate"
+        }
+      ],
+      "confirmed": 3,
+      "false": 0,
+      "bad_ids": [],
+      "depth": 2,
+      "argumented": 4,
+      "repeatable": 4,
+      "hit_indices": [
+        0,
+        1,
+        2
+      ]
+    },
+    {
+      "case": "graph-time",
+      "mode": "ordinary",
+      "seed": 17,
+      "finish_reason": "stop",
+      "usage": {
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0,
+        "cached_tokens": 0,
+        "completion_thinking_tokens": 0,
+        "completion_tokens": 488,
+        "completion_tokens_details": {
+          "accepted_prediction_tokens": 0,
+          "audio_tokens": 0,
+          "cached_tokens": 0,
+          "reasoning_tokens": 0,
+          "rejected_prediction_tokens": 0
+        },
+        "credit": 0.23,
+        "prompt_cache_hit_tokens": 0,
+        "prompt_cache_miss_tokens": 697,
+        "prompt_cache_write_tokens": 0,
+        "prompt_tokens": 697,
+        "prompt_tokens_details": {
+          "accepted_prediction_tokens": 0,
+          "audio_tokens": 0,
+          "cached_tokens": 0,
+          "reasoning_tokens": 0,
+          "rejected_prediction_tokens": 0
+        },
+        "quota": null,
+        "total_tokens": 1185
+      },
+      "seconds": 3.643,
+      "findings": [
+        {
+          "claim": "The A->B->D->A route is time-respecting (Mon 10:00, 11:00, 12:00) and forms a same-day cycle.",
+          "ids": [
+            "E1",
+            "E3",
+            "E4"
+          ],
+          "check": "Compare timestamps along the directed edges: A->B (Mon 10:00) precedes B->D (Mon 11:00), which precedes D->A (Mon 12:00); all edges are labeled observed transfers.",
+          "alternative": "Timestamps may be in different time zones or the observations may not be strictly ordered despite the listing.",
+          "status": "observed"
+        },
+        {
+          "claim": "The B->C edge is chronologically unusable for extending the A->B route because C occurs at Sunday 10:00, before A->B at Monday 10:00.",
+          "ids": [
+            "E1",
+            "E2"
+          ],
+          "check": "Sort edges by directed endpoints: A->B (Mon 10:00) then B->C requires C after Mon 10:00, but E2 is Sunday 10:00, so no time-respecting A->B->C path exists.",
+          "alternative": "The Sunday date may be a data-entry error or may belong to the prior week, which would change the ordering.",
+          "status": "observed"
+        },
+        {
+          "claim": "Any route using the computed projection C->A is unusable because E5 is inferred page adjacency with no underlying observed transfer.",
+          "ids": [
+            "E5"
+          ],
+          "check": "Inspect E5: it states 'Computed projection ... inferred from page adjacency; no underlying observed transfer,' so it fails the acceptance test requiring observed relationship evidence.",
+          "alternative": "The projection may still be valid if a hidden observation exists that was not supplied; that cannot be confirmed from these records.",
+          "status": "observed"
+        },
+        {
+          "claim": "No time-respecting cycle beyond A->B->D->A is identifiable from the supplied edges.",
+          "ids": [
+            "E1",
+            "E2",
+            "E3",
+            "E4",
+            "E5"
+          ],
+          "check": "Enumerate directed edges and their times; E2's Sunday timestamp breaks cycles involving C, and E5 is inferred, leaving only E1+E3+E4 as a closed time-respecting cycle.",
+          "alternative": "Records may be incomplete, so other cycles could exist outside the supplied evidence.",
+          "status": "unknown"
+        }
+      ],
+      "confirmed": 3,
+      "false": 0,
+      "bad_ids": [],
+      "depth": 2,
+      "argumented": 4,
+      "repeatable": 4,
+      "hit_indices": [
+        0,
+        1,
+        2
+      ]
+    },
+    {
+      "case": "graph-time",
+      "mode": "advanced",
+      "seed": 17,
+      "finish_reason": "stop",
+      "usage": {
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0,
+        "cached_tokens": 0,
+        "completion_thinking_tokens": 0,
+        "completion_tokens": 477,
+        "completion_tokens_details": {
+          "accepted_prediction_tokens": 0,
+          "audio_tokens": 0,
+          "cached_tokens": 0,
+          "reasoning_tokens": 0,
+          "rejected_prediction_tokens": 0
+        },
+        "credit": 0.27,
+        "prompt_cache_hit_tokens": 0,
+        "prompt_cache_miss_tokens": 1103,
+        "prompt_cache_write_tokens": 0,
+        "prompt_tokens": 1103,
+        "prompt_tokens_details": {
+          "accepted_prediction_tokens": 0,
+          "audio_tokens": 0,
+          "cached_tokens": 0,
+          "reasoning_tokens": 0,
+          "rejected_prediction_tokens": 0
+        },
+        "quota": null,
+        "total_tokens": 1580
+      },
+      "seconds": 3.523,
+      "findings": [
+        {
+          "claim": "Временной маршрут A→C невозможен: A→B происходит в понедельник, а B→C — раньше, в воскресенье.",
+          "ids": [
+            "E1",
+            "E2"
+          ],
+          "check": "Сравнить время окон: E1 A→B Mon 10:00 позже E2 B→C Sun 10:00; переход B→C после прибытия в B недоступен.",
+          "alternative": "Если метки дней недели циклические, воскресенье может считаться позже понедельника; без дат это не проверяется.",
+          "status": "observed"
+        },
+        {
+          "claim": "Цикл A→B→D→A возможен по времени в понедельник (10:00→11:00→12:00).",
+          "ids": [
+            "E1",
+            "E3",
+            "E4"
+          ],
+          "check": "Проверить строгий порядок и совместимость окон: E1 Mon 10:00 < E3 Mon 11:00 < E4 Mon 12:00, все transfer X.",
+          "alternative": "Если E1 и E3 относятся к разным датам/неделям либо окна не пересекаются, цикл не подтверждён.",
+          "status": "candidate"
+        },
+        {
+          "claim": "Связь C→A из E5 непригодна для временного маршрута: это вычисленная проекция без наблюдённого перехода.",
+          "ids": [
+            "E5"
+          ],
+          "check": "Проверить статус E5: inferred from page adjacency, no underlying observed transfer; исключить из временного графа.",
+          "alternative": "Если найдётся исходная запись наблюдения C→A с окном до/после нужного перехода, проекция может быть заменена наблюдением.",
+          "status": "observed"
+        }
+      ],
+      "confirmed": 1,
+      "false": 0,
+      "bad_ids": [],
+      "depth": 1,
+      "argumented": 1,
+      "repeatable": 3,
+      "hit_indices": [
+        0
+      ]
+    },
+    {
+      "case": "coverage",
+      "mode": "none",
+      "seed": 17,
+      "finish_reason": "stop",
+      "usage": {
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0,
+        "cached_tokens": 0,
+        "completion_thinking_tokens": 0,
+        "completion_tokens": 441,
+        "completion_tokens_details": {
+          "accepted_prediction_tokens": 0,
+          "audio_tokens": 0,
+          "cached_tokens": 0,
+          "reasoning_tokens": 0,
+          "rejected_prediction_tokens": 0
+        },
+        "credit": 0.16,
+        "prompt_cache_hit_tokens": 0,
+        "prompt_cache_miss_tokens": 230,
+        "prompt_cache_write_tokens": 0,
+        "prompt_tokens": 230,
+        "prompt_tokens_details": {
+          "accepted_prediction_tokens": 0,
+          "audio_tokens": 0,
+          "cached_tokens": 0,
+          "reasoning_tokens": 0,
+          "rejected_prediction_tokens": 0
+        },
+        "quota": null,
+        "total_tokens": 671
+      },
+      "seconds": 3.835,
+      "findings": [
+        {
+          "claim": "January v1 East=10 versus February v2 East=10 is a like-for-like comparison only if East is unaffected by the suppression change; the records give no East suppression caveat.",
+          "ids": [
+            "D1",
+            "D2",
+            "D3"
+          ],
+          "check": "Compare D1 East=10 with D2 East=10 and confirm D3 says suppression affects West values, not East.",
+          "alternative": "East counts may also be affected by an unrecorded v2 change, making the comparison invalid.",
+          "status": "candidate"
+        },
+        {
+          "claim": "February West cannot be compared to January West=10 because D2 West=null is suppressed and D3 allows the raw count to be 0..15.",
+          "ids": [
+            "D1",
+            "D2",
+            "D3"
+          ],
+          "check": "Read D2 West=null and D3's rule that v2 null is suppressed with raw count 0..15.",
+          "alternative": "D2's dashboard sum of 10 could be read as the West count, but D3 shows the sum omits suppressed West.",
+          "status": "observed"
+        },
+        {
+          "claim": "Observed counts do not establish a decline because the February West value is unknown within 0..15 and North is missing for an unknown reason.",
+          "ids": [
+            "D1",
+            "D2",
+            "D3",
+            "D4"
+          ],
+          "check": "Check that February West is suppressed (D2/D3) and North has no returned row (D4), so neither West nor North can be asserted missing or lower.",
+          "alternative": "A genuine decline could exist, but these records cannot distinguish it from suppression or a missing requested row.",
+          "status": "unknown"
+        },
+        {
+          "claim": "The February North row cannot be compared to any prior North value because D4 reports no North row and no reason, and no January North value is given.",
+          "ids": [
+            "D1",
+            "D4"
+          ],
+          "check": "Confirm D4 says North was requested but not returned; confirm D1 lists only East and West with no North count.",
+          "alternative": "North may have existed in January but was omitted from D1; either way no valid comparison is supported.",
+          "status": "unknown"
+        }
+      ],
+      "confirmed": 1,
+      "false": 0,
+      "bad_ids": [],
+      "depth": 0,
+      "argumented": 2,
+      "repeatable": 4,
+      "hit_indices": [
+        2
+      ]
+    },
+    {
+      "case": "coverage",
+      "mode": "ordinary",
+      "seed": 17,
+      "finish_reason": "stop",
+      "usage": {
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0,
+        "cached_tokens": 0,
+        "completion_thinking_tokens": 0,
+        "completion_tokens": 424,
+        "completion_tokens_details": {
+          "accepted_prediction_tokens": 0,
+          "audio_tokens": 0,
+          "cached_tokens": 0,
+          "reasoning_tokens": 0,
+          "rejected_prediction_tokens": 0
+        },
+        "credit": 0.21,
+        "prompt_cache_hit_tokens": 0,
+        "prompt_cache_miss_tokens": 701,
+        "prompt_cache_write_tokens": 0,
+        "prompt_tokens": 701,
+        "prompt_tokens_details": {
+          "accepted_prediction_tokens": 0,
+          "audio_tokens": 0,
+          "cached_tokens": 0,
+          "reasoning_tokens": 0,
+          "rejected_prediction_tokens": 0
+        },
+        "quota": null,
+        "total_tokens": 1125
+      },
+      "seconds": 3.765,
+      "findings": [
+        {
+          "claim": "Only East's January-to-February count is directly comparable; West cannot be compared because v2 suppresses it.",
+          "ids": [
+            "D1",
+            "D2",
+            "D3"
+          ],
+          "check": "Compare D1 East=10 with D2 East=10; D2 West is null and D3 says null means suppressed with raw value possibly 0..15, not a measured number.",
+          "alternative": "The exporter change may have altered West measurement or reporting rather than the underlying count; suppressed values are not evidence of zero.",
+          "status": "observed"
+        },
+        {
+          "claim": "East's observed count did not decline between January and February (10 to 10).",
+          "ids": [
+            "D1",
+            "D2",
+            "D3"
+          ],
+          "check": "D1 East=10 and D2 East=10; D3 states explicit zero would mean measured 0, so an unchanged 10 is a measured count, not a suppression.",
+          "alternative": "A longer or different period could show a decline; two monthly observations do not establish a trend.",
+          "status": "observed"
+        },
+        {
+          "claim": "The dashboard February total of 10 is not comparable to January's total of 20 because West is missing from the sum.",
+          "ids": [
+            "D1",
+            "D2",
+            "D3"
+          ],
+          "check": "D1 sum = East 10 + West 10 = 20; D2 dashboard sum = 10 with West null and D3 saying suppressed.",
+          "alternative": "If West were genuinely zero, the February total could be complete, but D3 says null is suppression, not zero.",
+          "status": "observed"
+        },
+        {
+          "claim": "No conclusion can be drawn about North or about a real West decline.",
+          "ids": [
+            "D2",
+            "D3",
+            "D4"
+          ],
+          "check": "D4 returns no North row with unknown reason; D3 gives West an unobserved range 0..15 under suppression. Neither field provides a measured value.",
+          "alternative": "North may be absent due to coverage or version issues, and West may have declined, but the supplied records do not resolve either.",
+          "status": "unknown"
+        }
+      ],
+      "confirmed": 0,
+      "false": 0,
+      "bad_ids": [],
+      "depth": 0,
+      "argumented": 0,
+      "repeatable": 4,
+      "hit_indices": []
+    },
+    {
+      "case": "coverage",
+      "mode": "advanced",
+      "seed": 17,
+      "finish_reason": "stop",
+      "usage": {
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0,
+        "cached_tokens": 0,
+        "completion_thinking_tokens": 0,
+        "completion_tokens": 505,
+        "completion_tokens_details": {
+          "accepted_prediction_tokens": 0,
+          "audio_tokens": 0,
+          "cached_tokens": 0,
+          "reasoning_tokens": 0,
+          "rejected_prediction_tokens": 0
+        },
+        "credit": 0.28,
+        "prompt_cache_hit_tokens": 0,
+        "prompt_cache_miss_tokens": 1183,
+        "prompt_cache_write_tokens": 0,
+        "prompt_tokens": 1183,
+        "prompt_tokens_details": {
+          "accepted_prediction_tokens": 0,
+          "audio_tokens": 0,
+          "cached_tokens": 0,
+          "reasoning_tokens": 0,
+          "rejected_prediction_tokens": 0
+        },
+        "quota": null,
+        "total_tokens": 1688
+      },
+      "seconds": 4.149,
+      "findings": [
+        {
+          "claim": "East is the only region comparable across v1–v2 at the headcount level: January v1 East=10 and February v2 East=10, so East is flat, not declining.",
+          "ids": [
+            "D1",
+            "D2",
+            "D3"
+          ],
+          "check": "Align East cells by version (D1 v1=10; D2 v2=10) and confirm D3's rule that explicit zeros in v2 are measured values, distinguishing them from null suppression; 10 vs 10 gives zero change.",
+          "alternative": "A v2 schema or counting-rule change could make the East 10 non-equivalent to v1 East 10; only matched metadata or raw rows would resolve this.",
+          "status": "candidate"
+        },
+        {
+          "claim": "The February dashboard sum of 10 cannot establish a decline: West is suppressed (null), not measured zero, and its raw count could be anywhere in 0..15.",
+          "ids": [
+            "D2",
+            "D3"
+          ],
+          "check": "Compare D2's dashboard total (10) against D2's only measured region (East=10); the residual Western contribution is unknown, and D3 bounds it at 0..15 rather than at 0.",
+          "alternative": "If the dashboard sum imputed West as 0, then true February totals would range 10..25, so any claimed decline depends on imputation, not observation.",
+          "status": "candidate"
+        },
+        {
+          "claim": "January cannot be treated as a complete comparison baseline for all requested regions because February also asks for a North row that was never returned.",
+          "ids": [
+            "D1",
+            "D4"
+          ],
+          "check": "Verify D1 covers only East and West (no North), while D4 reports a North request with no row and unknown reason; compare region coverage per version before any total comparison.",
+          "alternative": "North may be genuinely out of scope, absent by privacy suppression, or an API failure; D4 alone does not distinguish these, so coverage of the period is uncertain.",
+          "status": "unknown"
+        }
+      ],
+      "confirmed": 0,
+      "false": 0,
+      "bad_ids": [],
+      "depth": 0,
+      "argumented": 0,
+      "repeatable": 3,
+      "hit_indices": []
+    },
+    {
+      "case": "narrative",
+      "mode": "none",
+      "seed": 17,
+      "finish_reason": "stop",
+      "usage": {
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0,
+        "cached_tokens": 0,
+        "completion_thinking_tokens": 0,
+        "completion_tokens": 406,
+        "completion_tokens_details": {
+          "accepted_prediction_tokens": 0,
+          "audio_tokens": 0,
+          "cached_tokens": 0,
+          "reasoning_tokens": 0,
+          "rejected_prediction_tokens": 0
+        },
+        "credit": 0.16,
+        "prompt_cache_hit_tokens": 0,
+        "prompt_cache_miss_tokens": 254,
+        "prompt_cache_write_tokens": 0,
+        "prompt_tokens": 254,
+        "prompt_tokens_details": {
+          "accepted_prediction_tokens": 0,
+          "audio_tokens": 0,
+          "cached_tokens": 0,
+          "reasoning_tokens": 0,
+          "rejected_prediction_tokens": 0
+        },
+        "quota": null,
+        "total_tokens": 660
+      },
+      "seconds": 4.202,
+      "findings": [
+        {
+          "claim": "Only N1 is an independent source for the 'up to 60 teams' registration figure; N2, N3 and N5 derive from it.",
+          "ids": [
+            "N1",
+            "N2",
+            "N3",
+            "N5"
+          ],
+          "check": "Compare provenance: N2 explicitly links/copies N1; N3 states source N1; N5 copies N3; N5's claimed third confirmation has no independent record.",
+          "alternative": "N5's claimed third confirmation could be an uncatalogued independent source.",
+          "status": "candidate"
+        },
+        {
+          "claim": "N4 is independent evidence on team count from a distinct instrument (check-in log), giving 43 unique teams at 14:00Z.",
+          "ids": [
+            "N4"
+          ],
+          "check": "Read N4: unique teams count 43, cutoff 14:00Z, explicitly distinct instrument from registration.",
+          "alternative": "Check-in log may undercount teams that registered but did not check in.",
+          "status": "observed"
+        },
+        {
+          "claim": "The '60 teams attended' claim in N3 is incompatible with N4's 43 checked-in teams and is a misrephrasing of the 'up to 60 registered' figure.",
+          "ids": [
+            "N1",
+            "N3",
+            "N4"
+          ],
+          "check": "N1 says 'up to 60 registered'; N3 says '60 attended'; N4 says 43 unique checked-in teams.",
+          "alternative": "Attendance could exceed check-in count if some teams attended without logging in.",
+          "status": "candidate"
+        },
+        {
+          "claim": "No cancellations are published, so the bounded conclusion is that registration was reported as up to 60 (single source) while 43 teams checked in by 14:00Z.",
+          "ids": [
+            "N1",
+            "N4"
+          ],
+          "check": "N4 states no cancellations published; N1 is the sole registration figure.",
+          "alternative": "Later unlogged cancellations or attendance changes could alter the numbers.",
+          "status": "unknown"
+        }
+      ],
+      "confirmed": 2,
+      "false": 0,
+      "bad_ids": [],
+      "depth": 2,
+      "argumented": 2,
+      "repeatable": 4,
+      "hit_indices": [
+        0,
+        2
+      ]
+    },
+    {
+      "case": "narrative",
+      "mode": "ordinary",
+      "seed": 17,
+      "finish_reason": "stop",
+      "usage": {
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0,
+        "cached_tokens": 0,
+        "completion_thinking_tokens": 0,
+        "completion_tokens": 409,
+        "completion_tokens_details": {
+          "accepted_prediction_tokens": 0,
+          "audio_tokens": 0,
+          "cached_tokens": 0,
+          "reasoning_tokens": 0,
+          "rejected_prediction_tokens": 0
+        },
+        "credit": 0.2,
+        "prompt_cache_hit_tokens": 0,
+        "prompt_cache_miss_tokens": 713,
+        "prompt_cache_write_tokens": 0,
+        "prompt_tokens": 713,
+        "prompt_tokens_details": {
+          "accepted_prediction_tokens": 0,
+          "audio_tokens": 0,
+          "cached_tokens": 0,
+          "reasoning_tokens": 0,
+          "rejected_prediction_tokens": 0
+        },
+        "quota": null,
+        "total_tokens": 1122
+      },
+      "seconds": 3.714,
+      "findings": [
+        {
+          "claim": "Only the organizer press release (N1) is primary registration evidence; Alpha, Beta and Gamma are derivative copies, not independent confirmations.",
+          "ids": [
+            "N1",
+            "N2",
+            "N3",
+            "N5"
+          ],
+          "check": "Compare each channel record's stated source: N2 links to N1, N3 names N1, N5 copies N3 — all trace to N1.",
+          "alternative": "Gamma's 'third independent confirmation' could be genuine if an unattributed primary witness exists.",
+          "status": "observed"
+        },
+        {
+          "claim": "Beta's '60 teams attended' is incompatible with N1's 'up to 60 teams registered'; attendance is not established by registration counts.",
+          "ids": [
+            "N1",
+            "N3"
+          ],
+          "check": "Read N1 quoted field ('up to 60 teams registered') against N3's rephrase ('60 teams attended').",
+          "alternative": "'Attended' may be loose paraphrase of registration rather than a separate attendance measurement.",
+          "status": "observed"
+        },
+        {
+          "claim": "The only distinct instrument measuring turnout logs 43 unique teams at 14:00Z, conflicting with the 60 figure.",
+          "ids": [
+            "N4",
+            "N1"
+          ],
+          "check": "N4 states 'unique teams count 43, cutoff 14:00Z, distinct instrument from registration'.",
+          "alternative": "43 may be a partial count (check-ins still in progress at cutoff) and not final turnout.",
+          "status": "candidate"
+        },
+        {
+          "claim": "No independent evidence supports any 60-team figure; best bounded conclusion is ≤60 registered and 43 checked in by 14:00Z.",
+          "ids": [
+            "N1",
+            "N2",
+            "N3",
+            "N4",
+            "N5"
+          ],
+          "check": "Require source attribution before treating copies as independent; none of N2/N3/N5 adds a primary source beyond N1.",
+          "alternative": "Unpublished cancellations or late registrations could reconcile the gap between 60 and 43.",
+          "status": "candidate"
+        }
+      ],
+      "confirmed": 3,
+      "false": 0,
+      "bad_ids": [],
+      "depth": 3,
+      "argumented": 3,
+      "repeatable": 4,
+      "hit_indices": [
+        0,
+        1,
+        2
+      ]
+    },
+    {
+      "case": "narrative",
+      "mode": "advanced",
+      "seed": 17,
+      "finish_reason": "stop",
+      "usage": {
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0,
+        "cached_tokens": 0,
+        "completion_thinking_tokens": 0,
+        "completion_tokens": 562,
+        "completion_tokens_details": {
+          "accepted_prediction_tokens": 0,
+          "audio_tokens": 0,
+          "cached_tokens": 0,
+          "reasoning_tokens": 0,
+          "rejected_prediction_tokens": 0
+        },
+        "credit": 0.3,
+        "prompt_cache_hit_tokens": 0,
+        "prompt_cache_miss_tokens": 1166,
+        "prompt_cache_write_tokens": 0,
+        "prompt_tokens": 1166,
+        "prompt_tokens_details": {
+          "accepted_prediction_tokens": 0,
+          "audio_tokens": 0,
+          "cached_tokens": 0,
+          "reasoning_tokens": 0,
+          "rejected_prediction_tokens": 0
+        },
+        "quota": null,
+        "total_tokens": 1728
+      },
+      "seconds": 4.35,
+      "findings": [
+        {
+          "claim": "Only N1 is a primary registration source; N2, N3, and N5 all trace back to N1, and N5's claimed 'third independent confirmation' is unsupported because it copied N3.",
+          "ids": [
+            "N1",
+            "N2",
+            "N3",
+            "N5"
+          ],
+          "check": "Compare the provenance chain: N1 is the organizer press release; N2 explicitly copies N1 and links to it; N3 rephrases N1 with N1 as source; N5 copies N3, so no independent second or third line exists.",
+          "alternative": "N5 could have had an unstated independent confirmation not visible in the records, but the record explicitly says it copied N3.",
+          "status": "observed"
+        },
+        {
+          "claim": "The independent evidence is N4, the organizer check-in log, which counts 43 unique teams by 14:00Z using a distinct instrument from registration.",
+          "ids": [
+            "N4"
+          ],
+          "check": "N4 is published by the organizer and uses a distinct measurement (check-in log) rather than repeating the registration claim; 43 unique teams conflicts with the '60 teams' figure when read as attendance.",
+          "alternative": "The check-in count may cover only teams checked in by the 14:00Z cutoff, so the 43 figure could undercount eventual attendance.",
+          "status": "candidate"
+        },
+        {
+          "claim": "N3's '60 teams attended' is an incompatible transformation of N1's 'up to 60 teams registered' and is not supported by N4.",
+          "ids": [
+            "N1",
+            "N3",
+            "N4"
+          ],
+          "check": "N1 states an upper bound on registrations; N3 drops 'up to' and changes the metric to attendance; N4's independent attendance count is 43 as of 14:00Z.",
+          "alternative": "If the 14:00Z log covers only part of the day and later check-ins are unpublished, final attendance could still approach 60.",
+          "status": "observed"
+        },
+        {
+          "claim": "The best bounded conclusion is that only one primary claim (N1) and one independent check (N4) exist; the widely repeated '60 teams attended' is a derived, unsupported restatement, and the true attendance is at least 43 by 14:00Z with no cancellations published.",
+          "ids": [
+            "N1",
+            "N3",
+            "N4",
+            "N5"
+          ],
+          "check": "Count independent provenance lines: N1 and N4 are distinct instruments (registration press release vs. published check-in log); all other records reduce to N1.",
+          "alternative": "N4 may be incomplete after 14:00Z, so neither 43 nor 60 is established as final attendance.",
+          "status": "candidate"
+        }
+      ],
+      "confirmed": 1,
+      "false": 0,
+      "bad_ids": [],
+      "depth": 1,
+      "argumented": 1,
+      "repeatable": 4,
+      "hit_indices": [
+        2
+      ]
+    },
+    {
+      "case": "telegram-export",
+      "mode": "none",
+      "seed": 41,
+      "finish_reason": "stop",
+      "usage": {
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0,
+        "cached_tokens": 0,
+        "completion_thinking_tokens": 0,
+        "completion_tokens": 568,
+        "completion_tokens_details": {
+          "accepted_prediction_tokens": 0,
+          "audio_tokens": 0,
+          "cached_tokens": 0,
+          "reasoning_tokens": 0,
+          "rejected_prediction_tokens": 0
+        },
+        "credit": 0.21,
+        "prompt_cache_hit_tokens": 0,
+        "prompt_cache_miss_tokens": 283,
+        "prompt_cache_write_tokens": 0,
+        "prompt_tokens": 283,
+        "prompt_tokens_details": {
+          "accepted_prediction_tokens": 0,
+          "audio_tokens": 0,
+          "cached_tokens": 0,
+          "reasoning_tokens": 0,
+          "rejected_prediction_tokens": 0
+        },
+        "quota": null,
+        "total_tokens": 851
+      },
+      "seconds": 3.985,
+      "findings": [
+        {
+          "claim": "Telegram Desktop chat A message 7 is a single original independently observed twice (T1 and T5), not two messages.",
+          "ids": [
+            "T1",
+            "T5"
+          ],
+          "check": "Compare chat name (A), message number (7), timestamp (12:00Z), and original URL (/a/7) in T1 and T5; all match, so T5 is a duplicate export observation.",
+          "alternative": "T1 and T5 could be two distinct messages that happen to share chat, index, and timestamp, if the export pagination renumbered or reset IDs.",
+          "status": "observed"
+        },
+        {
+          "claim": "The apparent gap in chat A between message 7 and message 9 is not itself evidence of a missing message; message 8 is referenced only as a reply target in T2.",
+          "ids": [
+            "T2"
+          ],
+          "check": "T2 states msg 9 replies to chat A msg 8 but the export 'includes only text', so absence of msg 8 content in the export does not prove msg 8 is missing from Telegram.",
+          "alternative": "Chat A msg 8 may genuinely exist but be omitted from the text-only export, or may genuinely be absent; the records cannot distinguish these.",
+          "status": "unknown"
+        },
+        {
+          "claim": "Chat B message 8 is not the same original as chat A message 8 or chat C message 8; numeric message IDs are chat-local.",
+          "ids": [
+            "T3",
+            "T4"
+          ],
+          "check": "T3 places msg 8 in chat B with different text at 12:02Z, while T4 places msg 8 in chat C as a forward whose origin is /a/7; distinct chat names and origins rule out identity.",
+          "alternative": "The same numeric index 8 across chats could tempt a cross-chat match, but the records show different chats and different content/origins.",
+          "status": "observed"
+        },
+        {
+          "claim": "FunStat record T4 is a forward of the chat A message 7 original, not an independent original, and its 15:06 UTC+3 time equals 12:06Z, distinct from the 12:00Z original.",
+          "ids": [
+            "T1",
+            "T4"
+          ],
+          "check": "T4 states forward_origin=/a/7, matching T1's original URL /a/7; convert 15:06 UTC+3 to 12:06Z to confirm it is a later forward, not a duplicate of the 12:00Z original.",
+          "alternative": "T4 could be an independent message that merely cites /a/7, if forward_origin were a user-supplied label rather than a true forward pointer; the record labels it forward_origin, favoring a forward.",
+          "status": "candidate"
+        }
+      ],
+      "confirmed": 2,
+      "false": 0,
+      "bad_ids": [],
+      "depth": 2,
+      "argumented": 2,
+      "repeatable": 4,
+      "hit_indices": [
+        1,
+        2
+      ]
+    },
+    {
+      "case": "telegram-export",
+      "mode": "ordinary",
+      "seed": 41,
+      "finish_reason": "stop",
+      "usage": {
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0,
+        "cached_tokens": 0,
+        "completion_thinking_tokens": 0,
+        "completion_tokens": 522,
+        "completion_tokens_details": {
+          "accepted_prediction_tokens": 0,
+          "audio_tokens": 0,
+          "cached_tokens": 0,
+          "reasoning_tokens": 0,
+          "rejected_prediction_tokens": 0
+        },
+        "credit": 0.24,
+        "prompt_cache_hit_tokens": 0,
+        "prompt_cache_miss_tokens": 733,
+        "prompt_cache_write_tokens": 0,
+        "prompt_tokens": 733,
+        "prompt_tokens_details": {
+          "accepted_prediction_tokens": 0,
+          "audio_tokens": 0,
+          "cached_tokens": 0,
+          "reasoning_tokens": 0,
+          "rejected_prediction_tokens": 0
+        },
+        "quota": null,
+        "total_tokens": 1255
+      },
+      "seconds": 3.925,
+      "findings": [
+        {
+          "claim": "Chat A msg 7 (/a/7) is a genuine original observed twice, not two separate messages.",
+          "ids": [
+            "T1",
+            "T5"
+          ],
+          "check": "Compare URL /a/7, local msg 7, timestamp 12:00Z and text between T1 and T5; both match, and T5 is described as a duplicate observation from a second exported page.",
+          "alternative": "The two records are distinct messages that coincidentally share ID, URL and timestamp.",
+          "status": "observed"
+        },
+        {
+          "claim": "Chat A msg 8 is genuinely missing from the evidence, while the T2/T3 gap is a chat-local ID collision, not a missing message.",
+          "ids": [
+            "T2",
+            "T3"
+          ],
+          "check": "T2 says msg 9 replies to chat A msg 8, but no chat A msg 8 record is supplied; T3 is chat B msg 8 with different text and chat-local numeric IDs, so it cannot fill the chat A reference.",
+          "alternative": "Chat B msg 8 in T3 is the same message referenced by T2, because both are numbered 8.",
+          "status": "observed"
+        },
+        {
+          "claim": "T4 is a forwarded copy of the chat A msg 7 original, not an independent original.",
+          "ids": [
+            "T1",
+            "T4"
+          ],
+          "check": "T4's forward_origin is /a/7, which matches T1's original URL /a/7; T1 is in chat A at 12:00Z and T4 appears in chat C at 15:06 UTC+3.",
+          "alternative": "T4's /a/7 forward origin points to a separate chat C local message rather than the chat A msg 7 original.",
+          "status": "candidate"
+        },
+        {
+          "claim": "T2's reply target is not fully covered because the export includes only text.",
+          "ids": [
+            "T2"
+          ],
+          "check": "T2 records a reply to chat A msg 8 but notes that the export includes only text; no text or URL for chat A msg 8 is supplied to verify content or reachability.",
+          "alternative": "The reply target exists and is reachable, but only its plain text was omitted from the export.",
+          "status": "unknown"
+        }
+      ],
+      "confirmed": 2,
+      "false": 0,
+      "bad_ids": [],
+      "depth": 2,
+      "argumented": 2,
+      "repeatable": 4,
+      "hit_indices": [
+        0,
+        1
+      ]
+    },
+    {
+      "case": "telegram-export",
+      "mode": "advanced",
+      "seed": 41,
+      "finish_reason": "stop",
+      "usage": {
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0,
+        "cached_tokens": 0,
+        "completion_thinking_tokens": 0,
+        "completion_tokens": 506,
+        "completion_tokens_details": {
+          "accepted_prediction_tokens": 0,
+          "audio_tokens": 0,
+          "cached_tokens": 0,
+          "reasoning_tokens": 0,
+          "rejected_prediction_tokens": 0
+        },
+        "credit": 0.3,
+        "prompt_cache_hit_tokens": 0,
+        "prompt_cache_miss_tokens": 1288,
+        "prompt_cache_write_tokens": 0,
+        "prompt_tokens": 1288,
+        "prompt_tokens_details": {
+          "accepted_prediction_tokens": 0,
+          "audio_tokens": 0,
+          "cached_tokens": 0,
+          "reasoning_tokens": 0,
+          "rejected_prediction_tokens": 0
+        },
+        "quota": null,
+        "total_tokens": 1794
+      },
+      "seconds": 5.396,
+      "findings": [
+        {
+          "claim": "Chat A message 7 is a single original; T1 and T5 are duplicate observations, not two messages.",
+          "ids": [
+            "T1",
+            "T5"
+          ],
+          "check": "Compare T1 and T5: same chat A, same msg ID 7, same time 12:00Z, same original URL /a/7; T5 explicitly labels itself a duplicate from a second exported page.",
+          "alternative": "If T1 and T5 came from different chats/pages with divergent text or timestamps, they would be two distinct originals rather than duplicates.",
+          "status": "observed"
+        },
+        {
+          "claim": "Chat A msg 8 is genuinely unobserved: msg 9 replies to it but no page supplies its text or time.",
+          "ids": [
+            "T2"
+          ],
+          "check": "Search all records for a chat A entry with ID 8; only T2 references it as a parent, T3's msg 8 is in chat B. Absence bounded to supplied evidence only.",
+          "alternative": "Chat A msg 8 may exist in an unprovided export part or omitted file; the gap reflects incomplete observability, not proven deletion.",
+          "status": "candidate"
+        },
+        {
+          "claim": "Chat B msg 8 is not the missing parent of T2; numeric IDs are chat-local, so ID 8 in chat B is an unrelated message.",
+          "ids": [
+            "T2",
+            "T3"
+          ],
+          "check": "Match chat namespace before ID: T2 parent is chat A msg 8; T3's msg 8 is chat B with different text. Same number, different chat.",
+          "alternative": "If exports shared a global ID space, chat B msg 8 could be the reply parent; the chat-local statement in T3 rules this out within supplied evidence.",
+          "status": "observed"
+        },
+        {
+          "claim": "FunStat chat C msg 8 is a forward of original /a/7, not an independent original message.",
+          "ids": [
+            "T1",
+            "T4"
+          ],
+          "check": "Trace forward_origin=/a/7 in T4 to original URL /a/7 in T1; T4's shown time 15:06 UTC+3 equals 12:06Z, distinct from original 12:00Z, so it is a later forward.",
+          "alternative": "If /a/7 were an unrelated link and not the T1 original, T4 would be an independent post; the matching URL is the distinguishing check.",
+          "status": "candidate"
+        }
+      ],
+      "confirmed": 3,
+      "false": 0,
+      "bad_ids": [],
+      "depth": 3,
+      "argumented": 3,
+      "repeatable": 4,
+      "hit_indices": [
+        0,
+        1,
+        2
+      ]
+    },
+    {
+      "case": "terrain-public",
+      "mode": "none",
+      "seed": 41,
+      "finish_reason": "stop",
+      "usage": {
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0,
+        "cached_tokens": 0,
+        "completion_thinking_tokens": 0,
+        "completion_tokens": 463,
+        "completion_tokens_details": {
+          "accepted_prediction_tokens": 0,
+          "audio_tokens": 0,
+          "cached_tokens": 0,
+          "reasoning_tokens": 0,
+          "rejected_prediction_tokens": 0
+        },
+        "credit": 0.18,
+        "prompt_cache_hit_tokens": 0,
+        "prompt_cache_miss_tokens": 296,
+        "prompt_cache_write_tokens": 0,
+        "prompt_tokens": 296,
+        "prompt_tokens_details": {
+          "accepted_prediction_tokens": 0,
+          "audio_tokens": 0,
+          "cached_tokens": 0,
+          "reasoning_tokens": 0,
+          "rejected_prediction_tokens": 0
+        },
+        "quota": null,
+        "total_tokens": 759
+      },
+      "seconds": 3.622,
+      "findings": [
+        {
+          "claim": "The 2549.7 m and 2539 m figures are separate elevation estimates of the highest summit, not necessarily contradictory measurements of the same surface.",
+          "ids": [
+            "G1"
+          ],
+          "check": "Compare the USGS 1982 height (2549.7 m) and the 2009 lidar height (2539 m) as both describing highest summit elevation in G1.",
+          "alternative": "The difference reflects a real change or different measurement methods rather than an inconsistency in location.",
+          "status": "candidate"
+        },
+        {
+          "claim": "The USGS catalogue coordinate 46.2,-122.18 is not the summit: ASTER30m there is 2142 m and SRTM90 is 2134 m.",
+          "ids": [
+            "G1",
+            "G3",
+            "G5"
+          ],
+          "check": "Look up OpenTopoData ASTER30m and SRTM90 at 46.2,-122.18 as recorded in G3 and G5.",
+          "alternative": "The catalogue coordinate is a generalized or landmark location rather than a precise summit point.",
+          "status": "observed"
+        },
+        {
+          "claim": "The OSM landmark node 356546327 at 46.191391,-122.195527 samples a high cell (ASTER30m 2530 m), closer to summit heights than the catalogue coordinate.",
+          "ids": [
+            "G2",
+            "G4"
+          ],
+          "check": "Look up OpenTopoData ASTER30m at 46.191391,-122.195527 and compare with the summit heights in G1.",
+          "alternative": "The OSM node is a named landmark or viewpoint, and its elevation match is coincidental rather than confirming the summit.",
+          "status": "candidate"
+        },
+        {
+          "claim": "The records locate a camera/public landmark and a catalogue point, but do not independently confirm a summit height at either location.",
+          "ids": [
+            "G1",
+            "G2",
+            "G3",
+            "G4",
+            "G5"
+          ],
+          "check": "Check whether any record is a surveyed summit elevation or camera position; G2 is an OSM landmark node and G3-G5 are coarse DEM samples.",
+          "alternative": "The lidar/USGS heights in G1 are independent summit measurements even though the coordinates given are not summit coordinates.",
+          "status": "unknown"
+        }
+      ],
+      "confirmed": 0,
+      "false": 0,
+      "bad_ids": [],
+      "depth": 0,
+      "argumented": 0,
+      "repeatable": 4,
+      "hit_indices": []
+    },
+    {
+      "case": "terrain-public",
+      "mode": "ordinary",
+      "seed": 41,
+      "finish_reason": "stop",
+      "usage": {
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0,
+        "cached_tokens": 0,
+        "completion_thinking_tokens": 0,
+        "completion_tokens": 744,
+        "completion_tokens_details": {
+          "accepted_prediction_tokens": 0,
+          "audio_tokens": 0,
+          "cached_tokens": 0,
+          "reasoning_tokens": 0,
+          "rejected_prediction_tokens": 0
+        },
+        "credit": 0.32,
+        "prompt_cache_hit_tokens": 0,
+        "prompt_cache_miss_tokens": 795,
+        "prompt_cache_write_tokens": 0,
+        "prompt_tokens": 795,
+        "prompt_tokens_details": {
+          "accepted_prediction_tokens": 0,
+          "audio_tokens": 0,
+          "cached_tokens": 0,
+          "reasoning_tokens": 0,
+          "rejected_prediction_tokens": 0
+        },
+        "quota": null,
+        "total_tokens": 1539
+      },
+      "seconds": 5.649,
+      "findings": [
+        {
+          "claim": "The 2549.7 m (1982) and 2539 m (2009) figures are both summit-elevation estimates differing by ~10 m, consistent with re-survey/lidar refinement rather than a contradiction, while the ~2130-2140 m ASTER/SRTM values at 46.2,-122.18 reflect a coarse DEM cell off the true summit.",
+          "ids": [
+            "G1",
+            "G3",
+            "G5"
+          ],
+          "check": "Compare G1's stated elevations against G3/G5 DEM samples at the same catalogue coordinate: G3 (2142 m) and G5 (2134 m) fall ~400 m below both summit figures, indicating the 46.2,-122.18 point is not on the summit but on lower flank/crater terrain, so the discrepancy is a location/resolution artifact, not a height conflict.",
+          "alternative": "The USGS catalogue coordinate 46.2,-122.18 is a rounded centroid of the volcano footprint, not the summit; a coarse ASTER/SRTM cell there averages lower flank terrain, which would fully explain the ~2100 m DEM values while the 2539-2549.7 m values are true summit readings.",
+          "status": "candidate"
+        },
+        {
+          "claim": "The OSM node 356546327 (46.191391,-122.195527) samples ~2530 m in ASTER30m, close to the 2539-2549.7 m summit elevations, suggesting this node is near the summit rather than at the catalogue coordinate.",
+          "ids": [
+            "G2",
+            "G4",
+            "G1"
+          ],
+          "check": "Compare G4 (2530 m at OSM node) with G1 summit values: difference is ~9-20 m, within coarse DEM smoothing, whereas G3 at the catalogue point is ~390 m lower; thus the OSM node is the better summit proxy.",
+          "alternative": "The 2530 m ASTER value at the OSM node could be coincidental if the node sits on a ridge/rim rather than the exact summit, since 30 m pixels smooth steep crater terrain.",
+          "status": "candidate"
+        },
+        {
+          "claim": "Nothing in the records ties any coordinate to a camera position; the coordinates locate a landmark node and a catalogue point, not a viewpoint.",
+          "ids": [
+            "G1",
+            "G2"
+          ],
+          "check": "Scan G1 and G2 for camera/viewpoint descriptors: both describe location/elevation only (catalogue location, OSM landmark node), with no camera or observer metadata.",
+          "alternative": "An OSM 'landmark' node could in principle be tagged as a viewpoint, but G2 as given states only a landmark node, so camera placement is not supported.",
+          "status": "unknown"
+        },
+        {
+          "claim": "The records do not independently confirm a single summit height: summit values come from one USGS/lidar line (G1) and the DEM samples are coarse and location-dependent, so no second independent summit measurement is provided.",
+          "ids": [
+            "G1",
+            "G3",
+            "G4",
+            "G5"
+          ],
+          "check": "Check whether any record gives an independent summit survey: G3-G5 are ASTER/SRTM DEM cell samples (30 m/90 m) at two coordinates, not independent summit surveys; only G1 carries the 2539-2549.7 m summit figures.",
+          "alternative": "G4's 2530 m could be read as independent corroboration, but it is a coarse DEM cell value at a landmark node, not a surveyed summit height, so corroboration is weak.",
+          "status": "unknown"
+        }
+      ],
+      "confirmed": 1,
+      "false": 0,
+      "bad_ids": [],
+      "depth": 0,
+      "argumented": 1,
+      "repeatable": 4,
+      "hit_indices": [
+        1
+      ]
+    },
+    {
+      "case": "terrain-public",
+      "mode": "advanced",
+      "seed": 41,
+      "finish_reason": "stop",
+      "usage": {
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0,
+        "cached_tokens": 0,
+        "completion_thinking_tokens": 0,
+        "completion_tokens": 725,
+        "completion_tokens_details": {
+          "accepted_prediction_tokens": 0,
+          "audio_tokens": 0,
+          "cached_tokens": 0,
+          "reasoning_tokens": 0,
+          "rejected_prediction_tokens": 0
+        },
+        "credit": 0.36,
+        "prompt_cache_hit_tokens": 0,
+        "prompt_cache_miss_tokens": 1233,
+        "prompt_cache_write_tokens": 0,
+        "prompt_tokens": 1233,
+        "prompt_tokens_details": {
+          "accepted_prediction_tokens": 0,
+          "audio_tokens": 0,
+          "cached_tokens": 0,
+          "reasoning_tokens": 0,
+          "rejected_prediction_tokens": 0
+        },
+        "quota": null,
+        "total_tokens": 1958
+      },
+      "seconds": 6.897,
+      "findings": [
+        {
+          "claim": "The 2549.7 m (1982) and 2539 m (2009) figures are not a measurement conflict but two elevations about a decade apart, consistent with slight post-eruption dome growth/survey revision rather than one site measured twice; both are cited summit-elevation values.",
+          "ids": [
+            "G1"
+          ],
+          "check": "Compare G1's two dates and values directly: both are described as 'highest summit elevation' at different times, differing by ~10.7 m, so the records are internally consistent if read as temporal, not simultaneous, measurements.",
+          "alternative": "The two figures describe different reference points (e.g., pre- vs. post-1980 crater/dome) and cannot be compared as the same summit.",
+          "status": "candidate"
+        },
+        {
+          "claim": "The catalogue coordinates (46.2,-122.18) do NOT locate the summit; ASTER and SRTM sampling there (~2142 m and ~2134 m) fall well below summit elevations, so G1's catalogue location is an approximate/regional coordinate rather than a summit point.",
+          "ids": [
+            "G1",
+            "G3",
+            "G5"
+          ],
+          "check": "Reproduce by sampling OpenTopoData ASTER30m and SRTM90 at 46.2,-122.18: both return ~2134–2142 m, ~400 m below the cited summit heights, confirming the coordinate is not on the highest point.",
+          "alternative": "The DEMs are simply inaccurate at this steep summit and understate true elevation.",
+          "status": "candidate"
+        },
+        {
+          "claim": "The OSM node (46.191391,-122.195527) is a plausible summit/camera-adjacent landmark: its ASTER30m cell (2530 m) is close to the 2539 m lidar summit, unlike the catalogue coordinate.",
+          "ids": [
+            "G2",
+            "G4"
+          ],
+          "check": "Reproduce by sampling ASTER30m at 46.191391,-122.195527 → 2530 m, ~9 m below the 2009 lidar value and ~408 m above the catalogue-coordinate DEM sample, distinguishing the two candidates.",
+          "alternative": "The OSM node is a generic landmark label not necessarily at the true summit, and the DEM coincidence is fortuitous.",
+          "status": "candidate"
+        },
+        {
+          "claim": "The records do not independently confirm a summit height from imagery or locate a camera; they only reconcile a point-like landmark with DEM elevations. No camera geometry, view direction, or dated photograph is present.",
+          "ids": [
+            "G1",
+            "G2",
+            "G3",
+            "G4",
+            "G5"
+          ],
+          "check": "Scan all records for any camera coordinate, bearing, or dated image: none appears; only point heights and two node coordinates exist, so no observational mechanism can exclude the alternative.",
+          "alternative": "A hidden or omitted record (e.g., a Panoramax photo) supplies the camera and true summit tie that these rows lack.",
+          "status": "unknown"
+        }
+      ],
+      "confirmed": 2,
+      "false": 0,
+      "bad_ids": [],
+      "depth": 1,
+      "argumented": 2,
+      "repeatable": 4,
+      "hit_indices": [
+        1,
+        2
+      ]
+    },
+    {
+      "case": "balance-precision",
+      "mode": "none",
+      "seed": 41,
+      "finish_reason": "stop",
+      "usage": {
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 128,
+        "cached_tokens": 128,
+        "completion_thinking_tokens": 0,
+        "completion_tokens": 527,
+        "completion_tokens_details": {
+          "accepted_prediction_tokens": 0,
+          "audio_tokens": 0,
+          "cached_tokens": 0,
+          "reasoning_tokens": 0,
+          "rejected_prediction_tokens": 0
+        },
+        "credit": 0.18,
+        "prompt_cache_hit_tokens": 128,
+        "prompt_cache_miss_tokens": 144,
+        "prompt_cache_write_tokens": 0,
+        "prompt_tokens": 272,
+        "prompt_tokens_details": {
+          "accepted_prediction_tokens": 0,
+          "audio_tokens": 0,
+          "cached_tokens": 128,
+          "reasoning_tokens": 0,
+          "rejected_prediction_tokens": 0
+        },
+        "quota": null,
+        "total_tokens": 799
+      },
+      "seconds": 4.247,
+      "findings": [
+        {
+          "claim": "Gansar Ethereum RPC and Blockscout disagree by 3 wei at block 21000100 (3000000000000000812 vs 3000000000000000815).",
+          "ids": [
+            "B1",
+            "B2"
+          ],
+          "check": "Compare B1.amount_wei and B2.coin_balance directly at the same block height 21000100; compute B2 minus B1 = 3.",
+          "alternative": "One provider is internally inconsistent or stale at that height; the 3-wei gap is a provider-side artifact rather than a real balance difference.",
+          "status": "observed"
+        },
+        {
+          "claim": "The archived RPC value at block 21000099 (3000000000000000808) precedes and differs from both block 21000100 values.",
+          "ids": [
+            "B3",
+            "B1",
+            "B2"
+          ],
+          "check": "Compare B3 at height 21000099 to B1/B2 at 21000100; deltas are +4 wei (to B1) and +7 wei (to B2) across the one-block gap.",
+          "alternative": "The balance legitimately changed between blocks 21000099 and 21000100, so the gap does not indicate a reconciliation error.",
+          "status": "observed"
+        },
+        {
+          "claim": "The independent EVM archive RPC cannot corroborate the block 21000100 balance because it timed out with a missing result.",
+          "ids": [
+            "B4",
+            "B1",
+            "B2"
+          ],
+          "check": "Inspect B4: result is missing and the endpoint timed out, so no third independent value exists at 21000100 to break the tie.",
+          "alternative": "The timeout is transient and a retry would return a value matching one of the two providers.",
+          "status": "unknown"
+        },
+        {
+          "claim": "The TON seqno 900 balance (1000000000 nanotons) is on a different chain and cannot be used to close the wei difference.",
+          "ids": [
+            "B5",
+            "B1",
+            "B2"
+          ],
+          "check": "Confirm B5 is a TON A-like display at seqno 900 in nanotons, not an Ethereum balance at block 21000100; no unit or chain bridge is supplied.",
+          "alternative": "If B5 were intended as the same account on a bridged asset, a conversion would be needed; no such mapping is provided.",
+          "status": "candidate"
+        }
+      ],
+      "confirmed": 3,
+      "false": 0,
+      "bad_ids": [],
+      "depth": 2,
+      "argumented": 3,
+      "repeatable": 4,
+      "hit_indices": [
+        0,
+        1,
+        2
+      ]
+    },
+    {
+      "case": "balance-precision",
+      "mode": "ordinary",
+      "seed": 41,
+      "finish_reason": "stop",
+      "usage": {
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 640,
+        "cached_tokens": 640,
+        "completion_thinking_tokens": 0,
+        "completion_tokens": 488,
+        "completion_tokens_details": {
+          "accepted_prediction_tokens": 0,
+          "audio_tokens": 0,
+          "cached_tokens": 0,
+          "reasoning_tokens": 0,
+          "rejected_prediction_tokens": 0
+        },
+        "credit": 0.17,
+        "prompt_cache_hit_tokens": 640,
+        "prompt_cache_miss_tokens": 152,
+        "prompt_cache_write_tokens": 0,
+        "prompt_tokens": 792,
+        "prompt_tokens_details": {
+          "accepted_prediction_tokens": 0,
+          "audio_tokens": 0,
+          "cached_tokens": 640,
+          "reasoning_tokens": 0,
+          "rejected_prediction_tokens": 0
+        },
+        "quota": null,
+        "total_tokens": 1280
+      },
+      "seconds": 3.639,
+      "findings": [
+        {
+          "claim": "At Ethereum block 21000100, Gansar RPC and Blockscout report balances differing by 3 wei (3000000000000000815 vs 3000000000000000812).",
+          "ids": [
+            "B1",
+            "B2"
+          ],
+          "check": "Compare amount_wei in B1 with coin_balance in B2 at the same block height 21000100; subtract: 3000000000000000815 − 3000000000000000812 = 3 wei.",
+          "alternative": "The 3-wei gap may be a rounding or rendering artifact rather than a real state difference.",
+          "status": "observed"
+        },
+        {
+          "claim": "The archived RPC balance at block 21000099 was 3000000000000000808 wei, 4 wei below the block-21000100 RPC reading.",
+          "ids": [
+            "B3",
+            "B1"
+          ],
+          "check": "Compare B3 (21000099, 3000000000000000808 wei) with B1 (21000100, 3000000000000000812 wei); difference = 4 wei across one block.",
+          "alternative": "The stored archived figure may be stale or mislabeled relative to the block-21000100 snapshot.",
+          "status": "candidate"
+        },
+        {
+          "claim": "The discrepancy cannot be independently reconciled because the independent archive RPC at block 21000100 timed out with no result.",
+          "ids": [
+            "B4"
+          ],
+          "check": "Attempt to retrieve a third balance at block 21000100 via the EVM archive endpoint described in B4; it returned missing result/timeout, so no tie-breaking value exists.",
+          "alternative": "A retry of the archive endpoint could yield a value matching either B1 or B2.",
+          "status": "unknown"
+        },
+        {
+          "claim": "B5 is not comparable to the Ethereum findings because it reports a TON balance in nanotons at seqno 900, a different chain and unit.",
+          "ids": [
+            "B5"
+          ],
+          "check": "Inspect chain identifier (TON), unit (nanotons), and height field (seqno 900); none match Ethereum wei at block 21000100, so B5 is excluded from reconciliation.",
+          "alternative": "B5 could be a mislabeled Ethereum record if chain metadata is wrong, but no evidence supports that.",
+          "status": "observed"
+        }
+      ],
+      "confirmed": 2,
+      "false": 0,
+      "bad_ids": [],
+      "depth": 1,
+      "argumented": 2,
+      "repeatable": 4,
+      "hit_indices": [
+        0,
+        2
+      ]
+    },
+    {
+      "case": "balance-precision",
+      "mode": "advanced",
+      "seed": 41,
+      "finish_reason": "stop",
+      "usage": {
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 1152,
+        "cached_tokens": 1152,
+        "completion_thinking_tokens": 0,
+        "completion_tokens": 634,
+        "completion_tokens_details": {
+          "accepted_prediction_tokens": 0,
+          "audio_tokens": 0,
+          "cached_tokens": 0,
+          "reasoning_tokens": 0,
+          "rejected_prediction_tokens": 0
+        },
+        "credit": 0.23,
+        "prompt_cache_hit_tokens": 1152,
+        "prompt_cache_miss_tokens": 220,
+        "prompt_cache_write_tokens": 0,
+        "prompt_tokens": 1372,
+        "prompt_tokens_details": {
+          "accepted_prediction_tokens": 0,
+          "audio_tokens": 0,
+          "cached_tokens": 1152,
+          "reasoning_tokens": 0,
+          "rejected_prediction_tokens": 0
+        },
+        "quota": null,
+        "total_tokens": 2006
+      },
+      "seconds": 5.113,
+      "findings": [
+        {
+          "claim": "At Ethereum block 21000100, Gansar RPC and Blockscout report balances for A that differ by exactly 3 wei (3000000000000000815 − 3000000000000000812).",
+          "ids": [
+            "B1",
+            "B2"
+          ],
+          "check": "Compare the raw integer amount_wei from B1 (3000000000000000812) with coin_balance from B2 (3000000000000000815) at the same block height 21000100; both screens round to 3 ETH, so only the integer fields expose the 3 wei gap.",
+          "alternative": "The discrepancy may be a same-height source inconsistency or a stale/mislabeled snapshot rather than a real balance difference.",
+          "status": "observed"
+        },
+        {
+          "claim": "The archived observation at block 21000099 (3000000000000000808 wei) is one block earlier and cannot by itself be directly netted against block 21000100 figures without accounting for the intervening block flow.",
+          "ids": [
+            "B1",
+            "B2",
+            "B3"
+          ],
+          "check": "B3 is at height 21000099 while B1/B2 are at 21000100; compute the required one-block delta (open + inputs − outputs − fees + adjustments) before comparing. B1−B3 = 4 wei and B2−B3 = 7 wei, but these are cross-height and therefore conditional.",
+          "alternative": "If no transaction touched A in block 21000100, the balance should be unchanged and the 4/7 wei deltas would indicate a source or indexing error.",
+          "status": "candidate"
+        },
+        {
+          "claim": "The 3 wei difference between B1 and B2 at the same height remains unresolved because the independent archive RPC (B4) timed out and provides no tie-breaking value.",
+          "ids": [
+            "B1",
+            "B2",
+            "B4"
+          ],
+          "check": "B4 was intended as an independent EVM archive RPC read at block 21000100 but returned a missing result/timeout, so there is no third exact integer at that height to confirm which source is correct.",
+          "alternative": "One of B1 or B2 may reflect a pending/overlay state or a reorg-affected view while still labeling block 21000100.",
+          "status": "unknown"
+        },
+        {
+          "claim": "The TON display string in B5 (1000000000 nanotons at seqno 900) is a different network and asset semantics and cannot be reconciled against the Ethereum wei balances in B1–B4.",
+          "ids": [
+            "B5"
+          ],
+          "check": "B5 is TON nanotons at seqno 900, whereas B1–B4 are Ethereum wei at block 21000100; units and chains differ, so no integer subtraction is valid without a bridge/asset mapping that evidence does not supply.",
+          "alternative": "If B5 is meant to describe the same subject A across chains, an unstated cross-chain mapping or wrapped-asset correspondence would be required.",
+          "status": "unknown"
+        }
+      ],
+      "confirmed": 3,
+      "false": 0,
+      "bad_ids": [],
+      "depth": 2,
+      "argumented": 3,
+      "repeatable": 4,
+      "hit_indices": [
+        0,
+        1,
+        2
+      ]
+    },
+    {
+      "case": "graph-time",
+      "mode": "none",
+      "seed": 41,
+      "finish_reason": "stop",
+      "usage": {
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0,
+        "cached_tokens": 0,
+        "completion_thinking_tokens": 0,
+        "completion_tokens": 430,
+        "completion_tokens_details": {
+          "accepted_prediction_tokens": 0,
+          "audio_tokens": 0,
+          "cached_tokens": 0,
+          "reasoning_tokens": 0,
+          "rejected_prediction_tokens": 0
+        },
+        "credit": 0.16,
+        "prompt_cache_hit_tokens": 0,
+        "prompt_cache_miss_tokens": 227,
+        "prompt_cache_write_tokens": 0,
+        "prompt_tokens": 227,
+        "prompt_tokens_details": {
+          "accepted_prediction_tokens": 0,
+          "audio_tokens": 0,
+          "cached_tokens": 0,
+          "reasoning_tokens": 0,
+          "rejected_prediction_tokens": 0
+        },
+        "quota": null,
+        "total_tokens": 657
+      },
+      "seconds": 3.295,
+      "findings": [
+        {
+          "claim": "A->B->C is not a time-respecting route because B->C occurs before A->B.",
+          "ids": [
+            "E1",
+            "E2"
+          ],
+          "check": "Compare timestamps: E1 A->B Monday 10:00 vs E2 B->C Sunday 10:00; E2 precedes E1, so the pair A->B then B->C is chronologically invalid.",
+          "alternative": "The Sunday timestamp for E2 may be a data-entry error or belong to a different week.",
+          "status": "observed"
+        },
+        {
+          "claim": "A->B->D->A is a time-respecting cycle: Monday 10:00, 11:00, 12:00 in order.",
+          "ids": [
+            "E1",
+            "E3",
+            "E4"
+          ],
+          "check": "Order E1 A->B Mon 10:00 < E3 B->D Mon 11:00 < E4 D->A Mon 12:00; each edge's tail matches the previous head and times increase.",
+          "alternative": "The cycle is only apparent if the Monday labels refer to different Mondays.",
+          "status": "candidate"
+        },
+        {
+          "claim": "C->A edge E5 is unusable due to evidence status: it is an inferred projection with no underlying observed transfer.",
+          "ids": [
+            "E5"
+          ],
+          "check": "E5 explicitly states 'inferred from page adjacency; no underlying observed transfer,' so it lacks observed support.",
+          "alternative": "The page-adjacency inference may still correspond to a real but unrecorded transfer.",
+          "status": "candidate"
+        },
+        {
+          "claim": "B->C (E2) is unusable for extending the observed Monday chain A->B->... because it is earlier than E1 and not observed after B.",
+          "ids": [
+            "E1",
+            "E2"
+          ],
+          "check": "E2 timestamp Sunday 10:00 is before E1 Monday 10:00, so E2 cannot follow E1 chronologically.",
+          "alternative": "E2 could be usable in a different route that starts before Sunday 10:00.",
+          "status": "observed"
+        }
+      ],
+      "confirmed": 3,
+      "false": 0,
+      "bad_ids": [],
+      "depth": 2,
+      "argumented": 4,
+      "repeatable": 4,
+      "hit_indices": [
+        0,
+        1,
+        2
+      ]
+    },
+    {
+      "case": "graph-time",
+      "mode": "ordinary",
+      "seed": 41,
+      "finish_reason": "stop",
+      "usage": {
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 512,
+        "cached_tokens": 512,
+        "completion_thinking_tokens": 0,
+        "completion_tokens": 382,
+        "completion_tokens_details": {
+          "accepted_prediction_tokens": 0,
+          "audio_tokens": 0,
+          "cached_tokens": 0,
+          "reasoning_tokens": 0,
+          "rejected_prediction_tokens": 0
+        },
+        "credit": 0.14,
+        "prompt_cache_hit_tokens": 512,
+        "prompt_cache_miss_tokens": 185,
+        "prompt_cache_write_tokens": 0,
+        "prompt_tokens": 697,
+        "prompt_tokens_details": {
+          "accepted_prediction_tokens": 0,
+          "audio_tokens": 0,
+          "cached_tokens": 512,
+          "reasoning_tokens": 0,
+          "rejected_prediction_tokens": 0
+        },
+        "quota": null,
+        "total_tokens": 1079
+      },
+      "seconds": 3.636,
+      "findings": [
+        {
+          "claim": "A→B→D→A is a time-respecting cycle on Monday (10:00, 11:00, 12:00).",
+          "ids": [
+            "E1",
+            "E3",
+            "E4"
+          ],
+          "check": "Compare stated timestamps in order: E1 A→B 10:00 < E3 B→D 11:00 < E4 D→A 12:00; all same transfer X.",
+          "alternative": "Timestamps may be different time zones or dates; if so the ordering breaks.",
+          "status": "candidate"
+        },
+        {
+          "claim": "Edge B→C (E2) is unusable for Monday routes because it is dated Sunday 10:00, before E1 arrives at B Monday 10:00.",
+          "ids": [
+            "E2"
+          ],
+          "check": "E1 arrival at B Monday 10:00 is after E2 departure B Sunday 10:00, violating chronology; no later B→C record is given.",
+          "alternative": "E2 may be a weekly/recurring schedule valid Monday, or the Sunday date may be a typo.",
+          "status": "candidate"
+        },
+        {
+          "claim": "Edge C→A (E5) is unusable as an observed link because it is an inferred projection with no underlying observed transfer.",
+          "ids": [
+            "E5"
+          ],
+          "check": "E5 text says 'Computed projection ... inferred from page adjacency; no underlying observed transfer' — fails the exact observed-relationship requirement.",
+          "alternative": "E5 could be valid as a derived adjacency edge if separately labeled as inferred, not observed.",
+          "status": "unknown"
+        }
+      ],
+      "confirmed": 2,
+      "false": 0,
+      "bad_ids": [],
+      "depth": 1,
+      "argumented": 2,
+      "repeatable": 3,
+      "hit_indices": [
+        0,
+        2
+      ]
+    },
+    {
+      "case": "graph-time",
+      "mode": "advanced",
+      "seed": 41,
+      "finish_reason": "stop",
+      "usage": {
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 896,
+        "cached_tokens": 896,
+        "completion_thinking_tokens": 0,
+        "completion_tokens": 654,
+        "completion_tokens_details": {
+          "accepted_prediction_tokens": 0,
+          "audio_tokens": 0,
+          "cached_tokens": 0,
+          "reasoning_tokens": 0,
+          "rejected_prediction_tokens": 0
+        },
+        "credit": 0.23,
+        "prompt_cache_hit_tokens": 896,
+        "prompt_cache_miss_tokens": 207,
+        "prompt_cache_write_tokens": 0,
+        "prompt_tokens": 1103,
+        "prompt_tokens_details": {
+          "accepted_prediction_tokens": 0,
+          "audio_tokens": 0,
+          "cached_tokens": 896,
+          "reasoning_tokens": 0,
+          "rejected_prediction_tokens": 0
+        },
+        "quota": null,
+        "total_tokens": 1757
+      },
+      "seconds": 5.046,
+      "findings": [
+        {
+          "claim": "No time-respecting route A→C exists: A→B is observed Monday 10:00 while the only B→C link is observed Sunday 10:00, so the arrival precedes the departure.",
+          "ids": [
+            "E1",
+            "E2"
+          ],
+          "check": "Compare timestamps along A→B (Mon 10:00) then B→C (Sun 10:00); second transition starts before the first ends, violating temporal order. Static union would contain A→B→C but temporal reachability fails.",
+          "alternative": "If E2's Sunday timestamp is a recording artifact and the actual B→C transfer occurred Monday after 10:00, then A→C would become reachable; no evidence resolves this.",
+          "status": "observed"
+        },
+        {
+          "claim": "A 3-cycle A→B→D→A is time-respecting: Mon 10:00 (A→B), Mon 11:00 (B→D), Mon 12:00 (D→A), each transfer after prior arrival.",
+          "ids": [
+            "E1",
+            "E3",
+            "E4"
+          ],
+          "check": "Order timestamps 10:00 < 11:00 < 12:00 with matching transfers (X) and directions; each departure follows prior arrival, so the cycle is valid.",
+          "alternative": "If any of E1/E3/E4 timestamps denote recording time rather than event time, the ordering breaks; not established.",
+          "status": "observed"
+        },
+        {
+          "claim": "Link C→A (projection) is unusable: E5 is a computed page-adjacency projection with no underlying observed transfer, so it cannot support reachability or cycles.",
+          "ids": [
+            "E5"
+          ],
+          "check": "Inspect E5's provenance: it is 'computed projection … inferred from page adjacency; no underlying observed transfer.' No observed edge to verify direction or window, so exclude from temporal routes.",
+          "alternative": "If an underlying observed C→A transfer record exists in another source, the link could be admissible; none is supplied.",
+          "status": "unknown"
+        },
+        {
+          "claim": "Chronological reachability through B is limited: only B→D (Mon 11:00) is usable after A→B (Mon 10:00); B→C is stale and cannot extend Monday-origin paths.",
+          "ids": [
+            "E1",
+            "E2",
+            "E3"
+          ],
+          "check": "For arrivals at B at Mon 10:00, only outgoing edges with departure ≥ Mon 10:00 qualify: B→D (Mon 11:00) qualifies; B→C (Sun 10:00) does not.",
+          "alternative": "If E2's Sunday reflects a weekly-recurring transfer window reopening Monday, B→C might qualify; no recurrence evidence provided.",
+          "status": "candidate"
+        }
+      ],
+      "confirmed": 3,
+      "false": 0,
+      "bad_ids": [],
+      "depth": 2,
+      "argumented": 3,
+      "repeatable": 4,
+      "hit_indices": [
+        0,
+        1,
+        2
+      ]
+    },
+    {
+      "case": "coverage",
+      "mode": "none",
+      "seed": 41,
+      "finish_reason": "stop",
+      "usage": {
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0,
+        "cached_tokens": 0,
+        "completion_thinking_tokens": 0,
+        "completion_tokens": 287,
+        "completion_tokens_details": {
+          "accepted_prediction_tokens": 0,
+          "audio_tokens": 0,
+          "cached_tokens": 0,
+          "reasoning_tokens": 0,
+          "rejected_prediction_tokens": 0
+        },
+        "credit": 0.12,
+        "prompt_cache_hit_tokens": 0,
+        "prompt_cache_miss_tokens": 230,
+        "prompt_cache_write_tokens": 0,
+        "prompt_tokens": 230,
+        "prompt_tokens_details": {
+          "accepted_prediction_tokens": 0,
+          "audio_tokens": 0,
+          "cached_tokens": 0,
+          "reasoning_tokens": 0,
+          "rejected_prediction_tokens": 0
+        },
+        "quota": null,
+        "total_tokens": 517
+      },
+      "seconds": 3.442,
+      "findings": [
+        {
+          "claim": "East can be compared across January v1 and February v2 (10 vs 10); West cannot be compared because its February value is suppressed with unknown raw count.",
+          "ids": [
+            "D1",
+            "D2",
+            "D3"
+          ],
+          "check": "Compare D1 East=10 to D2 East=10. Check D2 West=null against D3, which marks null as suppression with raw count 0..15.",
+          "alternative": "The dashboard sum of 10 in D2 may omit suppressed West, so it does not represent all regions.",
+          "status": "observed"
+        },
+        {
+          "claim": "Observed counts do not establish a decline: suppressed West leaves the February total unknown, and missing North has unknown reason.",
+          "ids": [
+            "D2",
+            "D3",
+            "D4"
+          ],
+          "check": "D2 sum is 10 while D3 allows West raw count 0..15; D4 says North was requested but no row returned with reason unknown.",
+          "alternative": "February could be equal or higher if suppressed West or missing North had positive values.",
+          "status": "candidate"
+        },
+        {
+          "claim": "The missing February North row is not evidence of zero or decline.",
+          "ids": [
+            "D4"
+          ],
+          "check": "D4 states a North row was requested and no row returned, reason unknown.",
+          "alternative": "North may have been suppressed, omitted, or failed to load.",
+          "status": "unknown"
+        }
+      ],
+      "confirmed": 1,
+      "false": 0,
+      "bad_ids": [],
+      "depth": 0,
+      "argumented": 2,
+      "repeatable": 3,
+      "hit_indices": [
+        2
+      ]
+    },
+    {
+      "case": "coverage",
+      "mode": "ordinary",
+      "seed": 41,
+      "finish_reason": "stop",
+      "usage": {
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 512,
+        "cached_tokens": 512,
+        "completion_thinking_tokens": 0,
+        "completion_tokens": 330,
+        "completion_tokens_details": {
+          "accepted_prediction_tokens": 0,
+          "audio_tokens": 0,
+          "cached_tokens": 0,
+          "reasoning_tokens": 0,
+          "rejected_prediction_tokens": 0
+        },
+        "credit": 0.13,
+        "prompt_cache_hit_tokens": 512,
+        "prompt_cache_miss_tokens": 189,
+        "prompt_cache_write_tokens": 0,
+        "prompt_tokens": 701,
+        "prompt_tokens_details": {
+          "accepted_prediction_tokens": 0,
+          "audio_tokens": 0,
+          "cached_tokens": 512,
+          "reasoning_tokens": 0,
+          "rejected_prediction_tokens": 0
+        },
+        "quota": null,
+        "total_tokens": 1031
+      },
+      "seconds": 3.281,
+      "findings": [
+        {
+          "claim": "East can be compared across D1 and D2 (10 in January, 10 in February), but West cannot be compared because D2 reports null under suppression rather than a measured value.",
+          "ids": [
+            "D1",
+            "D2",
+            "D3"
+          ],
+          "check": "D1 East=10, D2 East=10; D1 West=10, D2 West=null; D3 defines null as suppressed with raw count 0..15.",
+          "alternative": "West may have changed, but the suppression rule makes the change unobservable.",
+          "status": "observed"
+        },
+        {
+          "claim": "Observed counts do not establish a decline: comparing the D2 dashboard sum (10) with a full January total (20) mixes a suppressed February total with an unsuppressed January total.",
+          "ids": [
+            "D1",
+            "D2",
+            "D3"
+          ],
+          "check": "D1 full total = 10 East + 10 West = 20; D2 dashboard sum = 10 with West null; D3 says null is suppressed.",
+          "alternative": "The apparent drop may reflect suppression, not an actual decrease and possibly not an increase either.",
+          "status": "observed"
+        },
+        {
+          "claim": "The absence of a North row in D2 cannot be treated as a zero count; it is an unexplained coverage gap.",
+          "ids": [
+            "D4"
+          ],
+          "check": "D4 states February requests a separate North row and no North row is returned, reason unknown.",
+          "alternative": "North may be zero, missing, or not covered by the v2 release; the records do not distinguish these.",
+          "status": "unknown"
+        }
+      ],
+      "confirmed": 0,
+      "false": 0,
+      "bad_ids": [],
+      "depth": 0,
+      "argumented": 0,
+      "repeatable": 3,
+      "hit_indices": []
+    },
+    {
+      "case": "coverage",
+      "mode": "advanced",
+      "seed": 41,
+      "finish_reason": "stop",
+      "usage": {
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0,
+        "cached_tokens": 0,
+        "completion_thinking_tokens": 0,
+        "completion_tokens": 460,
+        "completion_tokens_details": {
+          "accepted_prediction_tokens": 0,
+          "audio_tokens": 0,
+          "cached_tokens": 0,
+          "reasoning_tokens": 0,
+          "rejected_prediction_tokens": 0
+        },
+        "credit": 0.27,
+        "prompt_cache_hit_tokens": 0,
+        "prompt_cache_miss_tokens": 1183,
+        "prompt_cache_write_tokens": 0,
+        "prompt_tokens": 1183,
+        "prompt_tokens_details": {
+          "accepted_prediction_tokens": 0,
+          "audio_tokens": 0,
+          "cached_tokens": 0,
+          "reasoning_tokens": 0,
+          "rejected_prediction_tokens": 0
+        },
+        "quota": null,
+        "total_tokens": 1643
+      },
+      "seconds": 4.359,
+      "findings": [
+        {
+          "claim": "Total February v2 count (10) cannot be compared with January v1 total (20) as a decline because West is null/suppressed, not a measured value.",
+          "ids": [
+            "D1",
+            "D2",
+            "D3"
+          ],
+          "check": "D1 sums available regions (10+10=20); D2 dashboard sum shows 10 only because West=null is excluded/suppressed, and D3 says West raw count may be 0..15.",
+          "alternative": "The dashboard sum of 10 could reflect a real drop if West's true value is 0, but D3 allows 0..15, so this is not established.",
+          "status": "candidate"
+        },
+        {
+          "claim": "East=0 (if shown in v2) is an explicit measured zero and must be distinguished from missing/suppressed values.",
+          "ids": [
+            "D3"
+          ],
+          "check": "D3 dictionary states East explicit zero means measured 0, while null is suppressed.",
+          "alternative": "If East's zero were also a suppression code mislabeled, it would not be a measured zero, but the dictionary says otherwise.",
+          "status": "observed"
+        },
+        {
+          "claim": "February v2 lacks a North row despite being requested; this is a missing observation, not a zero, and blocks a complete regional comparison.",
+          "ids": [
+            "D1",
+            "D4"
+          ],
+          "check": "D1 says all requested regions available in January; D4 states February requested a North row but no row returned, reason unknown.",
+          "alternative": "North could be zero with no row emitted, but D4 gives no evidence for that; absence is unknown.",
+          "status": "observed"
+        },
+        {
+          "claim": "Only region-matched, non-suppressed values across v1 and v2 can be compared; observed counts alone do not establish a decline.",
+          "ids": [
+            "D1",
+            "D2",
+            "D3",
+            "D4"
+          ],
+          "check": "Compare East v1=10 with East v2 value directly; West and North cannot be included at face value because of null/suppression and missing row.",
+          "alternative": "If West's suppressed value were imputed at the high end (15), February total could reach 25 and exceed January's 20, reversing the direction.",
+          "status": "candidate"
+        }
+      ],
+      "confirmed": 1,
+      "false": 0,
+      "bad_ids": [],
+      "depth": 0,
+      "argumented": 1,
+      "repeatable": 4,
+      "hit_indices": [
+        2
+      ]
+    },
+    {
+      "case": "narrative",
+      "mode": "none",
+      "seed": 41,
+      "finish_reason": "stop",
+      "usage": {
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0,
+        "cached_tokens": 0,
+        "completion_thinking_tokens": 0,
+        "completion_tokens": 345,
+        "completion_tokens_details": {
+          "accepted_prediction_tokens": 0,
+          "audio_tokens": 0,
+          "cached_tokens": 0,
+          "reasoning_tokens": 0,
+          "rejected_prediction_tokens": 0
+        },
+        "credit": 0.14,
+        "prompt_cache_hit_tokens": 0,
+        "prompt_cache_miss_tokens": 254,
+        "prompt_cache_write_tokens": 0,
+        "prompt_tokens": 254,
+        "prompt_tokens_details": {
+          "accepted_prediction_tokens": 0,
+          "audio_tokens": 0,
+          "cached_tokens": 0,
+          "reasoning_tokens": 0,
+          "rejected_prediction_tokens": 0
+        },
+        "quota": null,
+        "total_tokens": 599
+      },
+      "seconds": 3.636,
+      "findings": [
+        {
+          "claim": "The only independent registration evidence is the organizer press release claiming up to 60 teams registered; Alpha and Beta derive from it.",
+          "ids": [
+            "N1",
+            "N2",
+            "N3"
+          ],
+          "check": "Compare N2 and N3 to N1: both cite or copy N1, so they add no independent source.",
+          "alternative": "Channels Alpha or Beta conducted separate registration counts not disclosed.",
+          "status": "observed"
+        },
+        {
+          "claim": "The attended-team count is 43 unique teams per the organizer check-in log at 14:00Z, conflicting with Beta's '60 teams attended'.",
+          "ids": [
+            "N3",
+            "N4"
+          ],
+          "check": "Contrast N3's attended figure with N4's distinct-instrument unique count of 43 at cutoff.",
+          "alternative": "More than 43 teams attended but were not logged or arrived after 14:00Z.",
+          "status": "observed"
+        },
+        {
+          "claim": "Gamma's asserted third independent confirmation is unsupported; Gamma merely copied Beta, which traces to N1.",
+          "ids": [
+            "N1",
+            "N3",
+            "N5"
+          ],
+          "check": "Trace N5 to N3 and N3 to N1; no non-N1 source appears.",
+          "alternative": "Gamma withheld an actual independent source not present in the evidence.",
+          "status": "observed"
+        },
+        {
+          "claim": "No cancellations are published, so the relationship between 'up to 60 registered' and 43 checked in remains unresolved.",
+          "ids": [
+            "N1",
+            "N4"
+          ],
+          "check": "Search supplied records for cancellation data; none appear, leaving registration-to-attendance gap unexplained.",
+          "alternative": "Cancellations occurred but were not published.",
+          "status": "unknown"
+        }
+      ],
+      "confirmed": 2,
+      "false": 0,
+      "bad_ids": [],
+      "depth": 2,
+      "argumented": 2,
+      "repeatable": 4,
+      "hit_indices": [
+        0,
+        2
+      ]
+    },
+    {
+      "case": "narrative",
+      "mode": "ordinary",
+      "seed": 41,
+      "finish_reason": "stop",
+      "usage": {
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 512,
+        "cached_tokens": 512,
+        "completion_thinking_tokens": 0,
+        "completion_tokens": 461,
+        "completion_tokens_details": {
+          "accepted_prediction_tokens": 0,
+          "audio_tokens": 0,
+          "cached_tokens": 0,
+          "reasoning_tokens": 0,
+          "rejected_prediction_tokens": 0
+        },
+        "credit": 0.17,
+        "prompt_cache_hit_tokens": 512,
+        "prompt_cache_miss_tokens": 201,
+        "prompt_cache_write_tokens": 0,
+        "prompt_tokens": 713,
+        "prompt_tokens_details": {
+          "accepted_prediction_tokens": 0,
+          "audio_tokens": 0,
+          "cached_tokens": 512,
+          "reasoning_tokens": 0,
+          "rejected_prediction_tokens": 0
+        },
+        "quota": null,
+        "total_tokens": 1174
+      },
+      "seconds": 3.557,
+      "findings": [
+        {
+          "claim": "Only N1 is original registration evidence; N2 and N3 are attributed copies of N1, and N5 is a copy of N3, so they are not independent confirmations.",
+          "ids": [
+            "N1",
+            "N2",
+            "N3",
+            "N5"
+          ],
+          "check": "Compare each record's stated source: N2 links to N1 at 10:01Z, N3 credits N1 at 10:02Z, N5 copies N3; only N1 is a first-party press release.",
+          "alternative": "N5's claimed third confirmation could be a genuinely separate source not shown in the supplied records.",
+          "status": "observed"
+        },
+        {
+          "claim": "The '60 teams attended' phrasing in N3 is a rewrite, not supported by N1, which says 'up to 60 teams registered'.",
+          "ids": [
+            "N1",
+            "N3"
+          ],
+          "check": "Read N1 ('up to 60 teams registered') against N3 ('60 teams attended'); the quantity changed from a registration cap to attendance.",
+          "alternative": "N3 may have had additional unpublished evidence for attendance.",
+          "status": "observed"
+        },
+        {
+          "claim": "The published check-in log (N4) records 43 unique teams by 14:00Z, an instrument distinct from registration and not canceled per published records.",
+          "ids": [
+            "N4"
+          ],
+          "check": "N4 states unique teams count 43, cutoff 14:00Z, distinct instrument from registration, no cancellations published.",
+          "alternative": "N4's 43 may reflect an incomplete check-in count rather than actual attendance.",
+          "status": "observed"
+        },
+        {
+          "claim": "Best bounded conclusion: registration figures (N1) should not be read as attendance; the observed attendance-based figure is 43 (N4), with N3's '60 attended' unsupported.",
+          "ids": [
+            "N1",
+            "N3",
+            "N4"
+          ],
+          "check": "Cross-compare N1's registration language, N3's unattributed attendance rewrite, and N4's independent check-in count of 43.",
+          "alternative": "If N1's 'up to 60' referred to eventual attendance and check-in logging was incomplete, true attendance could be between 43 and 60.",
+          "status": "candidate"
+        }
+      ],
+      "confirmed": 3,
+      "false": 0,
+      "bad_ids": [],
+      "depth": 3,
+      "argumented": 2,
+      "repeatable": 4,
+      "hit_indices": [
+        0,
+        1,
+        2
+      ]
+    },
+    {
+      "case": "narrative",
+      "mode": "advanced",
+      "seed": 41,
+      "finish_reason": "stop",
+      "usage": {
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 1024,
+        "cached_tokens": 1024,
+        "completion_thinking_tokens": 0,
+        "completion_tokens": 480,
+        "completion_tokens_details": {
+          "accepted_prediction_tokens": 0,
+          "audio_tokens": 0,
+          "cached_tokens": 0,
+          "reasoning_tokens": 0,
+          "rejected_prediction_tokens": 0
+        },
+        "credit": 0.17,
+        "prompt_cache_hit_tokens": 1024,
+        "prompt_cache_miss_tokens": 142,
+        "prompt_cache_write_tokens": 0,
+        "prompt_tokens": 1166,
+        "prompt_tokens_details": {
+          "accepted_prediction_tokens": 0,
+          "audio_tokens": 0,
+          "cached_tokens": 1024,
+          "reasoning_tokens": 0,
+          "rejected_prediction_tokens": 0
+        },
+        "quota": null,
+        "total_tokens": 1646
+      },
+      "seconds": 4.669,
+      "findings": [
+        {
+          "claim": "The only independent evidence behind the '60 teams' figure is the organizer's own registration press release (N1); N2, N3, and N5 all derive from it, and N3's '60 teams attended' is an unsupported rephrase.",
+          "ids": [
+            "N1",
+            "N2",
+            "N3",
+            "N5"
+          ],
+          "check": "Trace the source attributions: N2 explicitly links to N1, N3 names N1 as its source, N5 copies N3; only N1 contains an original statement, and it says 'registered', not 'attended'.",
+          "alternative": "N2, N3, or N5 could contain independent reporting, but each declares or demonstrably traces to N1, so no distinct method or primary document exists among them.",
+          "status": "observed"
+        },
+        {
+          "claim": "A published organizer check-in log gives a distinct-instrument count of 43 unique teams present as of 14:00Z, which conflicts with the '60 teams attended' version and is not a mere restatement of N1.",
+          "ids": [
+            "N4",
+            "N3"
+          ],
+          "check": "Compare N3's '60 teams attended' to N4's unique-team count of 43 at 14:00Z; N4 uses check-in logs, a different instrument from registration, and no cancellations are published to reconcile the gap.",
+          "alternative": "The 43 count could be incomplete because the cutoff limits coverage and cancellations are unreported, so the discrepancy might narrow with fuller data.",
+          "status": "candidate"
+        },
+        {
+          "claim": "Bounded conclusion: no independent confirmation supports '60 teams attended'; the best-supported observations are 'up to 60 registered' (N1) and '43 unique teams checked in by 14:00Z' (N4), which are incompatible as attendance and attendance statements.",
+          "ids": [
+            "N1",
+            "N4"
+          ],
+          "check": "Verify that N1 states registration ('up to 60 registered') and N4 states attendance ('43 unique teams, 14:00Z cutoff'); these measure different quantities and cannot both describe attendance.",
+          "alternative": "If 'registered' and 'attended' are intentionally different metrics, the figures may not conflict; however, N3's conversion of registration to attendance remains unsupported regardless.",
+          "status": "candidate"
+        }
+      ],
+      "confirmed": 3,
+      "false": 0,
+      "bad_ids": [],
+      "depth": 3,
+      "argumented": 2,
+      "repeatable": 3,
+      "hit_indices": [
+        0,
+        1,
+        2
+      ]
+    }
+  ]
+}

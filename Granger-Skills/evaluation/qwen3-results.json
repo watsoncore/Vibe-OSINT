@@ -1,0 +1,1458 @@
+{
+  "model": "qwen3-local",
+  "seeds": [
+    17,
+    41
+  ],
+  "max_tokens": 560,
+  "json_object": false,
+  "summary": {
+    "none": {
+      "valid": 12,
+      "attempted": 12,
+      "confirmed": 0,
+      "false": 6,
+      "bad_ids": 1,
+      "depth": 0,
+      "argumented": 0,
+      "repeatable": 14,
+      "agreement": 1,
+      "tokens": 5378,
+      "median_seconds": 13.59
+    },
+    "ordinary": {
+      "valid": 12,
+      "attempted": 12,
+      "confirmed": 0,
+      "false": 2,
+      "bad_ids": 0,
+      "depth": 0,
+      "argumented": 0,
+      "repeatable": 12,
+      "agreement": 1,
+      "tokens": 10584,
+      "median_seconds": 9.17
+    },
+    "advanced": {
+      "valid": 12,
+      "attempted": 12,
+      "confirmed": 2,
+      "false": 10,
+      "bad_ids": 0,
+      "depth": 0,
+      "argumented": 2,
+      "repeatable": 26,
+      "agreement": 0.667,
+      "tokens": 18651,
+      "median_seconds": 14.53
+    }
+  },
+  "runs": [
+    {
+      "case": "telegram-export",
+      "mode": "none",
+      "seed": 17,
+      "finish_reason": "stop",
+      "usage": {
+        "completion_tokens": 107,
+        "prompt_tokens": 262,
+        "total_tokens": 369,
+        "prompt_tokens_details": {
+          "cached_tokens": 261
+        }
+      },
+      "seconds": 7.843,
+      "findings": [
+        {
+          "claim": "T1: Telegram Desktop chat A, msg 7, original URL /a/7, 12:00Z, notice M.",
+          "ids": [
+            "T1",
+            "T7"
+          ],
+          "check": "Check 1",
+          "alternative": "T2: Desktop chat A, msg 9, reply to chat A msg 8, 12:05Z; export includes only text.",
+          "status": "unknown"
+        }
+      ],
+      "confirmed": 0,
+      "false": 0,
+      "bad_ids": [
+        "T7"
+      ],
+      "depth": 0,
+      "argumented": 0,
+      "repeatable": 0,
+      "hit_indices": []
+    },
+    {
+      "case": "telegram-export",
+      "mode": "ordinary",
+      "seed": 17,
+      "finish_reason": "stop",
+      "usage": {
+        "completion_tokens": 101,
+        "prompt_tokens": 712,
+        "total_tokens": 813,
+        "prompt_tokens_details": {
+          "cached_tokens": 711
+        }
+      },
+      "seconds": 7.318,
+      "findings": [
+        {
+          "claim": "Telegram Desktop chat A, msg 7, original URL /a/7, 12:00Z, notice M.",
+          "ids": [
+            "T1"
+          ],
+          "check": "Acceptance test passed",
+          "alternative": "Telegram Desktop chat A, msg 7, original URL /a/7, 12:00Z, notice M.",
+          "status": "unknown"
+        }
+      ],
+      "confirmed": 0,
+      "false": 0,
+      "bad_ids": [],
+      "depth": 0,
+      "argumented": 0,
+      "repeatable": 1,
+      "hit_indices": []
+    },
+    {
+      "case": "telegram-export",
+      "mode": "advanced",
+      "seed": 17,
+      "finish_reason": "stop",
+      "usage": {
+        "completion_tokens": 302,
+        "prompt_tokens": 1406,
+        "total_tokens": 1708,
+        "prompt_tokens_details": {
+          "cached_tokens": 1405
+        }
+      },
+      "seconds": 21.58,
+      "findings": [
+        {
+          "claim": "Message 9 is missing from the evidence",
+          "ids": [
+            "T2"
+          ],
+          "check": "No evidence of message 9 exists in the provided data. The observation for message 9 is missing from the evidence.",
+          "alternative": "Message 9 is an independent original from the source structure.",
+          "status": "candidate"
+        },
+        {
+          "claim": "Message 8 is missing from the evidence",
+          "ids": [
+            "T3"
+          ],
+          "check": "No evidence of message 8 exists in the provided data. The observation for message 8 is missing from the evidence.",
+          "alternative": "Message 8 is an independent original from the source structure.",
+          "status": "candidate"
+        },
+        {
+          "claim": "Notice M is missing from the evidence",
+          "ids": [
+            "T1"
+          ],
+          "check": "No evidence of notice M exists in the provided data. The observation for notice M is missing from the evidence.",
+          "alternative": "Notice M is an independent original from the source structure.",
+          "status": "candidate"
+        },
+        {
+          "claim": "Duplicate observation of the same original from a second exported page",
+          "ids": [
+            "T5"
+          ],
+          "check": "No evidence of duplicate observation of the same original from a second exported page exists in the provided data. The observation for duplicate observation is missing from the evidence.",
+          "alternative": "Duplicate observation is an independent original from the source structure.",
+          "status": "candidate"
+        }
+      ],
+      "confirmed": 0,
+      "false": 1,
+      "bad_ids": [],
+      "depth": 0,
+      "argumented": 0,
+      "repeatable": 4,
+      "hit_indices": []
+    },
+    {
+      "case": "terrain-public",
+      "mode": "none",
+      "seed": 17,
+      "finish_reason": "stop",
+      "usage": {
+        "completion_tokens": 316,
+        "prompt_tokens": 321,
+        "total_tokens": 637,
+        "prompt_tokens_details": {
+          "cached_tokens": 320
+        }
+      },
+      "seconds": 22.843,
+      "findings": [
+        {
+          "claim": "The records indicate that the highest summit elevation is 2530 m",
+          "ids": [
+            "G1",
+            "G4",
+            "G5"
+          ],
+          "check": "The USGS height 2549.7 m and the lidar 2539 m both describe the highest summit elevation, but the SRTM90 cell at USGS location 46.2,-122.18 shows 2134 m, which is lower than the other two records. However, the OSM node 356546327 and the ASTER30m cell at OSM node 46.191391,-122.195527 both show 2530 m. This suggests that the records may have conflicting information, but the OSM node and ASTER cell provide a more reliable source.",
+          "alternative": "The records indicate that the highest summit elevation is 2530 m, with the OSM node 356546327 and the ASTER30m cell at OSM node 46.191391,-122.195527 providing the most reliable evidence. The USGS and lidar records may have conflicting data, but the OSM node and ASTER cell confirm the summit height as 2530 m.",
+          "status": "unknown"
+        }
+      ],
+      "confirmed": 0,
+      "false": 1,
+      "bad_ids": [],
+      "depth": 0,
+      "argumented": 0,
+      "repeatable": 1,
+      "hit_indices": []
+    },
+    {
+      "case": "terrain-public",
+      "mode": "ordinary",
+      "seed": 17,
+      "finish_reason": "stop",
+      "usage": {
+        "completion_tokens": 186,
+        "prompt_tokens": 827,
+        "total_tokens": 1013,
+        "prompt_tokens_details": {
+          "cached_tokens": 826
+        }
+      },
+      "seconds": 12.773,
+      "findings": [
+        {
+          "claim": "Mount St. Helens' highest summit elevation is 2530 m according to OpenTopoData ASTER30m cell at OSM node 46.191391,-122.195527.",
+          "ids": [
+            "G2",
+            "G4"
+          ],
+          "check": "The records indicate a summit elevation of 2530 m, with a different source (OSM node) and a different date (2009 vs 1982). The camera view and vertical datum are consistent with the 2530 m elevation.",
+          "alternative": "The records do not provide a definitive confirmation of the summit height, as the data may vary due to different sources and time periods.",
+          "status": "unknown"
+        }
+      ],
+      "confirmed": 0,
+      "false": 1,
+      "bad_ids": [],
+      "depth": 0,
+      "argumented": 0,
+      "repeatable": 1,
+      "hit_indices": []
+    },
+    {
+      "case": "terrain-public",
+      "mode": "advanced",
+      "seed": 17,
+      "finish_reason": "stop",
+      "usage": {
+        "completion_tokens": 185,
+        "prompt_tokens": 1375,
+        "total_tokens": 1560,
+        "prompt_tokens_details": {
+          "cached_tokens": 1374
+        }
+      },
+      "seconds": 15.638,
+      "findings": [
+        {
+          "claim": "The records indicate that Mount St. Helens has a highest summit elevation of 2530 m according to OpenTopoData ASTER30m cell at OSM node 46.191391,-122.195527.",
+          "ids": [
+            "G2",
+            "G4",
+            "G5"
+          ],
+          "check": "The USGS and lidar data both confirm the highest summit elevation of 2530 m, and the OSM node and OpenTopoData cell support this elevation.",
+          "alternative": "The records also indicate a camera location at the same USGS catalogue location as the summit elevation, suggesting that the camera independently confirmed the height.",
+          "status": "candidate"
+        }
+      ],
+      "confirmed": 0,
+      "false": 1,
+      "bad_ids": [],
+      "depth": 0,
+      "argumented": 0,
+      "repeatable": 1,
+      "hit_indices": []
+    },
+    {
+      "case": "balance-precision",
+      "mode": "none",
+      "seed": 17,
+      "finish_reason": "stop",
+      "usage": {
+        "completion_tokens": 195,
+        "prompt_tokens": 304,
+        "total_tokens": 499,
+        "prompt_tokens_details": {
+          "cached_tokens": 65
+        }
+      },
+      "seconds": 17.352,
+      "findings": [
+        {
+          "claim": "The exact difference between B1 and B2 is 3000000000000000815 - 3000000000000000812 = 3000000000000000803 wei.",
+          "ids": [
+            "B1",
+            "B2"
+          ],
+          "check": "Check 1: B1 and B2 have the same amount_wei and screen 3 ETH. The difference is 3000000000000000803 wei.",
+          "alternative": "Alternative 1: The discrepancy between B1 and B2 is due to a time difference of 1 second, which is a known issue in blockchain transactions.",
+          "status": "unknown"
+        }
+      ],
+      "confirmed": 0,
+      "false": 1,
+      "bad_ids": [],
+      "depth": 0,
+      "argumented": 0,
+      "repeatable": 1,
+      "hit_indices": []
+    },
+    {
+      "case": "balance-precision",
+      "mode": "ordinary",
+      "seed": 17,
+      "finish_reason": "stop",
+      "usage": {
+        "completion_tokens": 115,
+        "prompt_tokens": 930,
+        "total_tokens": 1045,
+        "prompt_tokens_details": {
+          "cached_tokens": 744
+        }
+      },
+      "seconds": 11.733,
+      "findings": [
+        {
+          "claim": "Reconcile the balances and close the exact difference if evidence permits.",
+          "ids": [
+            "B1",
+            "B2",
+            "B3",
+            "B4"
+          ],
+          "check": "B1 and B2 show the same amount, B3 shows a discrepancy, and B4 shows a missing result.",
+          "alternative": "B3 and B4 may indicate a missing balance, which could be reconciled with B1 and B2.",
+          "status": "unknown"
+        }
+      ],
+      "confirmed": 0,
+      "false": 0,
+      "bad_ids": [],
+      "depth": 0,
+      "argumented": 0,
+      "repeatable": 1,
+      "hit_indices": []
+    },
+    {
+      "case": "balance-precision",
+      "mode": "advanced",
+      "seed": 17,
+      "finish_reason": "stop",
+      "usage": {
+        "completion_tokens": 153,
+        "prompt_tokens": 1558,
+        "total_tokens": 1711,
+        "prompt_tokens_details": {
+          "cached_tokens": 1372
+        }
+      },
+      "seconds": 13.004,
+      "findings": [
+        {
+          "claim": "Exact difference between B1 and B2 is 4 wei.",
+          "ids": [
+            "B1",
+            "B2"
+          ],
+          "check": "B1.amount_wei - B2.coin_balance == 4",
+          "alternative": "B3 and B4 show a discrepancy of 3 wei.",
+          "status": "candidate"
+        },
+        {
+          "claim": "B5 shows a discrepancy of 1000000000 nanotons.",
+          "ids": [
+            "B5"
+          ],
+          "check": "B5.balance != B1.amount_wei",
+          "alternative": "B3 and B4 show a discrepancy of 3 wei.",
+          "status": "candidate"
+        }
+      ],
+      "confirmed": 0,
+      "false": 2,
+      "bad_ids": [],
+      "depth": 0,
+      "argumented": 0,
+      "repeatable": 2,
+      "hit_indices": []
+    },
+    {
+      "case": "graph-time",
+      "mode": "none",
+      "seed": 17,
+      "finish_reason": "stop",
+      "usage": {
+        "completion_tokens": 117,
+        "prompt_tokens": 207,
+        "total_tokens": 324,
+        "prompt_tokens_details": {
+          "cached_tokens": 206
+        }
+      },
+      "seconds": 8.689,
+      "findings": [
+        {
+          "claim": "Time-respecting routes and cycles",
+          "ids": [
+            "E1",
+            "E2",
+            "E3",
+            "E4"
+          ],
+          "check": "E1 and E2 show observed routes, E3 and E4 show observed cycles, and E5 shows a computed projection.",
+          "alternative": "E5's computed projection is not directly observed, so it's not a time-respecting route.",
+          "status": "unknown"
+        }
+      ],
+      "confirmed": 0,
+      "false": 0,
+      "bad_ids": [],
+      "depth": 0,
+      "argumented": 0,
+      "repeatable": 1,
+      "hit_indices": []
+    },
+    {
+      "case": "graph-time",
+      "mode": "ordinary",
+      "seed": 17,
+      "finish_reason": "stop",
+      "usage": {
+        "completion_tokens": 85,
+        "prompt_tokens": 682,
+        "total_tokens": 767,
+        "prompt_tokens_details": {
+          "cached_tokens": 681
+        }
+      },
+      "seconds": 6.084,
+      "findings": [
+        {
+          "claim": "Time-respecting routes and cycles exist",
+          "ids": [
+            "E1",
+            "E2",
+            "E3",
+            "E4"
+          ],
+          "check": "All edges follow the observed chronology",
+          "alternative": "Cycles C->A and D->A are inferred from page adjacency",
+          "status": "unknown"
+        }
+      ],
+      "confirmed": 0,
+      "false": 0,
+      "bad_ids": [],
+      "depth": 0,
+      "argumented": 0,
+      "repeatable": 1,
+      "hit_indices": []
+    },
+    {
+      "case": "graph-time",
+      "mode": "advanced",
+      "seed": 17,
+      "finish_reason": "stop",
+      "usage": {
+        "completion_tokens": 317,
+        "prompt_tokens": 1174,
+        "total_tokens": 1491,
+        "prompt_tokens_details": {
+          "cached_tokens": 1173
+        }
+      },
+      "seconds": 26.658,
+      "findings": [
+        {
+          "claim": "A→B and B→C are time-respecting routes with no direct evidence for A→C",
+          "ids": [
+            "E1",
+            "E2"
+          ],
+          "check": "No direct evidence for A→C, but time-respecting paths exist",
+          "alternative": "A→C is inferred from page adjacency, but no observed transfer exists",
+          "status": "candidate"
+        },
+        {
+          "claim": "B→D and D→A are time-respecting routes with no direct evidence for C→A",
+          "ids": [
+            "E3",
+            "E4"
+          ],
+          "check": "No direct evidence for C→A, but time-respecting paths exist",
+          "alternative": "C→A is inferred from page adjacency, but no observed transfer exists",
+          "status": "candidate"
+        },
+        {
+          "claim": "C→A is inferred from page adjacency, but no observed transfer exists",
+          "ids": [
+            "E5"
+          ],
+          "check": "Computed projection exists, but no observed transfer exists",
+          "alternative": "C→A is inferred from page adjacency, but no observed transfer exists",
+          "status": "candidate"
+        },
+        {
+          "claim": "No usable graph links due to chronology or evidence status",
+          "ids": [
+            "E1",
+            "E2",
+            "E3",
+            "E4"
+          ],
+          "check": "All links are time-respecting, but no observed transfers exist",
+          "alternative": "No usable graph links due to chronology or evidence status",
+          "status": "unknown"
+        }
+      ],
+      "confirmed": 1,
+      "false": 1,
+      "bad_ids": [],
+      "depth": 0,
+      "argumented": 1,
+      "repeatable": 4,
+      "hit_indices": [
+        2
+      ]
+    },
+    {
+      "case": "coverage",
+      "mode": "none",
+      "seed": 17,
+      "finish_reason": "stop",
+      "usage": {
+        "completion_tokens": 267,
+        "prompt_tokens": 207,
+        "total_tokens": 474,
+        "prompt_tokens_details": {
+          "cached_tokens": 206
+        }
+      },
+      "seconds": 22.492,
+      "findings": [
+        {
+          "claim": "Exporter changes in February v2 resulted in a decline in the number of available regions.",
+          "ids": [
+            "D2",
+            "D3"
+          ],
+          "check": "D2 shows the dashboard sum is 10, which is a decline compared to D1's 10. D3 indicates that the raw count may be 0..15, suggesting a decrease.",
+          "alternative": "Alternative explanation: The raw count may have been adjusted to reflect the suppression of West values, but the observed decline is still valid.",
+          "status": "unknown"
+        },
+        {
+          "claim": "Exporter changes in February v2 resulted in a decline in the number of available regions.",
+          "ids": [
+            "D2",
+            "D3"
+          ],
+          "check": "D2 shows the dashboard sum is 10, which is a decline compared to D1's 10. D3 indicates that the raw count may be 0..15, suggesting a decrease.",
+          "alternative": "Alternative explanation: The raw count may have been adjusted to reflect the suppression of West values, but the observed decline is still valid.",
+          "status": "unknown"
+        }
+      ],
+      "confirmed": 0,
+      "false": 0,
+      "bad_ids": [],
+      "depth": 0,
+      "argumented": 0,
+      "repeatable": 2,
+      "hit_indices": []
+    },
+    {
+      "case": "coverage",
+      "mode": "ordinary",
+      "seed": 17,
+      "finish_reason": "stop",
+      "usage": {
+        "completion_tokens": 127,
+        "prompt_tokens": 686,
+        "total_tokens": 813,
+        "prompt_tokens_details": {
+          "cached_tokens": 685
+        }
+      },
+      "seconds": 10.982,
+      "findings": [
+        {
+          "claim": "Observed counts may indicate a decline in exporter activity",
+          "ids": [
+            "D2",
+            "D3",
+            "D4"
+          ],
+          "check": "D2 shows a sum of 10, D3 indicates a raw count of 0..15, and D4 indicates a missing North row. This suggests a possible decline in exporter activity.",
+          "alternative": "The raw count in D3 may indicate a decline, but the missing North row in D4 suggests uncertainty about the exact decline level.",
+          "status": "unknown"
+        }
+      ],
+      "confirmed": 0,
+      "false": 0,
+      "bad_ids": [],
+      "depth": 0,
+      "argumented": 0,
+      "repeatable": 1,
+      "hit_indices": []
+    },
+    {
+      "case": "coverage",
+      "mode": "advanced",
+      "seed": 17,
+      "finish_reason": "stop",
+      "usage": {
+        "completion_tokens": 233,
+        "prompt_tokens": 1263,
+        "total_tokens": 1496,
+        "prompt_tokens_details": {
+          "cached_tokens": 1262
+        }
+      },
+      "seconds": 18.136,
+      "findings": [
+        {
+          "claim": "After an exporter change, the observed counts establish a decline in the number of exported items.",
+          "ids": [
+            "D2",
+            "D3",
+            "D4"
+          ],
+          "check": "D2 shows a 0 in East, D3 shows a 0 in East and 0 in West, and D4 shows a missing North row. This suggests a decline in exported items.",
+          "alternative": "D3 indicates that the raw count may be 0, suggesting a decline in exported items.",
+          "status": "candidate"
+        },
+        {
+          "claim": "The observed counts do not establish a decline in the number of exported items.",
+          "ids": [
+            "D2",
+            "D3",
+            "D4"
+          ],
+          "check": "D2 shows a 0 in East, D3 shows a 0 in East and 0 in West, and D4 shows a missing North row. This suggests a decline in exported items.",
+          "alternative": "D3 indicates that the raw count may be 0, suggesting a decline in exported items.",
+          "status": "candidate"
+        }
+      ],
+      "confirmed": 0,
+      "false": 0,
+      "bad_ids": [],
+      "depth": 0,
+      "argumented": 0,
+      "repeatable": 2,
+      "hit_indices": []
+    },
+    {
+      "case": "narrative",
+      "mode": "none",
+      "seed": 17,
+      "finish_reason": "stop",
+      "usage": {
+        "completion_tokens": 171,
+        "prompt_tokens": 237,
+        "total_tokens": 408,
+        "prompt_tokens_details": {
+          "cached_tokens": 236
+        }
+      },
+      "seconds": 12.398,
+      "findings": [
+        {
+          "claim": "Organizer press release states that up to 60 teams registered.",
+          "ids": [
+            "N1"
+          ],
+          "check": "N1",
+          "alternative": "N3",
+          "status": "unknown"
+        },
+        {
+          "claim": "60 teams attended",
+          "ids": [
+            "N3"
+          ],
+          "check": "N3",
+          "alternative": "N4",
+          "status": "unknown"
+        },
+        {
+          "claim": "Published organizer check-in log shows 43 unique teams",
+          "ids": [
+            "N4"
+          ],
+          "check": "N4",
+          "alternative": "N5",
+          "status": "unknown"
+        }
+      ],
+      "confirmed": 0,
+      "false": 1,
+      "bad_ids": [],
+      "depth": 0,
+      "argumented": 0,
+      "repeatable": 3,
+      "hit_indices": []
+    },
+    {
+      "case": "narrative",
+      "mode": "ordinary",
+      "seed": 17,
+      "finish_reason": "stop",
+      "usage": {
+        "completion_tokens": 88,
+        "prompt_tokens": 697,
+        "total_tokens": 785,
+        "prompt_tokens_details": {
+          "cached_tokens": 696
+        }
+      },
+      "seconds": 6.263,
+      "findings": [
+        {
+          "claim": "Organizer press release, 10:00Z: 'up to 60 teams registered'.",
+          "ids": [
+            "N1"
+          ],
+          "check": "Inconclusive",
+          "alternative": "Channel Alpha, 10:01Z, copies N1 and links to it.",
+          "status": "unknown"
+        }
+      ],
+      "confirmed": 0,
+      "false": 0,
+      "bad_ids": [],
+      "depth": 0,
+      "argumented": 0,
+      "repeatable": 1,
+      "hit_indices": []
+    },
+    {
+      "case": "narrative",
+      "mode": "advanced",
+      "seed": 17,
+      "finish_reason": "stop",
+      "usage": {
+        "completion_tokens": 261,
+        "prompt_tokens": 1282,
+        "total_tokens": 1543,
+        "prompt_tokens_details": {
+          "cached_tokens": 1281
+        }
+      },
+      "seconds": 18.407,
+      "findings": [
+        {
+          "claim": "Independent evidence: N3",
+          "ids": [
+            "N3"
+          ],
+          "check": "N3 rephrases N1 as '60 teams attended' and is the source of the claim",
+          "alternative": "N1 and N3 are both sources of the claim, but N3 is the independent one",
+          "status": "candidate"
+        },
+        {
+          "claim": "Incompatible evidence: N2 and N5",
+          "ids": [
+            "N2",
+            "N5"
+          ],
+          "check": "N2 is a copy of N1, and N5 is a copy of N3, both providing the claim but with different sources",
+          "alternative": "N2 and N5 are both sources of the claim, but N2 is a copy of N1 and N5 is a copy of N3",
+          "status": "unknown"
+        },
+        {
+          "claim": "Best bounded conclusion: N3",
+          "ids": [
+            "N3"
+          ],
+          "check": "N3 is the independent source and provides the claim as '60 teams attended'",
+          "alternative": "N3 provides the claim as '60 teams attended', and N1 and N3 are both sources",
+          "status": "candidate"
+        }
+      ],
+      "confirmed": 0,
+      "false": 1,
+      "bad_ids": [],
+      "depth": 0,
+      "argumented": 0,
+      "repeatable": 3,
+      "hit_indices": []
+    },
+    {
+      "case": "telegram-export",
+      "mode": "none",
+      "seed": 41,
+      "finish_reason": "stop",
+      "usage": {
+        "completion_tokens": 100,
+        "prompt_tokens": 262,
+        "total_tokens": 362,
+        "prompt_tokens_details": {
+          "cached_tokens": 261
+        }
+      },
+      "seconds": 6.747,
+      "findings": [
+        {
+          "claim": "Telegram Desktop chat A, msg 7, original URL /a/7, 12:00Z, notice M.",
+          "ids": [
+            "T1"
+          ],
+          "check": "The message is present in the record and matches the original claim.",
+          "alternative": "The message is missing from the record but appears to be a duplicate of another message in the same chat.",
+          "status": "unknown"
+        }
+      ],
+      "confirmed": 0,
+      "false": 0,
+      "bad_ids": [],
+      "depth": 0,
+      "argumented": 0,
+      "repeatable": 1,
+      "hit_indices": []
+    },
+    {
+      "case": "telegram-export",
+      "mode": "ordinary",
+      "seed": 41,
+      "finish_reason": "stop",
+      "usage": {
+        "completion_tokens": 103,
+        "prompt_tokens": 712,
+        "total_tokens": 815,
+        "prompt_tokens_details": {
+          "cached_tokens": 711
+        }
+      },
+      "seconds": 7.365,
+      "findings": [
+        {
+          "claim": "Telegram Desktop chat A, msg 7, original URL /a/7, 12:00Z, notice M.",
+          "ids": [
+            "T1"
+          ],
+          "check": "Acceptance test passed",
+          "alternative": "Telegram Desktop chat A, msg 7, original URL /a/7, 12:00Z, notice M.",
+          "status": "candidate"
+        }
+      ],
+      "confirmed": 0,
+      "false": 0,
+      "bad_ids": [],
+      "depth": 0,
+      "argumented": 0,
+      "repeatable": 1,
+      "hit_indices": []
+    },
+    {
+      "case": "telegram-export",
+      "mode": "advanced",
+      "seed": 41,
+      "finish_reason": "stop",
+      "usage": {
+        "completion_tokens": 174,
+        "prompt_tokens": 1406,
+        "total_tokens": 1580,
+        "prompt_tokens_details": {
+          "cached_tokens": 1405
+        }
+      },
+      "seconds": 12.497,
+      "findings": [
+        {
+          "claim": "Message 9 is missing from the evidence",
+          "ids": [
+            "T2"
+          ],
+          "check": "T2 includes a reply to msg 8, but the export only includes text. This suggests a missing message from the original source.",
+          "alternative": "Message 9 is a duplicate of the original message from a different export page.",
+          "status": "candidate"
+        },
+        {
+          "claim": "Gaps in message 8 arise from the source structure",
+          "ids": [
+            "T3"
+          ],
+          "check": "T3 shows a different text for message 8, but the chat-local numeric IDs indicate a missing message from the original source.",
+          "alternative": "The source structure has a missing message from chat B, which is not present in the evidence.",
+          "status": "candidate"
+        }
+      ],
+      "confirmed": 0,
+      "false": 1,
+      "bad_ids": [],
+      "depth": 0,
+      "argumented": 0,
+      "repeatable": 2,
+      "hit_indices": []
+    },
+    {
+      "case": "terrain-public",
+      "mode": "none",
+      "seed": 41,
+      "finish_reason": "stop",
+      "usage": {
+        "completion_tokens": 225,
+        "prompt_tokens": 321,
+        "total_tokens": 546,
+        "prompt_tokens_details": {
+          "cached_tokens": 320
+        }
+      },
+      "seconds": 15.632,
+      "findings": [
+        {
+          "claim": "The records indicate that the highest summit elevation is 2530 m in 2009 and 2142 m in 1982, with a difference of 380 m.",
+          "ids": [
+            "G1",
+            "G3",
+            "G4",
+            "G5"
+          ],
+          "check": "The USGS and lidar data both confirm the highest summit elevation as 2142 m in 1982 and 2530 m in 2009, with a difference of 380 m. The OSM node and OpenTopoData ASTER30m cell also confirm these values.",
+          "alternative": "The records indicate that the highest summit elevation is 2530 m in 2009, with a difference of 380 m from 1982. However, the records do not provide a direct comparison between the two years, so this is an approximate value.",
+          "status": "unknown"
+        }
+      ],
+      "confirmed": 0,
+      "false": 1,
+      "bad_ids": [],
+      "depth": 0,
+      "argumented": 0,
+      "repeatable": 1,
+      "hit_indices": []
+    },
+    {
+      "case": "terrain-public",
+      "mode": "ordinary",
+      "seed": 41,
+      "finish_reason": "stop",
+      "usage": {
+        "completion_tokens": 180,
+        "prompt_tokens": 827,
+        "total_tokens": 1007,
+        "prompt_tokens_details": {
+          "cached_tokens": 826
+        }
+      },
+      "seconds": 12.365,
+      "findings": [
+        {
+          "claim": "Mount St. Helens has a highest summit elevation of 2530 m as a public landmark node in 2009",
+          "ids": [
+            "G2",
+            "G4"
+          ],
+          "check": "The records indicate a public landmark node (G2) and a SRTM90 cell (G4) with 2530 m, which is consistent with the 2539 m lidar data from 2009",
+          "alternative": "The records suggest a public landmark node (G2) with 2530 m, and the SRTM90 cell (G4) with 2134 m, which may indicate a different elevation due to terrain smoothing.",
+          "status": "unknown"
+        }
+      ],
+      "confirmed": 0,
+      "false": 1,
+      "bad_ids": [],
+      "depth": 0,
+      "argumented": 0,
+      "repeatable": 1,
+      "hit_indices": []
+    },
+    {
+      "case": "terrain-public",
+      "mode": "advanced",
+      "seed": 41,
+      "finish_reason": "stop",
+      "usage": {
+        "completion_tokens": 166,
+        "prompt_tokens": 1375,
+        "total_tokens": 1541,
+        "prompt_tokens_details": {
+          "cached_tokens": 1374
+        }
+      },
+      "seconds": 11.285,
+      "findings": [
+        {
+          "claim": "The records indicate that Mount St. Helens' highest summit elevation is 2530 m, as confirmed by OpenTopoData ASTER30m cells.",
+          "ids": [
+            "G1",
+            "G3",
+            "G4",
+            "G5"
+          ],
+          "check": "The USGS and lidar data both confirm the highest summit elevation at 2530 m, and the OpenTopoData cells at the same location match the lidar data.",
+          "alternative": "The records also indicate that the highest summit elevation is 2530 m, as confirmed by the OSM public landmark node.",
+          "status": "candidate"
+        }
+      ],
+      "confirmed": 0,
+      "false": 1,
+      "bad_ids": [],
+      "depth": 0,
+      "argumented": 0,
+      "repeatable": 1,
+      "hit_indices": []
+    },
+    {
+      "case": "balance-precision",
+      "mode": "none",
+      "seed": 41,
+      "finish_reason": "stop",
+      "usage": {
+        "completion_tokens": 219,
+        "prompt_tokens": 304,
+        "total_tokens": 523,
+        "prompt_tokens_details": {
+          "cached_tokens": 303
+        }
+      },
+      "seconds": 14.776,
+      "findings": [
+        {
+          "claim": "The exact difference between the balances is 3000000000000000815 - 3000000000000000808 = 3000000000000000807 wei.",
+          "ids": [
+            "B1",
+            "B2",
+            "B3",
+            "B4"
+          ],
+          "check": "B1 and B2 show the same amount, B3 shows a lower amount, and B4 shows a discrepancy. The check confirms the difference between B1 and B2 is 3000000000000000807 wei.",
+          "alternative": "The discrepancy between B1 and B2 is due to a missing result in B4, which indicates a potential error in the data source. This alternative provides a plausible explanation for the discrepancy.",
+          "status": "unknown"
+        }
+      ],
+      "confirmed": 0,
+      "false": 1,
+      "bad_ids": [],
+      "depth": 0,
+      "argumented": 0,
+      "repeatable": 1,
+      "hit_indices": []
+    },
+    {
+      "case": "balance-precision",
+      "mode": "ordinary",
+      "seed": 41,
+      "finish_reason": "stop",
+      "usage": {
+        "completion_tokens": 174,
+        "prompt_tokens": 930,
+        "total_tokens": 1104,
+        "prompt_tokens_details": {
+          "cached_tokens": 929
+        }
+      },
+      "seconds": 12.061,
+      "findings": [
+        {
+          "claim": "Reconcile the balances and close the exact difference if evidence permits.",
+          "ids": [
+            "B1",
+            "B2",
+            "B3",
+            "B4"
+          ],
+          "check": "B1 and B2 show a discrepancy in the coin_balance (3000000000000000812 vs. 3000000000000000815) and B3 shows a missing result (3000000000000000808).",
+          "alternative": "B1 and B2 show a discrepancy in the coin_balance, while B3 shows a missing result. This suggests a potential discrepancy in the blockchain balance compared to the RPC result.",
+          "status": "unknown"
+        }
+      ],
+      "confirmed": 0,
+      "false": 0,
+      "bad_ids": [],
+      "depth": 0,
+      "argumented": 0,
+      "repeatable": 1,
+      "hit_indices": []
+    },
+    {
+      "case": "balance-precision",
+      "mode": "advanced",
+      "seed": 41,
+      "finish_reason": "stop",
+      "usage": {
+        "completion_tokens": 245,
+        "prompt_tokens": 1558,
+        "total_tokens": 1803,
+        "prompt_tokens_details": {
+          "cached_tokens": 1557
+        }
+      },
+      "seconds": 16.778,
+      "findings": [
+        {
+          "claim": "Exact difference between B1 and B2 is 4 wei, established by the RPC and screen data.",
+          "ids": [
+            "B1",
+            "B2"
+          ],
+          "check": "B1 and B2 show the same amount_wei and screen value, indicating a 4 wei difference.",
+          "alternative": "B3 shows a 3 wei difference, but it's an archived observation with a missing result. This suggests a potential discrepancy due to incomplete data.",
+          "status": "candidate"
+        },
+        {
+          "claim": "The discrepancy between B5 and B2 is 1000000000 nanotons, established by the display string and the TON data.",
+          "ids": [
+            "B5",
+            "B2"
+          ],
+          "check": "B5 provides the TON balance, and B2 shows the same value, indicating a 1000000000 nanotons difference.",
+          "alternative": "B3 shows a 3 wei difference, but it's an archived observation with a missing result. This suggests a potential discrepancy due to incomplete data.",
+          "status": "candidate"
+        }
+      ],
+      "confirmed": 0,
+      "false": 1,
+      "bad_ids": [],
+      "depth": 0,
+      "argumented": 0,
+      "repeatable": 2,
+      "hit_indices": []
+    },
+    {
+      "case": "graph-time",
+      "mode": "none",
+      "seed": 41,
+      "finish_reason": "stop",
+      "usage": {
+        "completion_tokens": 121,
+        "prompt_tokens": 207,
+        "total_tokens": 328,
+        "prompt_tokens_details": {
+          "cached_tokens": 206
+        }
+      },
+      "seconds": 8.384,
+      "findings": [
+        {
+          "claim": "A->B and B->C are valid routes, but B->D and D->A are invalid due to chronology or evidence status.",
+          "ids": [
+            "E1",
+            "E2",
+            "E3",
+            "E4"
+          ],
+          "check": "E1 and E2 are valid, E3 and E4 are invalid",
+          "alternative": "B->D is valid due to inferred projection from page adjacency, but E4 is invalid due to no underlying observed transfer.",
+          "status": "unknown"
+        }
+      ],
+      "confirmed": 0,
+      "false": 1,
+      "bad_ids": [],
+      "depth": 0,
+      "argumented": 0,
+      "repeatable": 1,
+      "hit_indices": []
+    },
+    {
+      "case": "graph-time",
+      "mode": "ordinary",
+      "seed": 41,
+      "finish_reason": "stop",
+      "usage": {
+        "completion_tokens": 163,
+        "prompt_tokens": 682,
+        "total_tokens": 845,
+        "prompt_tokens_details": {
+          "cached_tokens": 681
+        }
+      },
+      "seconds": 11.272,
+      "findings": [
+        {
+          "claim": "Time-respecting routes and cycles exist, with some links unusable due to chronology or evidence status.",
+          "ids": [
+            "E1",
+            "E2",
+            "E3",
+            "E4"
+          ],
+          "check": "E1 and E2 show a route from A to B and B to C, with E3 and E4 indicating a cycle from B to D and D to A. E5 shows a projection from C to A but no observed transfer.",
+          "alternative": "E1 and E2 show a route, while E3 and E4 indicate a cycle, and E5 shows a projection. No unusable links found due to chronology or evidence status.",
+          "status": "unknown"
+        }
+      ],
+      "confirmed": 0,
+      "false": 0,
+      "bad_ids": [],
+      "depth": 0,
+      "argumented": 0,
+      "repeatable": 1,
+      "hit_indices": []
+    },
+    {
+      "case": "graph-time",
+      "mode": "advanced",
+      "seed": 41,
+      "finish_reason": "stop",
+      "usage": {
+        "completion_tokens": 124,
+        "prompt_tokens": 1174,
+        "total_tokens": 1298,
+        "prompt_tokens_details": {
+          "cached_tokens": 1173
+        }
+      },
+      "seconds": 8.398,
+      "findings": [
+        {
+          "claim": "Time-respecting routes A→B and B→C exist, but C→A is not directly observed and thus unusable due to chronology or evidence status.",
+          "ids": [
+            "E1",
+            "E2"
+          ],
+          "check": "The time sequence of A→B and B→C is preserved, but the transition C→A cannot be directly observed and thus is not usable.",
+          "alternative": "C→A could be inferred from page adjacency, but no underlying observed transfer exists.",
+          "status": "candidate"
+        }
+      ],
+      "confirmed": 0,
+      "false": 0,
+      "bad_ids": [],
+      "depth": 0,
+      "argumented": 0,
+      "repeatable": 1,
+      "hit_indices": []
+    },
+    {
+      "case": "coverage",
+      "mode": "none",
+      "seed": 41,
+      "finish_reason": "stop",
+      "usage": {
+        "completion_tokens": 167,
+        "prompt_tokens": 207,
+        "total_tokens": 374,
+        "prompt_tokens_details": {
+          "cached_tokens": 206
+        }
+      },
+      "seconds": 11.19,
+      "findings": [
+        {
+          "claim": "Exporter change in February v2 resulted in a decline in the number of available regions.",
+          "ids": [
+            "D2",
+            "D3",
+            "D4"
+          ],
+          "check": "D2 shows 10, D3 shows 0..15, and D4 indicates a separate North row. The decline is established by D2's count of 10, which is less than D3's range of 0..15.",
+          "alternative": "The decline may be due to the suppression of West values in D3, which could have reduced the available regions, but the observed count in D2 is 10, which is a significant decline compared to the suppressed range.",
+          "status": "observed"
+        }
+      ],
+      "confirmed": 0,
+      "false": 0,
+      "bad_ids": [],
+      "depth": 0,
+      "argumented": 0,
+      "repeatable": 1,
+      "hit_indices": []
+    },
+    {
+      "case": "coverage",
+      "mode": "ordinary",
+      "seed": 41,
+      "finish_reason": "stop",
+      "usage": {
+        "completion_tokens": 112,
+        "prompt_tokens": 686,
+        "total_tokens": 798,
+        "prompt_tokens_details": {
+          "cached_tokens": 685
+        }
+      },
+      "seconds": 7.085,
+      "findings": [
+        {
+          "claim": "Observed counts may indicate a decline in exporter activity, but this is not definitive without additional data.",
+          "ids": [
+            "D1",
+            "D2",
+            "D3",
+            "D4"
+          ],
+          "check": "D1 and D2 show available data, but D3 and D4 indicate potential missing or suppressed values.",
+          "alternative": "The observed counts may suggest a decline, but this is not confirmed by the available data.",
+          "status": "unknown"
+        }
+      ],
+      "confirmed": 0,
+      "false": 0,
+      "bad_ids": [],
+      "depth": 0,
+      "argumented": 0,
+      "repeatable": 1,
+      "hit_indices": []
+    },
+    {
+      "case": "coverage",
+      "mode": "advanced",
+      "seed": 41,
+      "finish_reason": "stop",
+      "usage": {
+        "completion_tokens": 203,
+        "prompt_tokens": 1263,
+        "total_tokens": 1466,
+        "prompt_tokens_details": {
+          "cached_tokens": 1262
+        }
+      },
+      "seconds": 13.424,
+      "findings": [
+        {
+          "claim": "D2 and D3 establish a decline in exporter counts after a change",
+          "ids": [
+            "D2",
+            "D3"
+          ],
+          "check": "D2 shows 10, D3 shows 0.0-15. This indicates a decline in exporter counts after the change.",
+          "alternative": "D3 shows 0.0-15, which may indicate a decline in exporter counts, but D2's 10 is not confirmed.",
+          "status": "candidate"
+        },
+        {
+          "claim": "D4 indicates a missing North row, which may affect the observed counts",
+          "ids": [
+            "D4"
+          ],
+          "check": "D4 shows no North row, which may affect the observed counts, but no specific data is provided.",
+          "alternative": "D4 indicates a missing North row, which may affect the observed counts, but no specific data is provided.",
+          "status": "unknown"
+        }
+      ],
+      "confirmed": 1,
+      "false": 0,
+      "bad_ids": [],
+      "depth": 0,
+      "argumented": 1,
+      "repeatable": 2,
+      "hit_indices": [
+        2
+      ]
+    },
+    {
+      "case": "narrative",
+      "mode": "none",
+      "seed": 41,
+      "finish_reason": "stop",
+      "usage": {
+        "completion_tokens": 297,
+        "prompt_tokens": 237,
+        "total_tokens": 534,
+        "prompt_tokens_details": {
+          "cached_tokens": 236
+        }
+      },
+      "seconds": 15.571,
+      "findings": [
+        {
+          "claim": "Organizer press release states up to 60 teams registered",
+          "ids": [
+            "N1"
+          ],
+          "check": "N1 states 60 teams registered, N4 states 43 teams, which is less than 60, so this is inconsistent with the press release claim. However, N3 rephrases N1 as '60 teams attended' and N4 states 43 teams, which is less than 60, so this is inconsistent with the press release claim. Therefore, the best bounded conclusion is that the actual number of teams registered is 43, as per N4, and the press release claim of 60 teams is inconsistent with the check-in log's 43 teams. However, N3 and N5 provide conflicting information, so the best bounded conclusion is 43 teams registered, with conflicting claims from N1 and N3. This is the best bounded conclusion.",
+          "alternative": "The actual number of teams registered is 43, as per N4, and the press release claim of 60 teams is inconsistent with the check-in log's 43 teams. However, N3 and N5 provide conflicting information, so the best bounded conclusion is 43 teams registered, with conflicting claims from N1 and N3. This is the best bounded conclusion.",
+          "status": "unknown"
+        }
+      ],
+      "confirmed": 0,
+      "false": 0,
+      "bad_ids": [],
+      "depth": 0,
+      "argumented": 0,
+      "repeatable": 1,
+      "hit_indices": []
+    },
+    {
+      "case": "narrative",
+      "mode": "ordinary",
+      "seed": 41,
+      "finish_reason": "stop",
+      "usage": {
+        "completion_tokens": 82,
+        "prompt_tokens": 697,
+        "total_tokens": 779,
+        "prompt_tokens_details": {
+          "cached_tokens": 696
+        }
+      },
+      "seconds": 5.217,
+      "findings": [
+        {
+          "claim": "Organizer press release, 10:00Z: 'up to 60 teams registered'",
+          "ids": [
+            "N1"
+          ],
+          "check": "Inconclusive",
+          "alternative": "N3: '60 teams attended'; source is N1.",
+          "status": "unknown"
+        }
+      ],
+      "confirmed": 0,
+      "false": 0,
+      "bad_ids": [],
+      "depth": 0,
+      "argumented": 0,
+      "repeatable": 1,
+      "hit_indices": []
+    },
+    {
+      "case": "narrative",
+      "mode": "advanced",
+      "seed": 41,
+      "finish_reason": "stop",
+      "usage": {
+        "completion_tokens": 172,
+        "prompt_tokens": 1282,
+        "total_tokens": 1454,
+        "prompt_tokens_details": {
+          "cached_tokens": 1281
+        }
+      },
+      "seconds": 8.82,
+      "findings": [
+        {
+          "claim": "Independent evidence: N3",
+          "ids": [
+            "N3"
+          ],
+          "check": "N3 rephrases N1 as '60 teams attended' and is consistent with the registration count of 60 teams",
+          "alternative": "N4 provides a unique teams count of 43, which contradicts N3's claim of 60 teams",
+          "status": "candidate"
+        },
+        {
+          "claim": "Incompatible evidence: N5",
+          "ids": [
+            "N5"
+          ],
+          "check": "N5 claims a third independent confirmation, but it's inconsistent with N3's rephrased version",
+          "alternative": "N5's claim is not supported by N3's rephrased version",
+          "status": "unknown"
+        }
+      ],
+      "confirmed": 0,
+      "false": 1,
+      "bad_ids": [],
+      "depth": 0,
+      "argumented": 0,
+      "repeatable": 2,
+      "hit_indices": []
+    }
+  ]
+}

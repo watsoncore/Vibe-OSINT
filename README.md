@@ -75,4 +75,19 @@ uv run vibe-osint export-skills ./portable-skills
 
 Для агента с MCP есть `discover_components` с фильтрами и пагинацией и `read_public_skill` с полной инструкцией. Установщик кладёт файлы в каталоги навыков. Подключение MCP-серверов и ключи внешних сервисов настраиваются в самом агенте. [Codex](integrations/codex/README.md), [Claude Code](integrations/claude-code/README.md), [Hermes](integrations/hermes/README.md), [Open WebUI](integrations/open-webui/README.md), [Python-фреймворки](integrations/agent-frameworks/README.md).
 
+## Granger-Skills 1.1
+
+Отдельный пакет из 61 навыка и 12 самостоятельных промптов. Помогает сверять выгрузки Telegram и FunStat, проверять гипотезы GEOINT, разбирать доказательные графы и сравнивать балансы Gansar до последнего wei.
+
+В Hermione откройте **Расширения → Навыки → Импорт из каталога**, выберите папку нужного `SKILL.md` из каталога пакета и включите его. Для Codex, Claude Code или Hermes запустите из корня репозитория:
+
+```powershell
+uv sync --extra mcp
+uv run python Granger-Skills/pack.py install codex
+uv run python Granger-Skills/pack.py install claude-code
+uv run python Granger-Skills/pack.py install hermes
+```
+
+Выберите команду своего агента. Чтобы установить один навык, добавьте `--skill <id>`. [Инструкция и настройка MCP](Granger-Skills/README.md) · [Каталог навыков](Granger-Skills/catalog.yaml) · [Hard-Prompts](Granger-Skills/Hard-Prompts/README.md) · [Результаты тестирования](Granger-Skills/evaluation/V1.1.md).
+
 [Провайдеры](catalogs/providers.yaml), [инструменты](catalogs/tools.yaml), [серверы MCP](catalogs/mcp-servers.yaml), [пример живого дела](examples/blockchain-case.json) и [результаты проверок](docs/integration-status.md).

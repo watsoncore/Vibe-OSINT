@@ -1,0 +1,424 @@
+- id: granger-asset-movement-reconstruction
+  version: 1.1.0
+  category: blockchain
+  title: Asset Movement Reconstruction
+  description: Восстановить наблюдаемые входы, выходы и изменение остатка актива по
+    периодам и адресным ролям.
+  path: skills/blockchain/granger-asset-movement-reconstruction/SKILL.md
+- id: granger-balance-reconciliation
+  version: 1.1.0
+  category: blockchain
+  title: Balance Reconciliation
+  description: Сверить точные балансы на одной высоте и разложить остаток по подтверждаемым
+    причинам.
+  path: skills/blockchain/granger-balance-reconciliation/SKILL.md
+- id: granger-circular-fund-flow-detection
+  version: 1.1.0
+  category: blockchain
+  title: Circular Fund Flow Detection
+  description: Проверить временно допустимый возврат актива в направленном графе операций.
+  path: skills/blockchain/granger-circular-fund-flow-detection/SKILL.md
+- id: granger-contract-interaction-analysis
+  version: 1.1.0
+  category: blockchain
+  title: Contract Interaction Analysis
+  description: Определить вызов публичного контракта и какие наблюдаемые эффекты исполнились.
+  path: skills/blockchain/granger-contract-interaction-analysis/SKILL.md
+- id: granger-cross-chain-evidence-analysis
+  version: 1.1.0
+  category: blockchain
+  title: Cross-Chain Evidence Analysis
+  description: Связать публичные операции двух сетей по проверяемому сообщению моста
+    и состоянию расчёта.
+  path: skills/blockchain/granger-cross-chain-evidence-analysis/SKILL.md
+- id: granger-multi-hop-transaction-analysis
+  version: 1.1.0
+  category: blockchain
+  title: Multi-Hop Transaction Analysis
+  description: Проверить многошаговый маршрут актива и локализовать звенья, которые
+    остаются гипотезами.
+  path: skills/blockchain/granger-multi-hop-transaction-analysis/SKILL.md
+- id: granger-nft-lifecycle-analysis
+  version: 1.1.0
+  category: blockchain
+  title: NFT Lifecycle Analysis
+  description: Реконструировать жизненный цикл NFT с отдельными событиями выпуска,
+    передачи, листинга и продажи.
+  path: skills/blockchain/granger-nft-lifecycle-analysis/SKILL.md
+- id: granger-on-chain-evidence-verification
+  version: 1.1.0
+  category: blockchain
+  title: On-Chain Evidence Verification
+  description: Проверить ончейн-утверждение по канонической записи, статусу и независимому
+    по происхождению источнику.
+  path: skills/blockchain/granger-on-chain-evidence-verification/SKILL.md
+- id: granger-temporal-transaction-correlation
+  version: 1.1.0
+  category: blockchain
+  title: Temporal Transaction Correlation
+  description: Сверить последовательность и задержки ончейн-событий при разных часах,
+    финальности и точности времени.
+  path: skills/blockchain/granger-temporal-transaction-correlation/SKILL.md
+- id: granger-token-flow-correlation
+  version: 1.1.0
+  category: blockchain
+  title: Token Flow Correlation
+  description: Сопоставить движения токена по каноническому контракту, единицам и
+    событиям исполнения.
+  path: skills/blockchain/granger-token-flow-correlation/SKILL.md
+- id: granger-transaction-graph-analysis
+  version: 1.1.0
+  category: blockchain
+  title: Transaction Graph Analysis
+  description: Построить проверяемый мультиграф транзакций с сохранением вызовов,
+    повторных рёбер и источников.
+  path: skills/blockchain/granger-transaction-graph-analysis/SKILL.md
+- id: granger-transaction-pattern-analysis
+  version: 1.1.0
+  category: blockchain
+  title: Transaction Pattern Analysis
+  description: Проверить повторяемый класс ончейн-операций по исполнению, ролям и
+    покрытию.
+  path: skills/blockchain/granger-transaction-pattern-analysis/SKILL.md
+- id: granger-wallet-activity-anomalies
+  version: 1.1.0
+  category: blockchain
+  title: Wallet Activity Anomalies
+  description: Найти необычные изменения активности кошелька с поправкой на покрытие
+    источников.
+  path: skills/blockchain/granger-wallet-activity-anomalies/SKILL.md
+- id: granger-analytical-blind-spot-detection
+  version: 1.1.0
+  category: data
+  title: Analytical Blind Spot Detection
+  description: Найти, для каких групп и гипотез исследование не имеет наблюдаемости,
+    и оценить влияние на вывод.
+  path: skills/data/granger-analytical-blind-spot-detection/SKILL.md
+- id: granger-contradiction-mapping
+  version: 1.1.0
+  category: data
+  title: Contradiction Mapping
+  description: Разложить карту конфликтов по определениям, времени и линиям происхождения
+    для точечной проверки.
+  path: skills/data/granger-contradiction-mapping/SKILL.md
+- id: granger-cross-dataset-reconciliation
+  version: 1.1.0
+  category: data
+  title: Cross-Dataset Reconciliation
+  description: Свести два набора по точным ключам и показать причины остатка без скрытых
+    потерь many-to-many.
+  path: skills/data/granger-cross-dataset-reconciliation/SKILL.md
+- id: granger-data-normalization
+  version: 1.1.0
+  category: data
+  title: Data Normalization
+  description: Унифицировать значения для сравнения и сохранить полностью прослеживаемые
+    преобразования.
+  path: skills/data/granger-data-normalization/SKILL.md
+- id: granger-dataset-profiling
+  version: 1.1.0
+  category: data
+  title: Dataset Profiling
+  description: Описать наблюдаемую совокупность, размеры, распределения и границы
+    покрытия большой выгрузки.
+  path: skills/data/granger-dataset-profiling/SKILL.md
+- id: granger-duplicate-detection
+  version: 1.1.0
+  category: data
+  title: Duplicate Detection
+  description: Отличить повторную запись, обновление и два похожих события при слиянии
+    выгрузок.
+  path: skills/data/granger-duplicate-detection/SKILL.md
+- id: granger-evidence-extraction
+  version: 1.1.0
+  category: data
+  title: Evidence Extraction
+  description: Выделить проверяемые наблюдения из CSV, JSON, HTML, TXT и отчётов с
+    сохранением точного указателя.
+  path: skills/data/granger-evidence-extraction/SKILL.md
+- id: granger-hierarchical-summarization
+  version: 1.1.0
+  category: data
+  title: Hierarchical Summarization
+  description: Свести большой корпус по уровням с обратимой привязкой к исходным строкам
+    и редким исключениям.
+  path: skills/data/granger-hierarchical-summarization/SKILL.md
+- id: granger-incremental-analysis
+  version: 1.1.0
+  category: data
+  title: Incremental Analysis
+  description: Возобновить исследование после обновления набора с учётом поздних данных,
+    правок и переобработки.
+  path: skills/data/granger-incremental-analysis/SKILL.md
+- id: granger-long-context-dataset-analysis
+  version: 1.1.0
+  category: data
+  title: Long-Context Dataset Analysis
+  description: Разобрать набор размером больше контекста без потери глобальных ключей,
+    исключений и подтверждений.
+  path: skills/data/granger-long-context-dataset-analysis/SKILL.md
+- id: granger-missing-data-analysis
+  version: 1.1.0
+  category: data
+  title: Missing Data Analysis
+  description: Различить нулевые значения, подавленные значения и отсутствие наблюдения,
+    измерить влияние пропусков.
+  path: skills/data/granger-missing-data-analysis/SKILL.md
+- id: granger-schema-discovery
+  version: 1.1.0
+  category: data
+  title: Schema Discovery
+  description: Восстановить наблюдаемую схему полуструктурированной выгрузки и локализовать
+    несовместимые версии.
+  path: skills/data/granger-schema-discovery/SKILL.md
+- id: granger-statistical-anomaly-detection
+  version: 1.1.0
+  category: data
+  title: Statistical Anomaly Detection
+  description: Проверить выбросы относительно устойчивой базы и отличить ошибку ввода
+    от реального изменения.
+  path: skills/data/granger-statistical-anomaly-detection/SKILL.md
+- id: granger-temporal-correlation
+  version: 1.1.0
+  category: data
+  title: Temporal Correlation
+  description: Проверить лаг между рядами с учётом часовых зон, сезонности, смещения
+    покрытия и ложных совпадений.
+  path: skills/data/granger-temporal-correlation/SKILL.md
+- id: granger-architectural-feature-comparison
+  version: 1.1.0
+  category: geoint
+  title: Architectural Feature Comparison
+  description: Сверить публичные сооружения по конструктивным модулям, перестройкам
+    и соседнему контексту.
+  path: skills/geoint/granger-architectural-feature-comparison/SKILL.md
+- id: granger-environmental-feature-analysis
+  version: 1.1.0
+  category: geoint
+  title: Environmental Feature Analysis
+  description: Проверить, является ли видимая природная граница устойчивой особенностью
+    либо эффектом погоды и сезона.
+  path: skills/geoint/granger-environmental-feature-analysis/SKILL.md
+- id: granger-geographic-hypothesis-generation
+  version: 1.1.0
+  category: geoint
+  title: Geographic Hypothesis Generation
+  description: Построить несколько географических гипотез для публичного объекта из
+    независимых групп признаков.
+  path: skills/geoint/granger-geographic-hypothesis-generation/SKILL.md
+- id: granger-geographic-hypothesis-verification
+  version: 1.1.0
+  category: geoint
+  title: Geographic Hypothesis Verification
+  description: Проверить заявленное место публичной сцены тестами на исключение и
+    определить точность итоговой геометрии.
+  path: skills/geoint/granger-geographic-hypothesis-verification/SKILL.md
+- id: granger-historical-landscape-comparison
+  version: 1.1.0
+  category: geoint
+  title: Historical Landscape Comparison
+  description: Ограничить период изменения публичного ландшафта по совмещённым картам
+    и датированным снимкам.
+  path: skills/geoint/granger-historical-landscape-comparison/SKILL.md
+- id: granger-mountain-terrain-analysis
+  version: 1.1.0
+  category: geoint
+  title: Mountain and Terrain Analysis
+  description: Проверить горный силуэт по порядку вершин, относительным углам и профилю
+    видимости.
+  path: skills/geoint/granger-mountain-terrain-analysis/SKILL.md
+- id: granger-panorama-comparison
+  version: 1.1.0
+  category: geoint
+  title: Panorama Comparison
+  description: Сверить публичный кадр с лицензированной панорамой по нескольким управляемым
+    ракурсам.
+  path: skills/geoint/granger-panorama-comparison/SKILL.md
+- id: granger-public-landmark-evidence-fusion
+  version: 1.1.0
+  category: geoint
+  title: Public Landmark Evidence Fusion
+  description: Объединить независимые визуальные, картографические и исторические
+    свидетельства о публичном ориентире.
+  path: skills/geoint/granger-public-landmark-evidence-fusion/SKILL.md
+- id: granger-satellite-imagery-analysis
+  version: 1.1.0
+  category: geoint
+  title: Satellite Imagery Analysis
+  description: Различить устойчивое изменение поверхности и артефакт сенсора на сравнимых
+    спутниковых сценах.
+  path: skills/geoint/granger-satellite-imagery-analysis/SKILL.md
+- id: granger-spatial-contradiction-detection
+  version: 1.1.0
+  category: geoint
+  title: Spatial Contradiction Detection
+  description: Найти геометрически невозможные сочетания точки, направления, высоты
+    и наблюдаемого порядка объектов.
+  path: skills/geoint/granger-spatial-contradiction-detection/SKILL.md
+- id: granger-visual-landmark-analysis
+  version: 1.1.0
+  category: geoint
+  title: Visual Landmark Analysis
+  description: Сопоставить публичный ориентир по устойчивой геометрии, взаимным положениям
+    и нескольким эпохам.
+  path: skills/geoint/granger-visual-landmark-analysis/SKILL.md
+- id: granger-bridge-node-detection
+  version: 1.1.0
+  category: graph
+  title: Bridge Node Detection
+  description: Проверить, действительно ли удаление узла разрывает наблюдаемые связи
+    между частями графа.
+  path: skills/graph/granger-bridge-node-detection/SKILL.md
+- id: granger-centrality-analysis
+  version: 1.1.0
+  category: graph
+  title: Centrality Analysis
+  description: Измерить разные формы центральности и отличить влияние от артефакта
+    степени или источника.
+  path: skills/graph/granger-centrality-analysis/SKILL.md
+- id: granger-circular-relationships
+  version: 1.1.0
+  category: graph
+  title: Circular Relationships
+  description: Различить замкнутые отношения одинаковой семантики и циклы, появившиеся
+    при смешении типов рёбер.
+  path: skills/graph/granger-circular-relationships/SKILL.md
+- id: granger-community-structure
+  version: 1.1.0
+  category: graph
+  title: Community Structure
+  description: Проверить устойчивость сообществ графа к периоду, направлению и выбору
+    алгоритма.
+  path: skills/graph/granger-community-structure/SKILL.md
+- id: granger-evidence-graph-validation
+  version: 1.1.0
+  category: graph
+  title: Evidence Graph Validation
+  description: Проверить типы, направления и ссылки происхождения у критичных рёбер
+    доказательного графа.
+  path: skills/graph/granger-evidence-graph-validation/SKILL.md
+- id: granger-graph-contradiction-analysis
+  version: 1.1.0
+  category: graph
+  title: Graph Contradiction Analysis
+  description: Найти несовместимые утверждения о связях после учёта направления, времени
+    и тождества узлов.
+  path: skills/graph/granger-graph-contradiction-analysis/SKILL.md
+- id: granger-hidden-structural-patterns
+  version: 1.1.0
+  category: graph
+  title: Hidden Structural Patterns
+  description: Выделить структуру графа, которая сохраняется после поправки на степени
+    и источники наблюдений.
+  path: skills/graph/granger-hidden-structural-patterns/SKILL.md
+- id: granger-multi-layer-graph-analysis
+  version: 1.1.0
+  category: graph
+  title: Multi-Layer Graph Analysis
+  description: Сопоставить разные слои графа с сохранением отдельных сущностей и типов
+    связей.
+  path: skills/graph/granger-multi-layer-graph-analysis/SKILL.md
+- id: granger-relationship-confidence-assessment
+  version: 1.1.0
+  category: graph
+  title: Relationship Confidence Assessment
+  description: Оценить силу связи по точному источнику, независимости, свежести и
+    альтернативному объяснению.
+  path: skills/graph/granger-relationship-confidence-assessment/SKILL.md
+- id: granger-repeated-subgraph-detection
+  version: 1.1.0
+  category: graph
+  title: Repeated Subgraph Detection
+  description: Найти повторные локальные мотивы с учётом ролей, зависимости повторов
+    и частоты случайного появления.
+  path: skills/graph/granger-repeated-subgraph-detection/SKILL.md
+- id: granger-temporal-graph-analysis
+  version: 1.1.0
+  category: graph
+  title: Temporal Graph Analysis
+  description: Восстановить динамику графа и достижимость с учётом времени появления
+    и окончания связей.
+  path: skills/graph/granger-temporal-graph-analysis/SKILL.md
+- id: granger-communication-pattern-analysis
+  version: 1.1.0
+  category: socmint
+  title: Communication Pattern Analysis
+  description: Найти смену схемы коммуникации по наблюдаемым типам сообщений и задержкам.
+  path: skills/socmint/granger-communication-pattern-analysis/SKILL.md
+- id: granger-community-interaction-analysis
+  version: 1.1.0
+  category: socmint
+  title: Community Interaction Analysis
+  description: Выявить устойчивые взаимодействия публичных сообществ с поправкой на
+    объём и видимость.
+  path: skills/socmint/granger-community-interaction-analysis/SKILL.md
+- id: granger-conversation-structure-analysis
+  version: 1.1.0
+  category: socmint
+  title: Conversation Structure Analysis
+  description: Восстановить перенос обсуждения между ветками по reply-связям и отличить
+    его от повторной публикации.
+  path: skills/socmint/granger-conversation-structure-analysis/SKILL.md
+- id: granger-coordinated-activity-detection
+  version: 1.1.0
+  category: socmint
+  title: Coordinated Activity Detection
+  description: Выявить повторяемую синхронизацию публичных публикаций организаций
+    и проверить обычные причины совпадений.
+  path: skills/socmint/granger-coordinated-activity-detection/SKILL.md
+- id: granger-cross-source-content-comparison
+  version: 1.1.0
+  category: socmint
+  title: Cross-Source Content Comparison
+  description: Сопоставить две опубликованные версии и локализовать изменения фактов,
+    структуры и редакции.
+  path: skills/socmint/granger-cross-source-content-comparison/SKILL.md
+- id: granger-historical-content-comparison
+  version: 1.1.0
+  category: socmint
+  title: Historical Content Comparison
+  description: Реконструировать изменение материала между датированными снимками с
+    учётом архивного охвата.
+  path: skills/socmint/granger-historical-content-comparison/SKILL.md
+- id: granger-public-narrative-correlation
+  version: 1.1.0
+  category: socmint
+  title: Public Narrative Correlation
+  description: Проверить распространение публичного утверждения и различить независимое
+    подтверждение и общий первоисточник.
+  path: skills/socmint/granger-public-narrative-correlation/SKILL.md
+- id: granger-socmint-contradiction-detection
+  version: 1.1.0
+  category: socmint
+  title: Contradiction Detection
+  description: Отличить несовместимые публичные утверждения от расхождений периода,
+    определения и источника.
+  path: skills/socmint/granger-socmint-contradiction-detection/SKILL.md
+- id: granger-socmint-large-dataset-anomaly
+  version: 1.1.0
+  category: socmint
+  title: Large Dataset Anomaly Detection
+  description: Найти аномальный эпизод в большой истории канала с поправкой на сегмент
+    и покрытие.
+  path: skills/socmint/granger-socmint-large-dataset-anomaly/SKILL.md
+- id: granger-telegram-export-analysis
+  version: 1.1.0
+  category: socmint
+  title: Telegram Export Analysis
+  description: Восстановить структуру выгрузки Telegram и отделить эпизоды от пропусков
+    экспорта.
+  path: skills/socmint/granger-telegram-export-analysis/SKILL.md
+- id: granger-temporal-activity-analysis
+  version: 1.1.0
+  category: socmint
+  title: Temporal Activity Analysis
+  description: Обнаружить изменение расписания публикаций с контролем часового пояса,
+    выходных и неполных дат.
+  path: skills/socmint/granger-temporal-activity-analysis/SKILL.md
+- id: granger-topic-evolution
+  version: 1.1.0
+  category: socmint
+  title: Topic Evolution
+  description: Измерить изменение повестки по сопоставимым темам, источникам и периодам
+    с проверкой изменения словаря.
+  path: skills/socmint/granger-topic-evolution/SKILL.md

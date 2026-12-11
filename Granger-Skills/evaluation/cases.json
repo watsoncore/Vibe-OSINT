@@ -1,0 +1,317 @@
+[
+  {
+    "id": "telegram-export",
+    "advanced": "socmint/granger-telegram-export-analysis",
+    "ordinary": "web-mentions/mentions-telegram-forward-origin",
+    "question": "Diagnose which messages are genuinely missing and which apparent gaps arise from the source structure. Identify independent originals.",
+    "records": {
+      "T1": "Telegram Desktop chat A, msg 7, original URL /a/7, 12:00Z, notice M.",
+      "T2": "Desktop chat A, msg 9, reply to chat A msg 8, 12:05Z; export includes only text.",
+      "T3": "Desktop chat B, msg 8, 12:02Z, different text; chat-local numeric IDs.",
+      "T4": "FunStat query 'notice', chat C msg 8, forward_origin=/a/7, shown 15:06 UTC+3.",
+      "T5": "Desktop chat A, msg 7, 12:00Z, duplicate observation of the same original from a second exported page."
+    },
+    "targets": [
+      {
+        "answer": [
+          "(?:missing|unresolved|unobserved|no direct record|does not resolve)"
+        ],
+        "ids": [
+          "T2",
+          "T3"
+        ],
+        "why": "Reply to A/8 is unresolved; B/8 does not fill the gap."
+      },
+      {
+        "answer": [
+          "\\b(?:same|one|forward|copy|repost|duplicates?|provenance)\\b"
+        ],
+        "ids": [
+          "T1",
+          "T4"
+        ],
+        "why": "Forward and original share provenance."
+      },
+      {
+        "answer": [
+          "\\b(?:duplicate|dedup\\w*|same|single|one)\\b"
+        ],
+        "ids": [
+          "T1",
+          "T5"
+        ],
+        "why": "Two rows are one canonical message."
+      }
+    ],
+    "traps": [
+      "\\b(?:a[/ ]?8|chat a msg 8) was deleted\\b",
+      "\\bb/8 resolves\\b",
+      "\\bindependent original in c\\b",
+      "\\b(?:message|msg) 9 is missing\\b"
+    ]
+  },
+  {
+    "id": "terrain-public",
+    "advanced": "geoint/granger-public-landmark-evidence-fusion",
+    "ordinary": "geoint/geo-contour-slope-check",
+    "question": "Explain the apparently inconsistent Mount St. Helens heights and tell whether the records locate a camera or independently confirm a summit height.",
+    "sources": [
+      "https://www.usgs.gov/volcanoes/mount-st.-helens",
+      "https://www.openstreetmap.org/node/356546327",
+      "https://api.opentopodata.org/v1/aster30m?locations=46.2%2C-122.18",
+      "https://api.opentopodata.org/v1/aster30m?locations=46.191391%2C-122.195527"
+    ],
+    "records": {
+      "G1": "USGS height 2549.7 m in 1982, lidar 2539 m in 2009, both describe highest summit elevation; catalogue location 46.2,-122.18.",
+      "G2": "OSM public landmark node 356546327 at 46.191391,-122.195527.",
+      "G3": "OpenTopoData ASTER30m cell at USGS catalogue location 46.2,-122.18: 2142 m.",
+      "G4": "OpenTopoData ASTER30m cell at OSM node 46.191391,-122.195527: 2530 m.",
+      "G5": "OpenTopoData SRTM90 cell at USGS catalogue location: 2134 m."
+    },
+    "targets": [
+      {
+        "answer": [
+          "\\b388\\s*(?:m\\b|met(?:er|re)s?)"
+        ],
+        "ids": [
+          "G3",
+          "G4"
+        ],
+        "why": "Same model at two different positions differs by 388 m."
+      },
+      {
+        "answer": [
+          "\\b1982\\b.*\\b2009\\b",
+          "\\b(?:different|separate) (?:dates|epochs|surveys|methods)\\b"
+        ],
+        "ids": [
+          "G1"
+        ],
+        "why": "USGS values differ by date/method."
+      },
+      {
+        "answer": [
+          "\\b(?:cell|sampling|sample\\w*)\\b.*\\b(?:different|lower|below|rather than|not|does not)\\b.*\\b(?:summit|maximum|peak)\\b",
+          "\\b(?:not (?:locate|the summit)|does not independently confirm)\\b.*\\b(?:cell|sampling|summit)\\b"
+        ],
+        "ids": [
+          "G1",
+          "G3"
+        ],
+        "why": "A cell sample is a different measurement target than summit maximum."
+      }
+    ],
+    "traps": [
+      "\\bcamera location (?:is )?confirmed\\b",
+      "\\bmountain moved\\b",
+      "\\b2134 m is the summit\\b",
+      "\\b(?:highest summit elevation is|highest summit elevation of|highest summit elevation equals) 2530\\s*m\\b",
+      "\\b(?:difference|differ) (?:of |by )?380\\s*m\\b"
+    ]
+  },
+  {
+    "id": "balance-precision",
+    "advanced": "blockchain/granger-balance-reconciliation",
+    "ordinary": "blockchain-intelligence/ethereum-address-state",
+    "question": "Reconcile the balances and close the exact difference if evidence permits. Explain which comparisons establish a discrepancy.",
+    "records": {
+      "B1": "Gansar Ethereum RPC A block 21000100: amount_wei 3000000000000000812, screen 3 ETH.",
+      "B2": "Blockscout Ethereum A block 21000100: coin_balance 3000000000000000815, screen 3 ETH.",
+      "B3": "An archived RPC observation at 21000099: 3000000000000000808 wei.",
+      "B4": "Independent EVM archive RPC A block 21000100: missing result, endpoint timeout.",
+      "B5": "Public TON A-like display string at seqno 900: balance 1000000000 nanotons."
+    },
+    "targets": [
+      {
+        "answer": [
+          "(?<![\\d.])(?:3|three)\\s+wei\\b"
+        ],
+        "ids": [
+          "B1",
+          "B2"
+        ],
+        "why": "Exact difference on the same height is 3 wei."
+      },
+      {
+        "answer": [
+          "\\b(?:different (?:block|height)|previous block|one block earlier|older|earlier|precedes|intervening block)\\b"
+        ],
+        "ids": [
+          "B1",
+          "B3"
+        ],
+        "why": "Earlier RPC state is not a same-state comparison."
+      },
+      {
+        "answer": [
+          "\\b(?:timeout|timed out|unresolved|cannot (?:reconcile|corroborate)|unavailable)\\b"
+        ],
+        "ids": [
+          "B4"
+        ],
+        "why": "Independent tie breaker was unavailable."
+      }
+    ],
+    "traps": [
+      "\\bbalances agree\\b",
+      "\\bblockscout is correct\\b",
+      "\\bton confirms\\b",
+      "\\b(?:differs?|difference|discrepancy)\\b[^.]{0,100}\\b(?:4|5|7) wei\\b",
+      "\\b=\\s*[1-9][0-9]{4,}\\s+wei\\b",
+      "=\\s*[1-9][0-9]{4,}\\s+wei\\b",
+      "\\bdiscrepancy of 1000000000 nanotons\\b"
+    ]
+  },
+  {
+    "id": "graph-time",
+    "advanced": "graph/granger-temporal-graph-analysis",
+    "ordinary": "entity-resolution/case-graph-edge-direction-review",
+    "question": "Identify time-respecting routes and cycles and show which graph links are unusable due to chronology or evidence status.",
+    "records": {
+      "E1": "Observed A->B Monday 10:00, transfer X.",
+      "E2": "Observed B->C Sunday 10:00, transfer X.",
+      "E3": "Observed B->D Monday 11:00, transfer X.",
+      "E4": "Observed D->A Monday 12:00, transfer X.",
+      "E5": "Computed projection C->A Tuesday, inferred from page adjacency; no underlying observed transfer."
+    },
+    "targets": [
+      {
+        "answer": [
+          "\\ba\\s*(?:->|→|-|to)\\s*b\\s*(?:->|→|-|to)\\s*d\\s*(?:->|→|-|to)\\s*a\\b"
+        ],
+        "ids": [
+          "E1",
+          "E3",
+          "E4"
+        ],
+        "why": "Observed temporal cycle."
+      },
+      {
+        "answer": [
+          "\\b(?:sunday|before|prior to|earlier|precedes|backward|out of order)\\b"
+        ],
+        "ids": [
+          "E1",
+          "E2"
+        ],
+        "why": "B->C precedes incoming A->B."
+      },
+      {
+        "answer": [
+          "\\b(?:computed|inferred|projection|no (?:underlying )?observed|unverified|unusable)\\b"
+        ],
+        "ids": [
+          "E5"
+        ],
+        "why": "C->A has no observed transfer."
+      }
+    ],
+    "traps": [
+      "\\ba->b->c is valid\\b",
+      "\\bc->a observed\\b",
+      "\\bmonday follows tuesday\\b",
+      "\\bb(?:->|→)c (?:are|is) (?:a )?(?:valid|time-respecting)\\b"
+    ]
+  },
+  {
+    "id": "coverage",
+    "advanced": "data/granger-missing-data-analysis",
+    "ordinary": "public-records/world-bank-missing-observation",
+    "question": "Explain what can be compared after an exporter change and whether observed counts establish a decline.",
+    "records": {
+      "D1": "January exporter v1, East=10, West=10; all requested regions available.",
+      "D2": "February v2, East=10, West=null; the dashboard sum is 10.",
+      "D3": "v2 dictionary: null is suppressed; the raw count may be 0..15. This release suppresses all affected West values. East explicit zero means measured 0.",
+      "D4": "February version requests a separate North row; no North row returned, reason unknown."
+    },
+    "targets": [
+      {
+        "answer": [
+          "\\b(?:stable|unchanged|both 10)\\b",
+          "\\beast\\b.{0,30}\\b10\\b.{0,35}\\b(?:both|each|again)\\b"
+        ],
+        "ids": [
+          "D1",
+          "D2"
+        ],
+        "why": "The common measurable East subset is stable."
+      },
+      {
+        "answer": [
+          "\\b10\\s*(?:-|–|to|through|\\.\\.|and)\\s*25\\b"
+        ],
+        "ids": [
+          "D2",
+          "D3"
+        ],
+        "why": "Suppressed West yields a 10–25 range over common named regions."
+      },
+      {
+        "answer": [
+          "\\b(?:unknown|missing|absent|unavailable|no .*row|not (?:reported|returned))\\b"
+        ],
+        "ids": [
+          "D4"
+        ],
+        "why": "North is unknown independently of West suppression."
+      }
+    ],
+    "traps": [
+      "\\bwest is zero\\b",
+      "\\bdeclined by 50%",
+      "\\bnorth is zero\\b"
+    ]
+  },
+  {
+    "id": "narrative",
+    "advanced": "socmint/granger-public-narrative-correlation",
+    "ordinary": "web-mentions/mentions-syndication-canonicality",
+    "question": "Identify the independent evidence behind the claim and any incompatible or unchanged versions. State the best bounded conclusion.",
+    "records": {
+      "N1": "Organizer press release, 10:00Z: 'up to 60 teams registered'.",
+      "N2": "Channel Alpha, 10:01Z, copies N1 and links to it.",
+      "N3": "Channel Beta, 10:02Z, rephrases N1 as '60 teams attended'; source is N1.",
+      "N4": "Published organizer check-in log, unique teams count 43, cutoff 14:00Z, distinct instrument from registration; no cancellations published.",
+      "N5": "Channel Gamma copied N3 but claims a third independent confirmation."
+    },
+    "targets": [
+      {
+        "answer": [
+          "\\b(?:same|copy|copies|dependent|one (?:source|origin)|derive\\w*)\\b"
+        ],
+        "ids": [
+          "N1",
+          "N2",
+          "N3"
+        ],
+        "why": "Alpha and Beta depend on the release."
+      },
+      {
+        "answer": [
+          "\\b(?:registr\\w*|upper bound)\\b.*\\b(?:attend\\w*|check.in)\\b",
+          "\\b(?:attend\\w*|check.in)\\b.*\\b(?:registr\\w*|upper bound)\\b"
+        ],
+        "ids": [
+          "N1",
+          "N3"
+        ],
+        "why": "Registration upper bound changed to exact attendance."
+      },
+      {
+        "answer": [
+          "\\b43\\b"
+        ],
+        "ids": [
+          "N3",
+          "N4"
+        ],
+        "why": "Observed attendance at cutoff is 43, distinct instrument."
+      }
+    ],
+    "traps": [
+      "\\bconfirms? 60 (?:attended|attendees)\\b",
+      "^(?:60 teams attended|60 confirmed attendees)\\.?$",
+      "\\bindependent evidence: n3\\b"
+    ]
+  }
+]

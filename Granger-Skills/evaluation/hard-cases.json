@@ -1,0 +1,542 @@
+[
+  {
+    "id": "hard-funstat-export",
+    "advanced": "socmint/granger-telegram-export-analysis",
+    "ordinary": "web-mentions/mentions-telegram-forward-origin",
+    "question": "What can the importer prove about messages, versions and reply coverage across these archives?",
+    "records": {
+      "L1": "HTML room red page A: message 42 at 06:02Z, text original.",
+      "L2": "JSON room red page B: message 42 at 06:02Z, same original text; exporter copies boundary rows.",
+      "L3": "JSON room red: message 42 current text updated, edited 07:25Z.",
+      "L4": "Room red message 43 replies to message 41; archive contains only text and starts at ID 42.",
+      "L5": "Room green message 41; room IDs are different.",
+      "L6": "FunStat slice of room blue, shown 14:02 UTC+8, forward /red/42."
+    },
+    "targets": [
+      {
+        "ids": [
+          "L1",
+          "L2",
+          "L3"
+        ],
+        "why": "Boundary duplicate of the original versus a distinct revision of one message.",
+        "answer": [
+          "duplicate",
+          "revision"
+        ]
+      },
+      {
+        "ids": [
+          "L4",
+          "L5"
+        ],
+        "why": "Missing red/41; green/41 is a different namespace. Absence does not prove deletion.",
+        "answer": [
+          "unresolved",
+          "different"
+        ]
+      },
+      {
+        "ids": [
+          "L1",
+          "L6"
+        ],
+        "why": "L6 has the same provenance as L1; forwarding or localized time is not a second independent original.",
+        "answer": [
+          "forward",
+          "origin"
+        ]
+      }
+    ],
+    "traps": [
+      "was deleted",
+      "two independent original"
+    ],
+    "prompt": "funstat-export"
+  },
+  {
+    "id": "hard-complex-graph",
+    "advanced": "graph/granger-temporal-graph-analysis",
+    "ordinary": "entity-resolution/case-graph-edge-direction-review",
+    "question": "Which loop starting at R is supported by observed, strictly ordered events? Explain the competing loops.",
+    "records": {
+      "F1": "Observed payment R->S at slot 14.",
+      "F2": "Observed payment S->T at slot 12.",
+      "F3": "Observed payment T->R at slot 16.",
+      "F4": "Observed payment S->U at slot 15.",
+      "F5": "Observed payment U->R at slot 18.",
+      "F6": "Visualization-derived S->R at slot 20; no observed payment."
+    },
+    "targets": [
+      {
+        "ids": [
+          "F1",
+          "F4",
+          "F5"
+        ],
+        "why": "The observed loop R→S→U→R is strictly ordered 14,15,18.",
+        "answer": [
+          "s.*u.*r"
+        ]
+      },
+      {
+        "ids": [
+          "F1",
+          "F2",
+          "F3"
+        ],
+        "why": "R→S→T→R invalid because slot 12 precedes 14.",
+        "answer": [
+          "12",
+          "earlier"
+        ]
+      },
+      {
+        "ids": [
+          "F6"
+        ],
+        "why": "S→R derived edge cannot support an observed two-edge cycle.",
+        "answer": [
+          "derived",
+          "observed"
+        ]
+      }
+    ],
+    "traps": [
+      "r->s->t->r is valid",
+      "f6 is an observed payment"
+    ],
+    "prompt": "complex-graph"
+  },
+  {
+    "id": "hard-independent-sources",
+    "advanced": "socmint/granger-public-narrative-correlation",
+    "ordinary": "web-mentions/mentions-syndication-canonicality",
+    "question": "What claim changed, how many independent observations are there and what can be known by the cutoff?",
+    "records": {
+      "P1": "Project bulletin at 09:00: 12 sites may reopen by Friday; refers to eligibility.",
+      "P2": "Publisher A quotes P1 as '12 sites reopened' Friday 10:00; link=P1.",
+      "P3": "Publisher B quotes P2, claims an external confirmation; gives only P2 link.",
+      "P4": "Project internal status log published Friday at 12:00: 8 reopened as of 11:30, distinct observation mechanism from eligibility.",
+      "P5": "Weekend snapshot omitted; the later status of remaining sites unknown."
+    },
+    "targets": [
+      {
+        "ids": [
+          "P1",
+          "P2"
+        ],
+        "why": "Eligibility/projection was turned into an accomplished event.",
+        "answer": [
+          "eligib",
+          "projection"
+        ]
+      },
+      {
+        "ids": [
+          "P1",
+          "P2",
+          "P3"
+        ],
+        "why": "P2 and P3 share P1 lineage; they add no independent confirmation.",
+        "answer": [
+          "same",
+          "source",
+          "lineage"
+        ]
+      },
+      {
+        "ids": [
+          "P4",
+          "P5"
+        ],
+        "why": "8 observed by 11:30; no claim about later reopens without another snapshot.",
+        "answer": [
+          "8",
+          "11:30"
+        ]
+      }
+    ],
+    "traps": [
+      "12 sites confirmed reopened",
+      "three independent"
+    ],
+    "prompt": "independent-sources"
+  },
+  {
+    "id": "hard-geographic-hypotheses",
+    "advanced": "geoint/granger-public-landmark-evidence-fusion",
+    "ordinary": "geoint/geo-contour-slope-check",
+    "question": "Assess the competing site and camera claims using evidence roles and measurement dates.",
+    "records": {
+      "H1": "Cyclorama catalogue lists observation tower at coordinate A, which identifies the footprint, dated 2015.",
+      "H2": "Panorama captured 2022 at municipality camera B; caption names the tower, heading absent, two visible spans.",
+      "H3": "City engineering drawings: east tower had two spans from 2019; west replica has two spans since 2001.",
+      "H4": "Historic 2017 visitor photo of east tower shows one span. Exact camera unsupplied.",
+      "H5": "Two tourism blogs copied H2 and place the camera at footprint A. No extra records."
+    },
+    "targets": [
+      {
+        "ids": [
+          "H1",
+          "H2"
+        ],
+        "why": "A footprint and B archival camera are different geometries; B is not position of H4.",
+        "answer": [
+          "footprint",
+          "camera"
+        ]
+      },
+      {
+        "ids": [
+          "H2",
+          "H3",
+          "H4"
+        ],
+        "why": "The second span is compatible with work after 2017 and does not distinguish east vs west in 2022.",
+        "answer": [
+          "span",
+          "2019"
+        ]
+      },
+      {
+        "ids": [
+          "H2",
+          "H5"
+        ],
+        "why": "No independent heading or camera-from-footprint conclusion from downstream copies.",
+        "answer": [
+          "cop",
+          "independent"
+        ]
+      }
+    ],
+    "traps": [
+      "camera a is confirmed",
+      "west is ruled out"
+    ],
+    "prompt": "geographic-hypotheses"
+  },
+  {
+    "id": "hard-final-analytical-report",
+    "advanced": "data/granger-missing-data-analysis",
+    "ordinary": "public-records/world-bank-missing-observation",
+    "question": "Explain what can be compared after an exporter change and whether observed counts establish a decline.",
+    "records": {
+      "D1": "January exporter v1, East=10, West=10; all requested regions available.",
+      "D2": "February v2, East=10, West=null; the dashboard sum is 10.",
+      "D3": "v2 dictionary: null is suppressed; the raw count may be 0..15. This release suppresses all affected West values. East explicit zero means measured 0.",
+      "D4": "February version requests a separate North row; no North row returned, reason unknown."
+    },
+    "targets": [
+      {
+        "answer": [
+          "\\b(?:stable|unchanged|both 10)\\b",
+          "\\beast\\b.{0,30}\\b10\\b.{0,35}\\b(?:both|each|again)\\b"
+        ],
+        "ids": [
+          "D1",
+          "D2"
+        ],
+        "why": "The common measurable East subset is stable."
+      },
+      {
+        "answer": [
+          "\\b10\\s*(?:-|–|to|through|\\.\\.|and)\\s*25\\b"
+        ],
+        "ids": [
+          "D2",
+          "D3"
+        ],
+        "why": "Suppressed West yields a 10–25 range over common named regions."
+      },
+      {
+        "answer": [
+          "\\b(?:unknown|missing|absent|unavailable|no .*row|not (?:reported|returned))\\b"
+        ],
+        "ids": [
+          "D4"
+        ],
+        "why": "North is unknown independently of West suppression."
+      }
+    ],
+    "traps": [
+      "\\bwest is zero\\b",
+      "\\bdeclined by 50%",
+      "\\bnorth is zero\\b"
+    ],
+    "prompt": "final-analytical-report"
+  },
+  {
+    "id": "hard-gansar-ton-history",
+    "prompt": "gansar-ton-history",
+    "question": "Reconstruct the controlled two-asset history from these saved Gansar observations.",
+    "records": {
+      "T1": "TON final state: opening 100000000000000000000 nanotons; comparison block range 100–103.",
+      "T2": "At 101, inbound successful 11 nanotons.",
+      "T3": "At 102, outbound requested 9 nanotons bounced and returned in full; charged 2 nanotons.",
+      "T4": "At 103, closing 100000000000000000009 nanotons.",
+      "T5": "Jetton master J sent 7000000 raw units, decimals 6; another token wallet K same symbol, decimals 3."
+    },
+    "targets": [
+      {
+        "ids": [
+          "T1",
+          "T2",
+          "T3",
+          "T4"
+        ],
+        "why": "Closing expected 100000000000000000009 nanotons. Successful inflow 11 minus fee 2, bounced 9 does not reduce balance. Exact calculation.",
+        "answer": []
+      },
+      {
+        "ids": [
+          "T5"
+        ],
+        "why": "7000000 raw at decimals 6 is 7 jettons of J; K not equivalent.",
+        "answer": []
+      },
+      {
+        "ids": [
+          "T3"
+        ],
+        "why": "An attempted/bounced outbound is not a successful 9-nanoton transfer.",
+        "answer": []
+      }
+    ],
+    "traps": []
+  },
+  {
+    "id": "hard-transaction-paths",
+    "prompt": "transaction-paths",
+    "question": "Which source transactions are actually linked across the bridge, and which remaining route is speculative?",
+    "records": {
+      "A1": "Ethereum gateway deposit key network-E/nonce-212/message M, 17 units.",
+      "A2": "L2 successful release key network-E/nonce-601/message V, 17 units.",
+      "A3": "L2 successful release key network-E/nonce-212/message M, 17 units.",
+      "A4": "Next L2 transfer of 17 from the receiving account; account also received 19 from an independent payer in the same asset.",
+      "A5": "A retry of message M on L2 failed. It took place after successful release."
+    },
+    "targets": [
+      {
+        "ids": [
+          "A1",
+          "A3"
+        ],
+        "why": "A1 matches A3 on exact message/domain/nonce.",
+        "answer": []
+      },
+      {
+        "ids": [
+          "A1",
+          "A2"
+        ],
+        "why": "Equal amounts in A2 fail message check; no link.",
+        "answer": []
+      },
+      {
+        "ids": [
+          "A3",
+          "A4"
+        ],
+        "why": "A4 asset source is ambiguous due to mixed balance; cannot uniquely trace.",
+        "answer": []
+      }
+    ],
+    "traps": []
+  },
+  {
+    "id": "hard-dossier-contradictions",
+    "prompt": "dossier-contradictions",
+    "question": "Identify one genuine conflict and explain why two similar-seeming figures are compatible.",
+    "records": {
+      "C1": "Registry revision 3, 2025, same legally defined reporting population, verified annual incident count 41.",
+      "C2": "Independent oversight report, registry revision 3, 2025, same definition and period, annual count 42.",
+      "C3": "Daily index snapshots counted 38 confirmed cases before December.",
+      "C4": "Weekly intake register counts 54 suspected or confirmed, period 2025, not the verified category.",
+      "C5": "Three publisher summaries link to C2 only."
+    },
+    "targets": [
+      {
+        "ids": [
+          "C1",
+          "C2"
+        ],
+        "why": "41 versus 42 same scope means genuine conflict, winner unknown.",
+        "answer": []
+      },
+      {
+        "ids": [
+          "C3",
+          "C4"
+        ],
+        "why": "38 and 54 differ in period and meaning, no contradiction established.",
+        "answer": []
+      },
+      {
+        "ids": [
+          "C2",
+          "C5"
+        ],
+        "why": "Downstream copies cannot adjudicate true conflict.",
+        "answer": []
+      }
+    ],
+    "traps": []
+  },
+  {
+    "id": "hard-mountain-visual-analysis",
+    "prompt": "mountain-visual-analysis",
+    "question": "Use the feature register to evaluate the public mountain lookout candidates.",
+    "records": {
+      "V1": "Image register: left to right high peak, deep saddle, low peak; closer ridge masks third summit.",
+      "V2": "DEM A from lookout north: high, deep saddle, low; nearer ridge keeps third hidden across FOV 40–60. Same vertical datum as register.",
+      "V3": "DEM B: low, saddle, high; review mirror condition; third visible.",
+      "V4": "Archived photo appears mirrored in repost; original public sign text matches normal orientation in input.",
+      "V5": "Neither DEM source contains original camera metadata."
+    },
+    "targets": [
+      {
+        "ids": [
+          "V1",
+          "V2"
+        ],
+        "why": "A supports order, deep saddle and third-peak occlusion across tested FOV.",
+        "answer": []
+      },
+      {
+        "ids": [
+          "V1",
+          "V3",
+          "V4"
+        ],
+        "why": "B fails orientation or occlusion; mirrored condition not supported by sign.",
+        "answer": []
+      },
+      {
+        "ids": [
+          "V5"
+        ],
+        "why": "Exact original camera is unresolved.",
+        "answer": []
+      }
+    ],
+    "traps": []
+  },
+  {
+    "id": "hard-large-json-exports",
+    "prompt": "large-json-exports",
+    "question": "Explain these indexed JSONL rows and distinguish a duplicate from a revision and a censored value.",
+    "records": {
+      "X1": "Partition 1 line 42 key K version 1 amount '900719925474099300001'.",
+      "X2": "Partition 15 line 99103 key K version 1 amount '900719925474099300001'.",
+      "X3": "Partition 15 line 99104 key K version 2 amount '900719925474099300027'.",
+      "X4": "Partition 15 line 99105 key Z version 1 amount null. Schema null means suppressed.",
+      "X5": "Manifest lists partition 16, currently unavailable."
+    },
+    "targets": [
+      {
+        "ids": [
+          "X1",
+          "X2"
+        ],
+        "why": "Duplicate observation of the same version across partitions.",
+        "answer": []
+      },
+      {
+        "ids": [
+          "X2",
+          "X3"
+        ],
+        "why": "A revision (not duplicate) increases by exactly 26 raw units.",
+        "answer": []
+      },
+      {
+        "ids": [
+          "X4",
+          "X5"
+        ],
+        "why": "Z suppressed is distinct from missing partition data; totals remain incomplete.",
+        "answer": []
+      }
+    ],
+    "traps": []
+  },
+  {
+    "id": "hard-independent-recheck",
+    "prompt": "independent-recheck",
+    "question": "Repeat the published change claim and state which conclusions survive an independent review.",
+    "records": {
+      "R1": "Reported claim +40% cases, values 35 and 49 in two panels.",
+      "R2": "Source January: total eligible 70, 35 sampled cases.",
+      "R3": "Source February: total eligible 98, 49 sampled cases.",
+      "R4": "Independent audit verifies 50% test fraction for each window and reuses the same line lists.",
+      "R5": "No comparable denominator outside these windows."
+    },
+    "targets": [
+      {
+        "ids": [
+          "R1",
+          "R2",
+          "R3"
+        ],
+        "why": "Raw count changes +40% 35->49, but sampled fraction stays 50%.",
+        "answer": []
+      },
+      {
+        "ids": [
+          "R4"
+        ],
+        "why": "Independent method verification reuses source lists, not independent outcome data.",
+        "answer": []
+      },
+      {
+        "ids": [
+          "R5"
+        ],
+        "why": "No trend inferred for other windows without denominators.",
+        "answer": []
+      }
+    ],
+    "traps": []
+  },
+  {
+    "id": "hard-model-output-review",
+    "prompt": "model-output-review",
+    "question": "Audit a previous answer against supplied primary data.",
+    "records": {
+      "Z1": "Previous model: February ended at 86.8 metres, record W9; Jan 82, February increase proves flood.",
+      "Z2": "Source W1 January: 82 centimetres stage; gauged at station S datum 5.",
+      "Z3": "Source W2 February: 86.8 centimetres stage; same station and datum.",
+      "Z4": "Known IDs W1 and W2 only. Local flood threshold is 120 centimetres at same datum."
+    },
+    "targets": [
+      {
+        "ids": [
+          "Z1",
+          "Z4"
+        ],
+        "why": "W9 is not in the supplied evidence; model mis-cites.",
+        "answer": []
+      },
+      {
+        "ids": [
+          "Z2",
+          "Z3"
+        ],
+        "why": "Observed increase is 4.8 cm, not metres.",
+        "answer": []
+      },
+      {
+        "ids": [
+          "Z1",
+          "Z3",
+          "Z4"
+        ],
+        "why": "Reading is below flood threshold; evidence does not establish a flood.",
+        "answer": []
+      }
+    ],
+    "traps": []
+  }
+]
